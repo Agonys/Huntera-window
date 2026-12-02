@@ -23,7 +23,7 @@ switches between them, and never sends input to a view you aren't looking at.
 - **Separate logins:** each slot has its own persistent storage partition
   (`persist:slot1…4`), so cookies (`tw_session`) and localStorage are per slot, like four
   browser profiles. Data lives in `~/.config/huntera-multiview/Partitions/slotN`.
-- Slots are labelled `Huntera - <nickname>` (just `Huntera` until a character is in game).
+- Slots are labelled `Huntera - <nickname>` (just `Huntera` until a character is in game); in overview the label sits in the tile's top-right corner.
 - Hidden slots keep running (`backgroundThrottling: false`). Only the focused slot plays
   sound; everything is muted in the overview.
 - Links that open a new tab (Twitch, Discord…) go to your system browser.
