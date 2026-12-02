@@ -24,6 +24,7 @@ const BG = '#1a1b26';
 const DROPS_LOG = path.join(__dirname, '..', 'drops.log');
 const ICONS_DB = path.join(__dirname, '..', 'item-icons.sqlite');
 const LIVE_PUSH_MS = 250; // Live tab updates are sent at most this often
+const LIVE_CHARACTERS_MS = 16; // character data goes sooner (one frame, to join slots changing together)
 // The Huntera Tweaks userscript, built by `pnpm build` in the project root.
 const USERSCRIPT = path.join(__dirname, '..', '..', 'dist', 'huntera.user.js');
 
@@ -101,6 +102,14 @@ function pushLive(full = false) {
     return;
   }
   sendLive(true);
+}
+let charactersTimer = null;
+function pushCharacters() {
+  if (focused !== 'live' || !live) return;
+  charactersTimer ??= setTimeout(() => {
+    charactersTimer = null;
+    if (focused === 'live' && win) live.webContents.send('live-characters', slots.map((s) => s.character));
+  }, LIVE_CHARACTERS_MS);
 }
 function sendLive(full) {
   clearTimeout(liveTimer);
@@ -268,7 +277,7 @@ app.whenReady().then(() => {
           stamina: Number.isFinite(c.stamina) ? c.stamina : null,
           activity: typeof c.activity === 'string' ? c.activity.slice(0, 64) : null, dead: !!c.dead, online: !!c.online }
       : null;
-    pushLive();
+    pushCharacters();
   });
   ipcMain.on('drop', (e, d) => {
     if (!slotOf(e) || !d || !Number.isInteger(d.itemId) || typeof d.name !== 'string' || typeof d.character !== 'string') return;

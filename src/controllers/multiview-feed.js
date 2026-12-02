@@ -25,7 +25,10 @@ const VOCATIONS = {
 };
 const ICON_SIZE = 64;
 const ICON_TIMEOUT_MS = 10_000;
-const POLL_MS = 1000;
+const POLL_MS = 1000; // for what no message announces: XP/h, hunt name, connection
+const MIN_GAP_MS = 50; // message-driven reports are at least this far apart
+const STAT_MESSAGES = new Set(['player-vitals', 'player-stats', 'player-inventory', 'inventory-delta', 'hunt-analyzer-update',
+  'instance-enter', 'loot-add', 'loot-remove', 'loot-update']);
 
 export function multiviewFeed() {
   const bridge = window.hunteraMultiview;
@@ -47,6 +50,17 @@ export function multiviewFeed() {
     };
     report();
     setInterval(report, POLL_MS);
+    let timer = null;
+    let lastAt = 0;
+    gs.socket.messages$.subscribe((msg) => {
+      if (timer !== null || !STAT_MESSAGES.has(msg?.type)) return;
+      // Not at once: this may run before the game has applied the message.
+      timer = setTimeout(() => {
+        timer = null;
+        lastAt = Date.now();
+        report();
+      }, Math.max(0, lastAt + MIN_GAP_MS - Date.now()));
+    });
   });
 
   trackDeaths();

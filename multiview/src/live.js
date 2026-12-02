@@ -350,6 +350,15 @@ function renderGold() {
 
 /* ---------- updates ---------- */
 
+window.live.onCharacters((list) => {
+  const names = (l) => l.map((c) => c?.name).join('\t');
+  const changed = names(list) !== names(characters);
+  characters = list;
+  renderCharacters();
+  renderGold();
+  if (changed) renderFilters();
+});
+
 window.live.onUpdate((update) => {
   characters = update.characters;
   if (update.full) {
