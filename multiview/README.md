@@ -7,7 +7,7 @@ switches between them, and never sends input to a view you aren't looking at.
   desktop layout. Clicking a tile opens it; the click never reaches the game.
 - **Focus:** one view fills the window under the tab bar.
 - **Live:** each slot's character (name, vocation, level, progress, HP, mana, stamina,
-  current hunt or Idle; red when dead or disconnected) and a log of everything the characters
+  current hunt or Idle, XP/h (`~` = estimated without premium) and time to level; red when dead or disconnected) and a log of everything the characters
   drop: item, value (price-highlight colours), monster, who, when. Filters: character, item/monster search,
   minimum unit value (toggle). "Merge same items" shows one row per item and character. The last 1000 drops are kept: new ones
   collect in a 300-entry buffer, and when it fills they join the history and the oldest

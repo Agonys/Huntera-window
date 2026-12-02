@@ -230,6 +230,17 @@ const STAMINA_LOW_MIN = 180; // same as the game: under 3 h
 const STAMINA_MAX_MIN = 720; // 12 h
 const hours = (min) => `${Math.floor(min / 60)}:${String(min % 60).padStart(2, '0')}`;
 
+/** "~123,400 XP/h · level in 2h 05m"; "~" = counted by us, not by the Hunt Analyzer. */
+function rate(c) {
+  if (c.expHour == null) return '';
+  const approx = c.expEstimated ? '~' : '';
+  const m = c.levelMin;
+  const left = m == null || m >= 6000 ? '' : ` · level in ${m >= 60 ? `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, '0')}m` : `${m}m`}`;
+  const e = el('span', 'small rate', `${approx}${c.expHour.toLocaleString('en-US')} XP/h${left}`);
+  e.title = c.expEstimated ? 'Estimated from the experience gained in this hunt' : 'From the Hunt Analyzer';
+  return e;
+}
+
 let charactersKey = '';
 function renderCharacters() {
   const key = JSON.stringify(characters);
@@ -254,7 +265,7 @@ function renderCharacters() {
       vital('exp', c.percent, '', `Lv ${c.level}`, `${c.percent.toFixed(1)}%`),
       c.stamina == null ? '' : vital(c.stamina < STAMINA_LOW_MIN ? 'stamina low' : 'stamina',
         ratio(c.stamina, STAMINA_MAX_MIN), '', 'Stamina', `${hours(c.stamina)}h`),
-      badge,
+      line('foot', badge, rate(c)),
     );
     return card;
   }));

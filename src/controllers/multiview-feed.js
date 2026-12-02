@@ -9,6 +9,7 @@
 //     alertMs = how long to show it as a valuable drop (null = not valuable)
 //   needsIcon(itemId) -> Promise<boolean>;  icon(itemId, pngDataUrl)
 import { SETTLE_MS, dropSource, trackDeaths } from '../core/drop-source.js';
+import { experienceRate, trackExperience } from '../core/exp-meter.js';
 import { game } from '../core/game.js';
 import { itemValue } from '../core/inventory.js';
 import { onDrop } from '../core/loot-drops.js';
@@ -49,6 +50,7 @@ export function multiviewFeed() {
   });
 
   trackDeaths();
+  trackExperience();
   onDrop((item, count) => {
     const character = game.state.socket.playerName?.();
     if (!character) return; // watching someone else
@@ -79,6 +81,7 @@ function readCharacter(gs) {
     vocation: names ? names[stats.level >= PROMOTION_LEVEL ? 1 : 0] : vocation ? String(vocation) : 'Rookie',
     level: stats.level,
     percent: Math.floor(ratio * 1000) / 10,
+    ...readRate(gs, stats),
     health: stats.health,
     maxHealth: stats.maxHealth,
     healthRegen: stats.healthRegen,
@@ -91,6 +94,18 @@ function readCharacter(gs) {
     stamina: Number.isFinite(stats.staminaMs) ? Math.floor(stats.staminaMs / 60_000) : null, // minutes
     activity: readActivity(gs),
     dead: !!gs.death?.(),
+  };
+}
+
+/** Experience per hour (rounded, so it isn't sent every second for nothing) and minutes to the next level. */
+function readRate(gs, stats) {
+  const rate = experienceRate(gs);
+  if (!rate) return { expHour: null, expEstimated: false, levelMin: null };
+  const left = stats.experienceNeeded - stats.experience;
+  return {
+    expHour: Math.round(rate.perHour / 100) * 100,
+    expEstimated: rate.estimated,
+    levelMin: rate.perHour > 0 ? Math.ceil(Math.max(0, left) / rate.perHour * 60) : null,
   };
 }
 
