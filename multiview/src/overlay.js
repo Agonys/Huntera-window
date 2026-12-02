@@ -23,21 +23,21 @@ function render({ focused, slots, tile }) {
     const label = el('div', 'label');
     label.append(el('b', null, String(s.index + 1)), s.title);
     t.append(label);
-    t.title = `Play slot ${s.index + 1} (Alt+${s.index + 1})`;
+    t.title = `Play slot ${s.index + 1} (Ctrl+${s.index + 1})`;
     t.addEventListener('click', () => window.multiview.focusSlot(s.index));
     return t;
   }));
 
   const back = el('button', null, '◱ Overview');
-  back.title = 'Back to the overview (Alt+0)';
+  back.title = 'Back to the overview (Ctrl+0)';
   back.addEventListener('click', () => window.multiview.overview());
   const buttons = slots.map((s) => {
     const b = el('button', s.index === focused ? 'active' : null, `${s.index + 1} · ${s.title}`);
-    b.title = `Alt+${s.index + 1}`;
+    b.title = `Ctrl+${s.index + 1}`;
     b.addEventListener('click', () => window.multiview.focusSlot(s.index));
     return b;
   });
-  bar.replaceChildren(back, el('span', 'sep'), ...buttons, el('span', 'hint', 'Alt+1…4 slot · Alt+0 overview'));
+  bar.replaceChildren(back, el('span', 'sep'), ...buttons, el('span', 'hint', 'Ctrl+1…4 slot · Ctrl+0 overview'));
 }
 
 window.multiview.onState(render);

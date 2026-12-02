@@ -6,11 +6,12 @@ switches between them, and never sends input to a view you aren't looking at.
 - **Overview:** 2×2 grid of live game views, zoomed to 50% so the game keeps its
   desktop layout. Clicking a tile opens it; the click never reaches the game.
 - **Focus:** one view fills the window under a thin bar (Overview button + slot buttons).
-- **Hotkeys** (in any view): `Alt+1…4` open a slot, `Alt+0` / ``Alt+` `` back to the
+- **Hotkeys** (in any view): `Ctrl+1…4` open a slot, `Ctrl+0` / ``Ctrl+` `` back to the
   overview, `Ctrl+Shift+F12` DevTools of the view in front.
 - **Separate logins:** each slot has its own persistent storage partition
   (`persist:slot1…4`), so cookies (`tw_session`) and localStorage are per slot, like four
   browser profiles. Data lives in `~/.config/huntera-multiview/Partitions/slotN`.
+- Slots are labelled `Huntera - <nickname>` (just `Huntera` until a character is in game).
 - Hidden slots keep running (`backgroundThrottling: false`). Only the focused slot plays
   sound; everything is muted in the overview.
 - Links that open a new tab (Twitch, Discord…) go to your system browser.
@@ -41,7 +42,7 @@ protocol (`http://127.0.0.1:9333/json/list`).
 | `src/main.js` | Main process: one `BaseWindow`, four game `WebContentsView`s (one partition each) and a transparent overlay view on top. `layout()` places them for overview or focus mode, sets zoom and mute. Hotkeys via `before-input-event` on every view. Single-instance lock. |
 | `src/overlay.html`, `src/overlay.js` | Overlay page: in overview, one transparent hit-area per tile with its label; in focus mode, the top bar. Rebuilt from the `state` message (`{ focused, slots, tile }`). |
 | `src/overlay-preload.js` | The overlay's only bridge: `window.multiview.focusSlot(i)`, `.overview()`, `.onState(fn)`. |
-| `src/game-preload.js` | Game views' preload: on `DOMContentLoaded` (like `@run-at document-idle`), only on `https://huntera.com.br`, asks main for the userscript text (`userscript-source`, sync IPC; main reads `../dist/huntera.user.js` fresh and answers only its own slots) and runs it in the page with `webFrame.executeJavaScript`. Exposes nothing to the page. |
+| `src/game-preload.js` | Game views' preload: on `DOMContentLoaded` (like `@run-at document-idle`), only on `https://huntera.com.br`, asks main for the userscript text (`userscript-source`, sync IPC; main reads `../dist/huntera.user.js` fresh and answers only its own slots) and runs it in the page with `webFrame.executeJavaScript`. Also sends the nickname (`.header-character-name`) to main (`character-name`) when it changes. Exposes nothing to the page. |
 
 ## Not yet
 

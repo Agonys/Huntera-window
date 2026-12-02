@@ -3,7 +3,7 @@
 // Overview: 2x2 grid of live views, zoomed out so the game keeps its desktop
 // layout. A transparent overlay on top catches clicks (a click picks a slot;
 // it never reaches the game). Focus: one view fills the window below a thin
-// bar; the others are hidden. Hotkeys: Alt+1..4 focus a slot, Alt+0 / Alt+`
+// bar; the others are hidden. Hotkeys: Ctrl+1..4 focus a slot, Ctrl+0 / Ctrl+`
 // back to the overview. Ctrl+Shift+F12: DevTools of the view in front.
 //
 // Every slot has its own persistent storage partition (`persist:slotN`), so
@@ -24,7 +24,7 @@ const USERSCRIPT = path.join(__dirname, '..', '..', 'dist', 'huntera.user.js');
 
 let win;
 let overlay;
-const slots = []; // { view, title }
+const slots = []; // { view, name } (name = nickname, '' until a character is in game)
 let focused = null; // null = overview, else slot index
 
 function createSlot(i) {
@@ -38,7 +38,7 @@ function createSlot(i) {
     },
   });
   view.setBackgroundColor(BG);
-  const slot = { view, title: '' };
+  const slot = { view, name: '' };
   const wc = view.webContents;
 
   // Links meant for a new tab (Twitch, Discord, ...) open in the system browser.
@@ -46,7 +46,8 @@ function createSlot(i) {
     if (/^https?:/.test(url)) shell.openExternal(url);
     return { action: 'deny' };
   });
-  wc.on('page-title-updated', (_e, title) => { slot.title = title; sendState(); });
+  // New page = not in game yet; game-preload reports the nickname again.
+  wc.on('did-navigate', () => { slot.name = ''; sendState(); });
   wc.on('did-finish-load', () => applyZoom(i)); // a navigation resets the zoom
   wc.on('before-input-event', onHotkey);
 
@@ -105,7 +106,7 @@ function sendState() {
   if (!overlay || overlay.webContents.isLoading()) return;
   overlay.webContents.send('state', {
     focused,
-    slots: slots.map((s, i) => ({ index: i, title: s.title || `Slot ${i + 1}` })),
+    slots: slots.map((s, i) => ({ index: i, title: s.name ? `Huntera - ${s.name}` : 'Huntera' })),
     tile: (() => {
       const { width, height } = win.getContentBounds();
       return { w: Math.floor((width - GAP) / 2), h: Math.floor((height - GAP) / 2), gap: GAP };
@@ -133,8 +134,9 @@ function onHotkey(event, input) {
     (focused === null ? overlay : slots[focused].view).webContents.toggleDevTools();
     return;
   }
-  if (!input.alt || input.control || input.meta) return;
-  if (input.key === '0' || input.key === '`') {
+  if (!input.control || input.alt || input.meta || input.shift) return;
+  // By physical key too: with Ctrl held, ` doesn't always arrive as '`' (layouts, dead keys).
+  if (input.key === '0' || input.key === '`' || input.code === 'Backquote') {
     event.preventDefault();
     showOverview();
   } else if (/^[1-4]$/.test(input.key)) {
@@ -165,6 +167,12 @@ app.whenReady().then(() => {
   ipcMain.on('userscript-source', (e) => {
     const isSlot = slots.some((s) => s.view.webContents === e.sender);
     try { e.returnValue = isSlot ? fs.readFileSync(USERSCRIPT, 'utf8') : ''; } catch { e.returnValue = ''; }
+  });
+  ipcMain.on('character-name', (e, name) => {
+    const slot = slots.find((s) => s.view.webContents === e.sender);
+    if (!slot || typeof name !== 'string') return;
+    slot.name = name.slice(0, 64);
+    sendState();
   });
   ipcMain.on('focus-slot', (_e, i) => focusSlot(i));
   ipcMain.on('overview', () => showOverview());

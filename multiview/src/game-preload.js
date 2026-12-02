@@ -10,5 +10,13 @@ if (location.origin === 'https://huntera.com.br') {
     const source = ipcRenderer.sendSync('userscript-source');
     if (source) webFrame.executeJavaScript(source).catch((err) => console.error('[multiview] userscript failed', err));
     else console.warn('[multiview] userscript not found: run `pnpm build` in the project root');
+
+    // Tell main the character's nickname (top-left of the game header), for the
+    // slot label. Read-only; '' while no character is in game.
+    let last = '';
+    setInterval(() => {
+      const name = document.querySelector('.header-character-name')?.textContent.trim() ?? '';
+      if (name !== last) ipcRenderer.send('character-name', last = name);
+    }, 1000);
   }, { once: true });
 }
