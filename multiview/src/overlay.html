@@ -25,20 +25,31 @@
   .tile:hover .label { border-color: var(--accent); }
 
   /* Tab bar, in every mode. */
-  #bar { position: relative; display: flex; height: 32px; box-sizing: border-box; align-items: center; gap: 6px; padding: 0 8px;
+  #bar { position: relative; display: grid; height: 32px; box-sizing: border-box; align-items: center; gap: 12px;
+    /* alert centred while there's room, otherwise right after the tabs */
+    grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(0, 1fr); padding: 0 8px;
     background: var(--bg); border-bottom: 1px solid var(--border); }
+  #tabs { display: flex; align-items: center; gap: 6px; }
+  #ticker { grid-column: 2; padding: 1px 12px; border-radius: 4px; border: 1px solid var(--price);
+    background: color-mix(in srgb, var(--price) 14%, transparent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #ticker b { color: var(--price); text-transform: capitalize; }
+  #ticker[hidden], body.overview #ticker, body.live #ticker { display: none; }
   #bar button { height: 24px; padding: 0 10px; border-radius: 4px; border: 1px solid var(--border);
     background: #24283b; color: var(--muted); font: inherit; cursor: pointer; white-space: nowrap;
     max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
   #bar button:hover { color: var(--text); border-color: var(--accent); }
   #bar button.active { color: var(--gold); border-color: var(--gold); }
   #bar .sep { width: 1px; height: 18px; background: var(--border); margin: 0 4px; }
-  #bar .hint { margin-left: auto; color: #565f89; font-size: 12px; white-space: nowrap; }
+  #bar .hint { grid-column: 3; text-align: right; overflow: hidden; text-overflow: ellipsis; color: #565f89; font-size: 12px; white-space: nowrap; }
 </style>
 </head>
 <body>
   <div id="grid"></div>
-  <div id="bar"></div>
+  <div id="bar">
+    <div id="tabs"></div>
+    <div id="ticker" aria-live="polite" hidden></div>
+    <span class="hint">Ctrl+1…4 slot · Ctrl+5 live · Ctrl+0 overview</span>
+  </div>
   <script src="overlay.js"></script>
 </body>
 </html>

@@ -3,11 +3,15 @@
 // One-way: it only reports what the game shows, nothing comes back that acts.
 //
 // Bridge (multiview/src/game-preload.js):
-//   character(data | null)   name, vocation, level, percent
-//   drop({character, itemId, name, count, at})
+//   character(data | null)   see readCharacter
+//   drop({character, itemId, name, count, at, value, color, alertMs})
+//     value = unit gp or null, color = its price-highlight rule's colour or null,
+//     alertMs = how long to show it as a valuable drop (null = not valuable)
 //   needsIcon(itemId) -> Promise<boolean>;  icon(itemId, pngDataUrl)
 import { game } from '../core/game.js';
+import { itemValue } from '../core/inventory.js';
 import { onDrop } from '../core/loot-drops.js';
+import { priceState, alertThreshold, ruleFor } from '../core/price-rules.js';
 
 const PROMOTION_LEVEL = 20;
 const VOCATIONS = {
@@ -16,6 +20,7 @@ const VOCATIONS = {
   sorcerer: ['Sorcerer', 'Master Sorcerer'],
   druid: ['Druid', 'Elder Druid'],
 };
+const COINS = { 3031: 1, 3035: 100, 3043: 10000 }; // gold, platinum, crystal: no NPC price
 const ICON_SIZE = 64;
 const ICON_TIMEOUT_MS = 10_000;
 const POLL_MS = 1000;
@@ -26,8 +31,13 @@ export function multiviewFeed() {
 
   game.onReady((gs) => {
     let last = '';
+    let lastData = null;
     const report = () => {
-      const data = readCharacter(gs);
+      const online = gs.socket.status?.() === 'connected';
+      let data = readCharacter(gs);
+      // Connection lost: the game forgets the stats; keep the last ones, marked offline.
+      if (!data && !online && lastData && gs.socket.playerName?.() === lastData.name) data = lastData;
+      if (data) data = lastData = { ...data, online };
       const key = JSON.stringify(data);
       if (key === last) return;
       last = key;
@@ -40,7 +50,13 @@ export function multiviewFeed() {
   onDrop((item, count) => {
     const character = game.state.socket.playerName?.();
     if (!character) return; // watching someone else
-    bridge.drop({ character, itemId: item.itemId, name: item.name, count, at: Date.now() });
+    const value = itemValue(item.itemId) ?? COINS[item.itemId] ?? null;
+    const { enabled, durationMs } = priceState.alert;
+    const valuable = enabled && value !== null && value >= Math.max(1, alertThreshold()); // as in drop-alerts.js
+    bridge.drop({
+      character, itemId: item.itemId, name: item.name, count, at: Date.now(),
+      value, color: ruleFor(value)?.color ?? null, alertMs: valuable ? durationMs : null,
+    });
     sendIcon(bridge, item.itemId);
   });
 }
@@ -59,7 +75,24 @@ function readCharacter(gs) {
     vocation: names ? names[stats.level >= PROMOTION_LEVEL ? 1 : 0] : vocation ? String(vocation) : 'Rookie',
     level: stats.level,
     percent: Math.floor(ratio * 1000) / 10,
+    health: stats.health,
+    maxHealth: stats.maxHealth,
+    stamina: Number.isFinite(stats.staminaMs) ? Math.floor(stats.staminaMs / 60_000) : null, // minutes
+    activity: readActivity(gs),
+    dead: !!gs.death?.(),
   };
+}
+
+/** Hunt name, or another kind of fight; null = idle. */
+function readActivity(gs) {
+  if (gs.inHunt?.()) {
+    const id = gs.instance?.()?.scenarioId;
+    return gs.huntCatalog?.().find((h) => h.id === id)?.name ?? 'Hunting';
+  }
+  if (gs.inDailyBoss?.() || gs.inBossRun?.()) return 'Boss';
+  if (gs.inArena?.()) return 'Arena';
+  if (gs.inRaid?.()) return 'Raid';
+  return null;
 }
 
 const iconsDone = new Set(); // sent, already stored, or being fetched

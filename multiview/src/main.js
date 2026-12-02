@@ -255,7 +255,9 @@ app.whenReady().then(() => {
     const slot = slotOf(e);
     if (!slot) return;
     slot.character = c && typeof c.name === 'string'
-      ? { name: c.name.slice(0, 64), vocation: String(c.vocation).slice(0, 64), level: Number(c.level) || 0, percent: Number(c.percent) || 0 }
+      ? { name: c.name.slice(0, 64), vocation: String(c.vocation).slice(0, 64), level: Number(c.level) || 0, percent: Number(c.percent) || 0,
+          health: Number(c.health) || 0, maxHealth: Number(c.maxHealth) || 0, stamina: Number.isFinite(c.stamina) ? c.stamina : null,
+          activity: typeof c.activity === 'string' ? c.activity.slice(0, 64) : null, dead: !!c.dead, online: !!c.online }
       : null;
     pushLive();
   });
@@ -267,7 +269,12 @@ app.whenReady().then(() => {
       itemId: d.itemId,
       name: d.name.slice(0, 128),
       count: Number.isInteger(d.count) && d.count > 0 ? d.count : 1,
+      value: Number.isFinite(d.value) ? d.value : null,
+      color: /^#[0-9a-f]{3,8}$/i.test(d.color) ? d.color : null,
     });
+    if (Number.isFinite(d.alertMs)) { // valuable: shown in the tab bar of the focused view
+      overlay.webContents.send('alert', { ...entry, durationMs: Math.min(60_000, Math.max(500, d.alertMs)) });
+    }
     liveDrops.push(entry);
     pushLive();
   });

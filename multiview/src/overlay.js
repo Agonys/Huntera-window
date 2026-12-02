@@ -1,6 +1,7 @@
 // Overlay renderer: overview tile hit-areas + tab bar.
 const grid = document.getElementById('grid');
-const bar = document.getElementById('bar');
+const tabs = document.getElementById('tabs');
+const ticker = document.getElementById('ticker');
 
 function el(tag, cls, text) {
   const e = document.createElement(tag);
@@ -10,7 +11,7 @@ function el(tag, cls, text) {
 }
 
 function render({ focused, slots, tile }) {
-  document.body.className = focused === null ? 'overview' : 'focus';
+  document.body.className = focused === null ? 'overview' : focused === 'live' ? 'live' : 'focus';
 
   grid.replaceChildren(...slots.map((s) => {
     const t = el('div', 'tile');
@@ -40,7 +41,31 @@ function render({ focused, slots, tile }) {
   const live = el('button', focused === 'live' ? 'active' : null, '● Live');
   live.title = 'Characters and drops of all slots (Ctrl+5)';
   live.addEventListener('click', () => window.multiview.live());
-  bar.replaceChildren(back, el('span', 'sep'), ...buttons, el('span', 'sep'), live, el('span', 'hint', 'Ctrl+1…4 slot · Ctrl+5 live · Ctrl+0 overview'));
+  tabs.replaceChildren(back, el('span', 'sep'), ...buttons, el('span', 'sep'), live);
 }
+
+// Valuable drops of any character, one at a time, in the middle of the bar (focus mode only).
+const alerts = [];
+const MAX_WAITING = 10;
+const BUSY_MS = 2500; // shown this long when more are waiting
+const gp = (n) => `${Math.round(n).toLocaleString('en-US')} gp`;
+let showing = false;
+
+function nextAlert() {
+  const a = alerts.shift();
+  showing = !!a;
+  ticker.hidden = !a;
+  if (!a) return;
+  ticker.style.setProperty('--price', a.color ?? 'var(--gold)');
+  ticker.replaceChildren(
+    el('b', null, a.count > 1 ? `${a.name} ×${a.count}` : a.name), ' - ', gp((a.value ?? 0) * a.count), ' - ', a.character);
+  setTimeout(nextAlert, alerts.length ? Math.min(BUSY_MS, a.durationMs) : a.durationMs);
+}
+
+window.multiview.onAlert((a) => {
+  alerts.push(a);
+  if (alerts.length > MAX_WAITING) alerts.shift();
+  if (!showing) nextAlert();
+});
 
 window.multiview.onState(render);

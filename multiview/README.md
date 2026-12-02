@@ -6,13 +6,16 @@ switches between them, and never sends input to a view you aren't looking at.
 - **Overview:** 2×2 grid of live game views, zoomed to 50% so the game keeps its
   desktop layout. Clicking a tile opens it; the click never reaches the game.
 - **Focus:** one view fills the window under the tab bar.
-- **Live:** each slot's character (name, vocation, level, progress) and a log of everything
-  the characters drop, filterable by character. The last 1000 drops are kept: new ones
+- **Live:** each slot's character (name, vocation, level, progress, HP, stamina,
+  current hunt or Idle; red when dead or disconnected) and a log of everything the characters
+  drop: item, value (price-highlight colours), who, when. Filters: character, item search,
+  minimum unit value (toggle). "Merge same items" shows one row per item and character. The last 1000 drops are kept: new ones
   collect in a 300-entry buffer, and when it fills they join the history and the oldest
   beyond 1000 go at once. Every drop is appended to `drops.log` (tab-separated:
-  time, character, count, item id, item name); the history is restored from it on start.
+  time, character, count, item id, item name, unit value, colour); the history is restored from it on start.
   Item icons are captured once per item into `item-icons.sqlite`.
-- **Tab bar** (always visible): Overview, the four slots, Live.
+- **Tab bar** (always visible): Overview, the four slots, Live. In focus mode its centre shows
+  valuable drops of any slot (`item - price - character`), by each slot's own drop alert settings.
 - **Hotkeys** (in any view): `Ctrl+1…4` open a slot, `Ctrl+5` Live, `Ctrl+0` / ``Ctrl+` `` back to the
   overview, `Ctrl+Shift+F12` DevTools of the view in front.
 - **Separate logins:** each slot has its own persistent storage partition

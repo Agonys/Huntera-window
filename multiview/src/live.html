@@ -9,6 +9,7 @@
     color-scheme: dark;
     --bg: #1a1b26; --panel: #24283b; --border: #3b4261;
     --text: #c0caf5; --muted: #9aa5ce; --accent: #7aa2f7; --gold: #e0af68;
+    --red: #f7768e; --green: #9ece6a;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; }
@@ -24,22 +25,41 @@
   .card .small { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
   .card .track { height: 5px; margin-top: 6px; border-radius: 3px; background: var(--bg); overflow: hidden; }
   .card .fill { height: 100%; background: var(--accent); }
+  .card .track + .line { margin-top: 8px; }
+  .card .hp .fill { background: var(--green); }
+  .card .hp.low .fill { background: var(--red); }
+  .card .low:not(.track) { color: var(--red); }
+  .card .badge { display: inline-block; max-width: 100%; margin-top: 10px; padding: 1px 8px; border-radius: 4px;
+    border: 1px solid currentColor; color: var(--green); font-size: 12px; vertical-align: bottom;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .card.idle .badge { color: var(--gold); }
+  .card.dead, .card.offline { border-color: var(--red); background: color-mix(in srgb, var(--red) 12%, var(--panel)); }
+  .card.dead .badge, .card.offline .badge { color: var(--red); }
 
   #filters { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
   #filters button { height: 26px; padding: 0 12px; border-radius: 4px; border: 1px solid var(--border);
     background: var(--panel); color: var(--muted); font: inherit; cursor: pointer; }
   #filters button:hover { color: var(--text); border-color: var(--accent); }
   #filters button[aria-pressed="true"] { color: var(--gold); border-color: var(--gold); }
+  #names { display: flex; flex-wrap: wrap; gap: 6px; margin-right: 12px; }
+  #filters input { height: 26px; padding: 0 8px; border-radius: 4px; border: 1px solid var(--border);
+    background: var(--bg); color: var(--text); font: inherit; }
+  #filters input:focus-visible { outline: none; border-color: var(--accent); }
+  #filters input[aria-invalid="true"] { border-color: var(--red); }
+  #search { width: 180px; }
   #total { margin-left: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
 
   #log { flex: 1; min-height: 0; overflow-y: auto; border: 1px solid var(--border); border-radius: 6px; }
-  .row { display: grid; grid-template-columns: 48px minmax(0, 1fr) minmax(0, 220px) 170px; align-items: center; gap: 12px;
+  .row { display: grid; grid-template-columns: 40px minmax(0, 1fr) 150px minmax(0, 200px) 170px; align-items: center; gap: 12px;
     padding: 0 12px; height: 42px; border-bottom: 1px solid #2a2f45; }
   .row[hidden] { display: none; }
   #rows .row { content-visibility: auto; contain-intrinsic-size: auto 42px; }
   #rows .row:hover { background: var(--panel); }
   .head { position: sticky; top: 0; z-index: 1; height: 30px; background: var(--panel); color: var(--muted); font-size: 12px; }
-  .row img { width: 32px; height: 32px; image-rendering: pixelated; }
+  .row img { width: 36px; height: 36px; padding: 1px; image-rendering: pixelated; }
+  .row.priced img { border: 1px solid var(--price); border-radius: 4px; }
+  .row.priced .value { color: var(--price); }
+  .row .value { font-variant-numeric: tabular-nums; }
   .row img.missing { visibility: hidden; }
   .row span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .row .item { text-transform: capitalize; }
@@ -51,9 +71,16 @@
 </head>
 <body>
   <section id="characters" aria-label="Characters"></section>
-  <div id="filters"></div>
+  <div id="filters">
+    <div id="names"></div>
+    <input id="search" type="search" placeholder="Search item" aria-label="Search item">
+    <button id="min-on" title="Show only items worth at least this much each">Min value</button>
+    <input id="min" size="7" aria-label="Minimum value in gp (1000, 10k, 1kk)" title="gp each: 1000, 10k, 1kk">
+    <button id="merge" title="One row per item and character">Merge same items</button>
+    <span id="total"></span>
+  </div>
   <section id="log" aria-label="Drops">
-    <div class="row head"><span></span><span>Item</span><span>Dropped by</span><span>When</span></div>
+    <div class="row head"><span></span><span>Item</span><span>Value</span><span>Dropped by</span><span>When</span></div>
     <div id="rows"></div>
     <div id="none">No drops yet.</div>
   </section>
