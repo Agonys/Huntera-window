@@ -293,6 +293,7 @@ function renderGold() {
   };
   const balanceLine = (n, approx) => {
     const e = huntLine('Balance', n, approx, n > 0 ? 'gain' : 'loss');
+    e.classList.add('balance');
     if (n > 0) e.lastChild.textContent = `${approx ? '~' : ''}+${gp(n)}`;
     return e;
   };
