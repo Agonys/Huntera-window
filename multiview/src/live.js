@@ -62,8 +62,9 @@ function makeGroup(drop) {
   item.append(qty);
   const value = el('span', 'value');
   const time = el('span', 'when');
-  row.append(img, item, value, el('span', 'who', drop.character), time);
-  return { row, qty, value, time, last: drop, count: 0, drops: 0, sum: 0 };
+  const from = el('span', 'from');
+  row.append(img, item, value, from, el('span', 'who', drop.character), time);
+  return { row, qty, value, time, from, monsters: new Map(), last: drop, count: 0, drops: 0, sum: 0 };
 }
 
 function paintGroup(g) {
@@ -71,6 +72,10 @@ function paintGroup(g) {
   g.qty.textContent = g.count > 1 ? `×${g.count.toLocaleString('en-US')}` : '';
   g.value.textContent = last.value == null ? '–' : gp(g.sum);
   g.value.title = last.value == null ? 'No price' : `${gp(last.value)} each`;
+  // Merged rows: the monsters it came from, most drops first.
+  const monsters = [...g.monsters].sort((a, b) => b[1] - a[1]);
+  g.from.textContent = monsters.map(([name]) => name).join(', ') || '–';
+  g.from.title = monsters.map(([name, n]) => `${name}: ${n}`).join('\n');
   g.row.style.setProperty('--price', last.color ?? 'transparent');
   g.row.classList.toggle('priced', !!last.color);
   g.time.textContent = when(last.at);
@@ -80,6 +85,11 @@ function paintGroup(g) {
 function tally(g, drop, sign) {
   g.count += sign * drop.count;
   g.drops += sign;
+  if (drop.monster) {
+    const n = (g.monsters.get(drop.monster) ?? 0) + sign;
+    if (n > 0) g.monsters.set(drop.monster, n);
+    else g.monsters.delete(drop.monster);
+  }
   g.sum += sign * drop.count * (drop.value ?? 0);
 }
 
@@ -137,14 +147,14 @@ function rebuildRows() {
 
 /* ---------- filters ---------- */
 
-function matches({ last }) {
+function matches({ last, monsters }) {
   if (character !== null && last.character !== character) return false;
   if (settings.minOn) {
     const min = parseAmount(settings.min);
     if (min !== null && !(last.value >= min)) return false;
   }
   const text = $('search').value.trim().toLowerCase();
-  return !text || last.name.toLowerCase().includes(text);
+  return !text || last.name.toLowerCase().includes(text) || [...monsters.keys()].some((m) => m.toLowerCase().includes(text));
 }
 
 function applyFilters() {
@@ -197,13 +207,16 @@ $('search').addEventListener('input', applyFilters);
 
 /* ---------- characters ---------- */
 
-function bar(cls, percent) {
-  const track = el('div', `track ${cls}`);
+/** A bar with text on it. */
+function vital(cls, percent, center, left, right) {
+  const e = el('div', `vital ${cls}`);
   const fill = el('div', 'fill');
-  fill.style.width = `${percent}%`;
-  track.append(fill);
-  return track;
+  fill.style.width = `${Math.min(100, Math.max(0, percent))}%`;
+  e.append(fill, el('span', 'left', left), el('span', null, center), el('span', 'right', right));
+  return e;
 }
+const ratio = (n, max) => (max > 0 ? (n / max) * 100 : 0);
+const regen = (n) => (n > 0 ? `+${n}` : '');
 
 /** [state class, label] */
 function status(c) {
@@ -214,6 +227,7 @@ function status(c) {
 }
 
 const STAMINA_LOW_MIN = 180; // same as the game: under 3 h
+const STAMINA_MAX_MIN = 720; // 12 h
 const hours = (min) => `${Math.floor(min / 60)}:${String(min % 60).padStart(2, '0')}`;
 
 let charactersKey = '';
@@ -230,21 +244,49 @@ function renderCharacters() {
       e.append(...children);
       return e;
     };
-    const stamina = el('span', c.stamina != null && c.stamina < STAMINA_LOW_MIN ? 'low' : null,
-      c.stamina == null ? '' : `Stamina ${hours(c.stamina)}`);
     const badge = el('span', 'badge', label);
     badge.title = label;
-    const percent = c.maxHealth > 0 ? Math.min(100, Math.max(0, (c.health / c.maxHealth) * 100)) : 0;
+    const hp = ratio(c.health, c.maxHealth);
     card.append(
-      line('', el('span', 'name', c.name), el('span', 'level', `Level ${c.level}`)),
-      line('small', el('span', null, c.vocation), el('span', null, `${c.percent.toFixed(1)}% to ${c.level + 1}`)),
-      bar('exp', c.percent),
-      line('small', el('span', null, `HP ${c.health.toLocaleString('en-US')} / ${c.maxHealth.toLocaleString('en-US')}`), stamina),
-      bar(percent < 30 ? 'hp low' : 'hp', percent),
+      line('', el('span', 'name', c.name), el('span', 'level', c.vocation)),
+      vital(hp < 30 ? 'hp low' : 'hp', hp, `${c.health} / ${c.maxHealth}`, '', regen(c.healthRegen)),
+      vital('mana', ratio(c.mana, c.maxMana), `${c.mana} / ${c.maxMana}`, '', regen(c.manaRegen)),
+      vital('exp', c.percent, '', `Lv ${c.level}`, `${c.percent.toFixed(1)}%`),
+      c.stamina == null ? '' : vital(c.stamina < STAMINA_LOW_MIN ? 'stamina low' : 'stamina',
+        ratio(c.stamina, STAMINA_MAX_MIN), '', 'Stamina', `${hours(c.stamina)}h`),
       badge,
     );
     return card;
   }));
+}
+
+/* ---------- gold ---------- */
+
+let goldKey = '';
+function renderGold() {
+  const list = characters.filter((c) => c && c.gold !== null);
+  const key = JSON.stringify(list.map((c) => [c.name, c.gold, c.lootGold, c.lootItems]));
+  if (key === goldKey) return;
+  goldKey = key;
+  const total = (field) => list.reduce((n, c) => n + c[field], 0);
+  const line = (cls, label, value) => {
+    const e = el('div', `line ${cls}`);
+    e.append(el('span', null, label), el('span', null, value));
+    return e;
+  };
+  const items = total('lootItems');
+  $('gold').replaceChildren(
+    el('h2', null, 'Total gold'),
+    el('div', 'sum', gp(total('gold') + total('lootGold'))),
+    el('div', 'note', list.length ? `${list.length} of ${characters.length} characters in game` : 'No character in game'),
+    ...(items ? [el('div', 'note', `+ ${gp(items)} in loot items`)] : []),
+    ...list.map((c) => {
+      const e = el('div', 'who');
+      e.append(line('main', c.name, gp(c.gold + c.lootGold)), line('', 'Current', gp(c.gold)), line('', 'Coins in loot', gp(c.lootGold)),
+        line('', 'Loot items (not in total)', gp(c.lootItems)));
+      return e;
+    }),
+  );
 }
 
 /* ---------- updates ---------- */
@@ -265,5 +307,6 @@ window.live.onUpdate((update) => {
     for (const img of rowsEl.querySelectorAll(`img[data-item="${id}"]`)) img.src = `${iconUrl(id)}?new`;
   }
   renderCharacters();
+  renderGold();
   renderFilters();
 });

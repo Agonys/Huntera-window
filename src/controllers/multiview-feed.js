@@ -4,10 +4,11 @@
 //
 // Bridge (multiview/src/game-preload.js):
 //   character(data | null)   see readCharacter
-//   drop({character, itemId, name, count, at, value, color, alertMs})
+//   drop({character, itemId, name, count, at, value, color, alertMs, monster})
 //     value = unit gp or null, color = its price-highlight rule's colour or null,
 //     alertMs = how long to show it as a valuable drop (null = not valuable)
 //   needsIcon(itemId) -> Promise<boolean>;  icon(itemId, pngDataUrl)
+import { SETTLE_MS, dropSource, trackDeaths } from '../core/drop-source.js';
 import { game } from '../core/game.js';
 import { itemValue } from '../core/inventory.js';
 import { onDrop } from '../core/loot-drops.js';
@@ -47,16 +48,19 @@ export function multiviewFeed() {
     setInterval(report, POLL_MS);
   });
 
+  trackDeaths();
   onDrop((item, count) => {
     const character = game.state.socket.playerName?.();
     if (!character) return; // watching someone else
     const value = itemValue(item.itemId) ?? COINS[item.itemId] ?? null;
     const { enabled, durationMs } = priceState.alert;
     const valuable = enabled && value !== null && value >= Math.max(1, alertThreshold()); // as in drop-alerts.js
-    bridge.drop({
-      character, itemId: item.itemId, name: item.name, count, at: Date.now(),
+    const at = Date.now();
+    const drop = {
+      character, itemId: item.itemId, name: item.name, count, at,
       value, color: ruleFor(value)?.color ?? null, alertMs: valuable ? durationMs : null,
-    });
+    };
+    setTimeout(() => bridge.drop({ ...drop, monster: dropSource(drop.itemId, at) }), SETTLE_MS);
     sendIcon(bridge, item.itemId);
   });
 }
@@ -77,10 +81,29 @@ function readCharacter(gs) {
     percent: Math.floor(ratio * 1000) / 10,
     health: stats.health,
     maxHealth: stats.maxHealth,
+    healthRegen: stats.healthRegen,
+    mana: stats.mana,
+    maxMana: stats.maxMana,
+    manaRegen: stats.manaRegen,
+    gold: gs.inventory?.()?.gold ?? null,
+    ...readLoot(gs),
     stamina: Number.isFinite(stats.staminaMs) ? Math.floor(stats.staminaMs / 60_000) : null, // minutes
     activity: readActivity(gs),
     dead: !!gs.death?.(),
   };
+}
+
+/** What lies in the Session Loot window: coins, and the worth of everything else. */
+function readLoot(gs) {
+  let lootGold = 0;
+  let lootItems = 0;
+  for (const it of gs.loot?.() ?? []) {
+    if (!it) continue;
+    const coin = COINS[it.itemId];
+    if (coin) lootGold += coin * it.count;
+    else lootItems += (itemValue(it.itemId) ?? 0) * it.count;
+  }
+  return { lootGold, lootItems };
 }
 
 /** Hunt name, or another kind of fight; null = idle. */

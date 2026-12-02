@@ -28,9 +28,9 @@ function restore(file) {
     const lines = buf.toString('utf8').split('\n');
     if (start > 0) lines.shift(); // cut in the middle
     return lines.flatMap((line) => {
-      const [time, character, count, itemId, name, value, color] = line.split('\t');
+      const [time, character, count, itemId, name, value, color, monster] = line.split('\t');
       const at = Date.parse(time?.replace(' ', 'T'));
-      return name && Number.isFinite(at) ? [{ at, character, count: Number(count), itemId: Number(itemId), name, value: value ? Number(value) : null, color: color || null }] : [];
+      return name && Number.isFinite(at) ? [{ at, character, count: Number(count), itemId: Number(itemId), name, value: value ? Number(value) : null, color: color || null, monster: monster || null }] : [];
     }).slice(-MAX);
   } finally {
     fs.closeSync(fd);
@@ -45,14 +45,14 @@ function createDropStore(file) {
   return {
     /** Store and log one drop; returns it with its id. */
     add(drop) {
-      const entry = { id: nextId++, ...drop, character: clean(drop.character), name: clean(drop.name) };
+      const entry = { id: nextId++, ...drop, character: clean(drop.character), name: clean(drop.name), monster: drop.monster ? clean(drop.monster) : null };
       buffer.push(entry);
       if (buffer.length >= BUFFER) {
         history = history.concat(buffer).slice(-MAX);
         buffer = [];
       }
       try {
-        fs.appendFileSync(file, `${[stamp(entry.at), entry.character, entry.count, entry.itemId, entry.name, entry.value ?? '', entry.color ?? ''].join('\t')}\n`);
+        fs.appendFileSync(file, `${[stamp(entry.at), entry.character, entry.count, entry.itemId, entry.name, entry.value ?? '', entry.color ?? '', entry.monster ?? ''].join('\t')}\n`);
       } catch (err) {
         console.error('[multiview] drops.log write failed', err);
       }

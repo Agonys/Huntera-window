@@ -23,12 +23,17 @@
   .card .name { font-weight: 600; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .card .level { color: var(--gold); white-space: nowrap; }
   .card .small { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
-  .card .track { height: 5px; margin-top: 6px; border-radius: 3px; background: var(--bg); overflow: hidden; }
-  .card .fill { height: 100%; background: var(--accent); }
-  .card .track + .line { margin-top: 8px; }
-  .card .hp .fill { background: var(--green); }
-  .card .hp.low .fill { background: var(--red); }
-  .card .low:not(.track) { color: var(--red); }
+  .card .vital { position: relative; height: 20px; margin-top: 5px; border-radius: 4px; background: var(--bg); overflow: hidden;
+    font-size: 12px; line-height: 20px; font-variant-numeric: tabular-nums; }
+  .card .vital .fill { position: absolute; inset: 0 auto 0 0; background: var(--fill); }
+  .card .vital span { position: absolute; inset: 0; padding: 0 8px; text-align: center; color: #fff; text-shadow: 0 1px 2px #000, 0 0 3px #000; }
+  .card .vital .left { text-align: left; }
+  .card .vital .right { text-align: right; }
+  .card .hp { --fill: #3f9142; }
+  .card .mana { --fill: #3a66c4; }
+  .card .exp { --fill: #a8792f; }
+  .card .stamina { --fill: #35807a; }
+  .card .low { --fill: #b8394f; }
   .card .badge { display: inline-block; max-width: 100%; margin-top: 10px; padding: 1px 8px; border-radius: 4px;
     border: 1px solid currentColor; color: var(--green); font-size: 12px; vertical-align: bottom;
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -49,8 +54,19 @@
   #search { width: 180px; }
   #total { margin-left: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
 
-  #log { flex: 1; min-height: 0; overflow-y: auto; border: 1px solid var(--border); border-radius: 6px; }
-  .row { display: grid; grid-template-columns: 40px minmax(0, 1fr) 150px minmax(0, 200px) 170px; align-items: center; gap: 12px;
+  #main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 12px; }
+  #gold { align-self: start; max-height: 100%; overflow-y: auto; padding: 12px; border: 1px solid var(--border); border-radius: 6px;
+    background: var(--panel); font-variant-numeric: tabular-nums; }
+  #gold h2 { margin: 0; font-size: 12px; font-weight: 400; color: var(--muted); }
+  #gold .sum { color: var(--gold); font-size: 22px; font-weight: 600; line-height: 1.3; }
+  #gold .note { color: var(--muted); font-size: 12px; }
+  #gold .who { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+  #gold .line { display: flex; justify-content: space-between; gap: 8px; }
+  #gold .line.main { font-weight: 600; }
+  #gold .line.main span:last-child { color: var(--gold); }
+  #gold .line:not(.main) { color: var(--muted); font-size: 12px; }
+  #log { min-height: 0; overflow-y: auto; border: 1px solid var(--border); border-radius: 6px; }
+  .row { display: grid; grid-template-columns: 40px minmax(0, 1.4fr) 120px minmax(0, 1fr) minmax(0, 150px) 150px; align-items: center; gap: 12px;
     padding: 0 12px; height: 42px; border-bottom: 1px solid #2a2f45; }
   .row[hidden] { display: none; }
   #rows .row { content-visibility: auto; contain-intrinsic-size: auto 42px; }
@@ -64,7 +80,7 @@
   .row span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .row .item { text-transform: capitalize; }
   .row .item b { color: var(--gold); font-weight: 600; margin-left: 6px; text-transform: none; }
-  .row .who, .row .when { color: var(--muted); }
+  .row .who, .row .when, .row .from { color: var(--muted); }
   .row .when { font-variant-numeric: tabular-nums; }
   #none { padding: 24px; text-align: center; color: var(--muted); }
 </style>
@@ -73,17 +89,20 @@
   <section id="characters" aria-label="Characters"></section>
   <div id="filters">
     <div id="names"></div>
-    <input id="search" type="search" placeholder="Search item" aria-label="Search item">
+    <input id="search" type="search" placeholder="Search item or monster" aria-label="Search item or monster">
     <button id="min-on" title="Show only items worth at least this much each">Min value</button>
     <input id="min" size="7" aria-label="Minimum value in gp (1000, 10k, 1kk)" title="gp each: 1000, 10k, 1kk">
     <button id="merge" title="One row per item and character">Merge same items</button>
     <span id="total"></span>
   </div>
+  <div id="main">
   <section id="log" aria-label="Drops">
-    <div class="row head"><span></span><span>Item</span><span>Value</span><span>Dropped by</span><span>When</span></div>
+    <div class="row head"><span></span><span>Item</span><span>Value</span><span>Dropped from</span><span>Character</span><span>When</span></div>
     <div id="rows"></div>
     <div id="none">No drops yet.</div>
   </section>
+  <aside id="gold" aria-label="Gold"></aside>
+  </div>
   <script src="live.js"></script>
 </body>
 </html>

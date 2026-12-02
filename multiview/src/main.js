@@ -256,7 +256,10 @@ app.whenReady().then(() => {
     if (!slot) return;
     slot.character = c && typeof c.name === 'string'
       ? { name: c.name.slice(0, 64), vocation: String(c.vocation).slice(0, 64), level: Number(c.level) || 0, percent: Number(c.percent) || 0,
-          health: Number(c.health) || 0, maxHealth: Number(c.maxHealth) || 0, stamina: Number.isFinite(c.stamina) ? c.stamina : null,
+          health: Number(c.health) || 0, maxHealth: Number(c.maxHealth) || 0, healthRegen: Number(c.healthRegen) || 0,
+          mana: Number(c.mana) || 0, maxMana: Number(c.maxMana) || 0, manaRegen: Number(c.manaRegen) || 0,
+          gold: Number.isFinite(c.gold) ? c.gold : null, lootGold: Number(c.lootGold) || 0, lootItems: Number(c.lootItems) || 0,
+          stamina: Number.isFinite(c.stamina) ? c.stamina : null,
           activity: typeof c.activity === 'string' ? c.activity.slice(0, 64) : null, dead: !!c.dead, online: !!c.online }
       : null;
     pushLive();
@@ -270,6 +273,7 @@ app.whenReady().then(() => {
       name: d.name.slice(0, 128),
       count: Number.isInteger(d.count) && d.count > 0 ? d.count : 1,
       value: Number.isFinite(d.value) ? d.value : null,
+      monster: typeof d.monster === 'string' ? d.monster.slice(0, 64) : null,
       color: /^#[0-9a-f]{3,8}$/i.test(d.color) ? d.color : null,
     });
     if (Number.isFinite(d.alertMs)) { // valuable: shown in the tab bar of the focused view
