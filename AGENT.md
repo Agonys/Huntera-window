@@ -87,3 +87,7 @@ The user has a Brave DevTools MCP connected to their real game tab.
 1. `src/controllers/my-feature.js` exporting `myFeature()`. Use `css`, `onMutation` and `storage` from `core/`, and `game` for state.
 2. Import it in `src/main.js` and add it to `CONTROLLERS` with a one-line comment.
 3. Bump the **minor** version, run `pnpm build`, and add a row to the controllers table above.
+
+## Multiview app (`multiview/`)
+
+A separate Electron app (own `package.json`, own version) that shows up to 4 game views in one window: a 2×2 overview and a focus mode. Each slot has its own storage partition (`persist:slotN`), so each logs into a different account. It is a display aid only: it never sends input to a view you aren't looking at, and there are never more than 4 slots (the game's per-person limit). `multiview/README.md` maps its files. Run it with `cd multiview && pnpm start`.

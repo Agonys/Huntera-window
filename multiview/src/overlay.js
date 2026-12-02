@@ -1,0 +1,43 @@
+// Overlay renderer: overview tile hit-areas + focus-mode bar.
+const grid = document.getElementById('grid');
+const bar = document.getElementById('bar');
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+
+function render({ focused, slots, tile }) {
+  document.body.className = focused === null ? 'overview' : 'focus';
+
+  grid.replaceChildren(...slots.map((s) => {
+    const t = el('div', 'tile');
+    Object.assign(t.style, {
+      left: `${(s.index % 2) * (tile.w + tile.gap)}px`,
+      top: `${Math.floor(s.index / 2) * (tile.h + tile.gap)}px`,
+      width: `${tile.w}px`,
+      height: `${tile.h}px`,
+    });
+    const label = el('div', 'label');
+    label.append(el('b', null, String(s.index + 1)), s.title);
+    t.append(label);
+    t.title = `Play slot ${s.index + 1} (Alt+${s.index + 1})`;
+    t.addEventListener('click', () => window.multiview.focusSlot(s.index));
+    return t;
+  }));
+
+  const back = el('button', null, '◱ Overview');
+  back.title = 'Back to the overview (Alt+0)';
+  back.addEventListener('click', () => window.multiview.overview());
+  const buttons = slots.map((s) => {
+    const b = el('button', s.index === focused ? 'active' : null, `${s.index + 1} · ${s.title}`);
+    b.title = `Alt+${s.index + 1}`;
+    b.addEventListener('click', () => window.multiview.focusSlot(s.index));
+    return b;
+  });
+  bar.replaceChildren(back, el('span', 'sep'), ...buttons, el('span', 'hint', 'Alt+1…4 slot · Alt+0 overview'));
+}
+
+window.multiview.onState(render);
