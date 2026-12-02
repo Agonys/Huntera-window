@@ -6,7 +6,7 @@ switches between them, and never sends input to a view you aren't looking at.
 - **Overview:** 2×2 grid of live game views, zoomed to 50% so the game keeps its
   desktop layout. Clicking a tile opens it; the click never reaches the game.
 - **Focus:** one view fills the window under the tab bar.
-- **Live:** each slot's character (name, vocation, level, progress, HP, mana, stamina,
+- **Live:** each slot's character (name, vocation, level, progress, HP, mana, stamina, capacity,
   current hunt or Idle, XP/h (`~` = estimated without premium) and time to level; red when dead or disconnected) and a log of everything the characters
   drop: item, value (price-highlight colours), monster, who, when. Filters: character, item/monster search,
   minimum unit value (toggle). "Merge same items" shows one row per item and character. The last 1000 drops are kept: new ones

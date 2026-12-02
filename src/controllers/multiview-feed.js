@@ -103,6 +103,8 @@ function readCharacter(gs) {
     mana: stats.mana,
     maxMana: stats.maxMana,
     manaRegen: stats.manaRegen,
+    capacity: Number.isFinite(stats.capacity) ? stats.capacity : null, // 1/100 oz, like weights
+    carried: carriedWeight(gs),
     gold: gs.inventory?.()?.gold ?? null,
     ...readHunt(gs),
     lootGold: coinsInLoot(gs),
@@ -130,6 +132,14 @@ function readHunt(gs) {
   const b = huntBalance(gs);
   if (!b) return { loot: null, waste: null, balance: null, balanceEstimated: false, unsold: 0, balanceEstimate: null };
   return { loot: b.loot, waste: b.waste, balance: b.loot - b.waste, balanceEstimated: b.estimated, unsold: b.unsold, balanceEstimate: b.estimate };
+}
+
+/** Weight of everything carried, as the game's capacity bar counts it. */
+function carriedWeight(gs) {
+  const inv = gs.inventory?.();
+  if (!inv) return null;
+  const items = [...(inv.slots ?? []), ...(inv.satchel ?? []), ...Object.values(inv.equipment ?? {})];
+  return items.reduce((n, it) => n + (it?.weight ?? 0) * (it?.count ?? 1), 0);
 }
 
 /** Coins in the Session Loot window. */

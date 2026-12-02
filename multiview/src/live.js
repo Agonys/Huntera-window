@@ -232,6 +232,7 @@ function status(c) {
 
 const STAMINA_LOW_MIN = 180; // same as the game: under 3 h
 const STAMINA_MAX_MIN = 720; // 12 h
+const oz = (weight) => (weight / 100).toLocaleString('en-US', { maximumFractionDigits: 0 });
 const hours = (min) => `${Math.floor(min / 60)}:${String(min % 60).padStart(2, '0')}`;
 
 /** "~123,400 XP/h · level in 2h 05m"; "~" = counted by us, not by the Hunt Analyzer. */
@@ -245,7 +246,7 @@ function rate(c) {
   return e;
 }
 
-const cards = []; // per slot: { name, card, bars }; kept while the same character is in it
+const cards = []; // per slot: { name, card, bars, shown }; kept while the same character is in it
 function characterCard(c, i) {
   if (!c) {
     cards[i] = null;
@@ -269,17 +270,26 @@ function characterCard(c, i) {
   bars.exp = vital(bars.exp, 'exp', c.percent, '', `Lv ${c.level}`, `${c.percent.toFixed(1)}%`);
   bars.stamina = c.stamina == null ? null : vital(bars.stamina, c.stamina < STAMINA_LOW_MIN ? 'stamina low' : 'stamina',
     ratio(c.stamina, STAMINA_MAX_MIN), '', 'Stamina', `${hours(c.stamina)}h`);
+  bars.capacity = c.capacity == null || c.carried == null ? null : vital(bars.capacity, 'capacity', ratio(c.carried, c.capacity), '', 'Capacity',
+    `${oz(c.capacity - c.carried)} oz free`);
+  if (bars.capacity) {
+    // The game's own colour: green when empty, red when full.
+    const full = Math.min(1, c.carried / Math.max(1, c.capacity));
+    bars.capacity.style.setProperty('--fill', `hsl(${(131.4 - 142.8 * full).toFixed(1)}, 54%, 40%)`);
+    bars.capacity.title = `Carrying ${oz(c.carried)} of ${oz(c.capacity)} oz`;
+  }
+  const shown = [bars.hp, bars.mana, bars.exp, bars.stamina, bars.capacity].filter(Boolean);
 
   const head = line('', el('span', 'name', c.name), el('span', 'level', c.vocation));
   const foot = line('foot', badge, rate(c));
-  if (kept && !bars.stamina === !kept.hasStamina) {
+  if (kept && kept.shown.every((b, n) => b === shown[n]) && kept.shown.length === shown.length) {
     // The bars must stay in the document: moving them would cancel the animation.
     card.firstChild.replaceWith(head);
     card.lastChild.replaceWith(foot);
   } else {
-    card.replaceChildren(head, bars.hp, bars.mana, bars.exp, ...(bars.stamina ? [bars.stamina] : []), foot);
+    card.replaceChildren(head, ...shown, foot);
   }
-  cards[i] = { name: c.name, card, bars, hasStamina: !!bars.stamina };
+  cards[i] = { name: c.name, card, bars, shown };
   return card;
 }
 

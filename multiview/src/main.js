@@ -269,6 +269,7 @@ app.whenReady().then(() => {
           mana: Number(c.mana) || 0, maxMana: Number(c.maxMana) || 0, manaRegen: Number(c.manaRegen) || 0,
           expHour: Number.isFinite(c.expHour) ? c.expHour : null, expEstimated: !!c.expEstimated,
           levelMin: Number.isFinite(c.levelMin) ? c.levelMin : null,
+          capacity: Number.isFinite(c.capacity) ? c.capacity : null, carried: Number.isFinite(c.carried) ? c.carried : null,
           gold: Number.isFinite(c.gold) ? c.gold : null, balance: Number.isFinite(c.balance) ? c.balance : null,
           loot: Number.isFinite(c.loot) ? c.loot : null, waste: Number.isFinite(c.waste) ? c.waste : null,
           balanceEstimated: !!c.balanceEstimated, unsold: Number(c.unsold) || 0,
