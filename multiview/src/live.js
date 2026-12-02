@@ -265,25 +265,33 @@ function renderCharacters() {
 let goldKey = '';
 function renderGold() {
   const list = characters.filter((c) => c && c.gold !== null);
-  const key = JSON.stringify(list.map((c) => [c.name, c.gold, c.lootGold, c.lootItems]));
+  const key = JSON.stringify(list.map((c) => [c.name, c.gold, c.balance, c.lootGold, c.lootItems]));
   if (key === goldKey) return;
   goldKey = key;
-  const total = (field) => list.reduce((n, c) => n + c[field], 0);
+  const sum = (of) => list.reduce((n, c) => n + of(c), 0);
   const line = (cls, label, value) => {
     const e = el('div', `line ${cls}`);
     e.append(el('span', null, label), el('span', null, value));
     return e;
   };
-  const items = total('lootItems');
+  // Signed, coloured; no balance = not in a hunt.
+  const balanceLine = (n) => {
+    const e = line('', 'Hunt balance', n === null ? '–' : `${n > 0 ? '+' : ''}${gp(n)}`);
+    if (n) e.lastChild.className = n > 0 ? 'gain' : 'loss';
+    return e;
+  };
+  const withBalance = (c) => c.gold + (c.balance ?? 0);
+  const hunting = list.some((c) => c.balance !== null);
   $('gold').replaceChildren(
-    el('h2', null, 'Total gold'),
-    el('div', 'sum', gp(total('gold') + total('lootGold'))),
+    el('h2', null, 'Total gold (current + hunt balance)'),
+    el('div', 'sum', gp(sum(withBalance))),
+    line('', 'Current', gp(sum((c) => c.gold))),
+    balanceLine(hunting ? sum((c) => c.balance ?? 0) : null),
     el('div', 'note', list.length ? `${list.length} of ${characters.length} characters in game` : 'No character in game'),
-    ...(items ? [el('div', 'note', `+ ${gp(items)} in loot items`)] : []),
     ...list.map((c) => {
       const e = el('div', 'who');
-      e.append(line('main', c.name, gp(c.gold + c.lootGold)), line('', 'Current', gp(c.gold)), line('', 'Coins in loot', gp(c.lootGold)),
-        line('', 'Loot items (not in total)', gp(c.lootItems)));
+      e.append(line('main', c.name, gp(withBalance(c))), line('', 'Current', gp(c.gold)), balanceLine(c.balance),
+        line('', 'Session Loot (not in total)', gp(c.lootGold + c.lootItems)));
       return e;
     }),
   );

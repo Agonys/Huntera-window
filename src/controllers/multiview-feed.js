@@ -86,11 +86,18 @@ function readCharacter(gs) {
     maxMana: stats.maxMana,
     manaRegen: stats.manaRegen,
     gold: gs.inventory?.()?.gold ?? null,
+    balance: readBalance(gs),
     ...readLoot(gs),
     stamina: Number.isFinite(stats.staminaMs) ? Math.floor(stats.staminaMs / 60_000) : null, // minutes
     activity: readActivity(gs),
     dead: !!gs.death?.(),
   };
+}
+
+/** Hunt Analyzer balance of the current hunt (loot - supplies), or null outside one. */
+function readBalance(gs) {
+  const a = gs.huntAnalyzer?.();
+  return a ? a.lootValue - a.waste : null;
 }
 
 /** What lies in the Session Loot window: coins, and the worth of everything else. */

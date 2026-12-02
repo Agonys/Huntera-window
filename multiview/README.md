@@ -14,7 +14,7 @@ switches between them, and never sends input to a view you aren't looking at.
   beyond 1000 go at once. Every drop is appended to `drops.log` (tab-separated:
   time, character, count, item id, item name, unit value, colour, monster); the history is restored from it on start.
   Item icons are captured once per item into `item-icons.sqlite`.
-  Beside the log: total gold of all characters (current + coins in Session Loot) with a breakdown.
+  Beside the log: total gold of all characters (current + Hunt Analyzer balance) with a breakdown.
 - **Tab bar** (always visible): Overview, the four slots, Live. In focus mode its centre shows
   valuable drops of any slot (`item - price - character`), by each slot's own drop alert settings.
 - **Hotkeys** (in any view): `Ctrl+1…4` open a slot, `Ctrl+5` Live, `Ctrl+0` / ``Ctrl+` `` back to the

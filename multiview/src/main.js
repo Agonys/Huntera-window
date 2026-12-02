@@ -258,7 +258,8 @@ app.whenReady().then(() => {
       ? { name: c.name.slice(0, 64), vocation: String(c.vocation).slice(0, 64), level: Number(c.level) || 0, percent: Number(c.percent) || 0,
           health: Number(c.health) || 0, maxHealth: Number(c.maxHealth) || 0, healthRegen: Number(c.healthRegen) || 0,
           mana: Number(c.mana) || 0, maxMana: Number(c.maxMana) || 0, manaRegen: Number(c.manaRegen) || 0,
-          gold: Number.isFinite(c.gold) ? c.gold : null, lootGold: Number(c.lootGold) || 0, lootItems: Number(c.lootItems) || 0,
+          gold: Number.isFinite(c.gold) ? c.gold : null, balance: Number.isFinite(c.balance) ? c.balance : null,
+          lootGold: Number(c.lootGold) || 0, lootItems: Number(c.lootItems) || 0,
           stamina: Number.isFinite(c.stamina) ? c.stamina : null,
           activity: typeof c.activity === 'string' ? c.activity.slice(0, 64) : null, dead: !!c.dead, online: !!c.online }
       : null;
