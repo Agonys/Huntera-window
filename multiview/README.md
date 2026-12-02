@@ -5,8 +5,15 @@ switches between them, and never sends input to a view you aren't looking at.
 
 - **Overview:** 2×2 grid of live game views, zoomed to 50% so the game keeps its
   desktop layout. Clicking a tile opens it; the click never reaches the game.
-- **Focus:** one view fills the window under a thin bar (Overview button + slot buttons).
-- **Hotkeys** (in any view): `Ctrl+1…4` open a slot, `Ctrl+0` / ``Ctrl+` `` back to the
+- **Focus:** one view fills the window under the tab bar.
+- **Live:** each slot's character (name, vocation, level, progress) and a log of everything
+  the characters drop, filterable by character. The last 1000 drops are kept: new ones
+  collect in a 300-entry buffer, and when it fills they join the history and the oldest
+  beyond 1000 go at once. Every drop is appended to `drops.log` (tab-separated:
+  time, character, count, item id, item name); the history is restored from it on start.
+  Item icons are captured once per item into `item-icons.sqlite`.
+- **Tab bar** (always visible): Overview, the four slots, Live.
+- **Hotkeys** (in any view): `Ctrl+1…4` open a slot, `Ctrl+5` Live, `Ctrl+0` / ``Ctrl+` `` back to the
   overview, `Ctrl+Shift+F12` DevTools of the view in front.
 - **Separate logins:** each slot has its own persistent storage partition
   (`persist:slot1…4`), so cookies (`tw_session`) and localStorage are per slot, like four
@@ -40,10 +47,13 @@ protocol (`http://127.0.0.1:9333/json/list`).
 | File | What it does |
 |---|---|
 | `src/main.js` | Main process: one `BaseWindow`, four game `WebContentsView`s (one partition each) and a transparent overlay view on top. `layout()` places them for overview or focus mode, sets zoom and mute. Hotkeys via `before-input-event` on every view. Single-instance lock. |
-| `src/overlay.html`, `src/overlay.js` | Overlay page: in overview, one transparent hit-area per tile with its label; in focus mode, the top bar. Rebuilt from the `state` message (`{ focused, slots, tile }`). |
-| `src/overlay-preload.js` | The overlay's only bridge: `window.multiview.focusSlot(i)`, `.overview()`, `.onState(fn)`. |
-| `src/game-preload.js` | Game views' preload: on `DOMContentLoaded` (like `@run-at document-idle`), only on `https://huntera.com.br`, asks main for the userscript text (`userscript-source`, sync IPC; main reads `../dist/huntera.user.js` fresh and answers only its own slots) and runs it in the page with `webFrame.executeJavaScript`. Also sends the nickname (`.header-character-name`) to main (`character-name`) when it changes. Exposes nothing to the page. |
+| `src/overlay.html`, `src/overlay.js` | Overlay page: in overview, one transparent hit-area per tile with its label; plus the tab bar. Rebuilt from the `state` message (`{ focused, slots, tile }`). |
+| `src/overlay-preload.js` | The overlay's only bridge: `window.multiview.focusSlot(i)`, `.overview()`, `.live()`, `.onState(fn)`. |
+| `src/game-preload.js` | Game views' preload: on `DOMContentLoaded` (like `@run-at document-idle`), only on `https://huntera.com.br`, asks main for the userscript text (`userscript-source`, sync IPC; main reads `../dist/huntera.user.js` fresh and answers only its own slots) and runs it in the page with `webFrame.executeJavaScript`. Also sends the nickname (`.header-character-name`) to main (`character-name`) when it changes. Exposes `window.hunteraMultiview`, which the userscript's `multiview-feed.js` uses to report character data, drops and icons. |
+| `src/live.html`, `src/live.js`, `src/live-preload.js` | Live tab. Main sends `live` messages only while it's open: the full history on open, then batches of new drops (at most every 250 ms). Icons load from `item-icon://icon/<id>`, so Chromium keeps one decoded copy per item. |
+| `src/drop-store.js` | Drop history (1000 + 300 buffer), `drops.log` append and restore. |
+| `src/icon-store.js` | `item-icons.sqlite` (built-in `node:sqlite`): item id → PNG blob. Delete the file to capture icons again. |
 
 ## Not yet
 
-- Status overlay per tile (HP, hunting, drops), from the userscript through a preload bridge.
+- Status overlay per tile (HP, hunting).

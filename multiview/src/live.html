@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; script-src 'self'; img-src item-icon:">
+<title>Live</title>
+<style>
+  :root {
+    --bg: #1a1b26; --panel: #24283b; --border: #3b4261;
+    --text: #c0caf5; --muted: #9aa5ce; --accent: #7aa2f7; --gold: #e0af68;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { display: flex; flex-direction: column; gap: 12px; padding: 12px; overflow: hidden;
+    background: var(--bg); color: var(--text); font: 13px/1.35 system-ui, sans-serif; }
+
+  #characters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .card { padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--panel); min-width: 0; }
+  .card.empty { color: var(--muted); border-style: dashed; background: none; }
+  .card .line { display: flex; justify-content: space-between; gap: 8px; }
+  .card .name { font-weight: 600; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .card .level { color: var(--gold); white-space: nowrap; }
+  .card .small { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .card .track { height: 5px; margin-top: 6px; border-radius: 3px; background: var(--bg); overflow: hidden; }
+  .card .fill { height: 100%; background: var(--accent); }
+
+  #filters { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  #filters button { height: 26px; padding: 0 12px; border-radius: 4px; border: 1px solid var(--border);
+    background: var(--panel); color: var(--muted); font: inherit; cursor: pointer; }
+  #filters button:hover { color: var(--text); border-color: var(--accent); }
+  #filters button[aria-pressed="true"] { color: var(--gold); border-color: var(--gold); }
+  #total { margin-left: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  #log { flex: 1; min-height: 0; overflow-y: auto; border: 1px solid var(--border); border-radius: 6px; }
+  .row { display: grid; grid-template-columns: 48px minmax(0, 1fr) minmax(0, 220px) 170px; align-items: center; gap: 12px;
+    padding: 0 12px; height: 42px; border-bottom: 1px solid #2a2f45; }
+  .row[hidden] { display: none; }
+  #rows .row { content-visibility: auto; contain-intrinsic-size: auto 42px; }
+  #rows .row:hover { background: var(--panel); }
+  .head { position: sticky; top: 0; z-index: 1; height: 30px; background: var(--panel); color: var(--muted); font-size: 12px; }
+  .row img { width: 32px; height: 32px; image-rendering: pixelated; }
+  .row img.missing { visibility: hidden; }
+  .row span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .row .item { text-transform: capitalize; }
+  .row .item b { color: var(--gold); font-weight: 600; margin-left: 6px; text-transform: none; }
+  .row .who, .row .when { color: var(--muted); }
+  .row .when { font-variant-numeric: tabular-nums; }
+  #none { padding: 24px; text-align: center; color: var(--muted); }
+</style>
+</head>
+<body>
+  <section id="characters" aria-label="Characters"></section>
+  <div id="filters"></div>
+  <section id="log" aria-label="Drops">
+    <div class="row head"><span></span><span>Item</span><span>Dropped by</span><span>When</span></div>
+    <div id="rows"></div>
+    <div id="none">No drops yet.</div>
+  </section>
+  <script src="live.js"></script>
+</body>
+</html>

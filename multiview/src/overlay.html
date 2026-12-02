@@ -24,10 +24,9 @@
   .tile .label b { color: var(--gold); margin-right: 6px; }
   .tile:hover .label { border-color: var(--accent); }
 
-  /* Focus mode: a thin bar. */
-  #bar { display: none; height: 32px; box-sizing: border-box; align-items: center; gap: 6px; padding: 0 8px;
+  /* Tab bar, in every mode. */
+  #bar { position: relative; display: flex; height: 32px; box-sizing: border-box; align-items: center; gap: 6px; padding: 0 8px;
     background: var(--bg); border-bottom: 1px solid var(--border); }
-  body.focus #bar { display: flex; }
   #bar button { height: 24px; padding: 0 10px; border-radius: 4px; border: 1px solid var(--border);
     background: #24283b; color: var(--muted); font: inherit; cursor: pointer; white-space: nowrap;
     max-width: 220px; overflow: hidden; text-overflow: ellipsis; }

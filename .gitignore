@@ -1,2 +1,4 @@
 node_modules/
 /dist
+/multiview/drops.log
+/multiview/item-icons.sqlite*

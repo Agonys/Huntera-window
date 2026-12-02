@@ -3,9 +3,17 @@
 // The script text comes from the main process (it reads ../dist/huntera.user.js
 // on every page load, so a rebuild + view reload picks up the new version).
 // Only on huntera.com.br, like the userscript's @match.
-const { ipcRenderer, webFrame } = require('electron');
+const { contextBridge, ipcRenderer, webFrame } = require('electron');
 
 if (location.origin === 'https://huntera.com.br') {
+  // For src/controllers/multiview-feed.js: report only, nothing that acts on the game.
+  contextBridge.exposeInMainWorld('hunteraMultiview', {
+    character: (data) => ipcRenderer.send('character', data),
+    drop: (drop) => ipcRenderer.send('drop', drop),
+    needsIcon: (itemId) => ipcRenderer.invoke('needs-icon', itemId),
+    icon: (itemId, dataUrl) => ipcRenderer.send('icon', itemId, dataUrl),
+  });
+
   window.addEventListener('DOMContentLoaded', () => {
     const source = ipcRenderer.sendSync('userscript-source');
     if (source) webFrame.executeJavaScript(source).catch((err) => console.error('[multiview] userscript failed', err));

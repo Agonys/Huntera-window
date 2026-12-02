@@ -2,14 +2,7 @@
 // drops an item worth at least the configured threshold, styled after the
 // game's own "RARE DROP" world notice.
 //
-// Detection, from server messages:
-//   "loot-drop" {item}  an item was looted straight to you (auto-loot)
-//   "loot-add"  {item}  an item landed in the Session Loot window. Stackable
-//                       items keep one uid there, and the message carries the
-//                       new stack total, so the drop is the increase per uid.
-//   "loot-remove" / "loot-update" keep that per-uid count in sync (no alerts).
-// (The Hunt Analyzer's loot list only counts items you take, so it misses
-// Session Loot drops.)
+// Detection: core/loot-drops.js (auto-loot and Session Loot drops).
 //
 // Value = unit value from inventory.itemValue (the same as the price-highlight
 // rules: Own value → Npc / Auction). Threshold and duration come from
@@ -18,6 +11,7 @@
 import { css } from '../core/dom.js';
 import { api, game } from '../core/game.js';
 import { itemValue } from '../core/inventory.js';
+import { onDrop } from '../core/loot-drops.js';
 import { priceState, alertThreshold, ruleFor } from '../core/price-rules.js';
 
 const STACK_CLASS = 'tm-drop-stack';
@@ -281,42 +275,12 @@ export function dropAlerts() {
 
   /* ---------- detection ---------- */
 
-  const sessionLoot = new Map(); // uid -> count currently in the Session Loot window
-
-  function consider(item, count, where) {
-    if (!priceState.alert.enabled || !item || count <= 0) return;
+  onDrop((item, count, where) => {
+    if (!priceState.alert.enabled) return;
     const value = itemValue(item.itemId);
     if (typeof value === 'number' && value >= Math.max(1, alertThreshold())) {
       show({ itemId: item.itemId, name: item.name, count, value, where });
     }
-  }
-
-  function onMessage(msg) {
-    switch (msg?.type) {
-      case 'loot-drop':
-        consider(msg.item, msg.item?.count ?? 1, 'looted');
-        break;
-      case 'loot-add': {
-        const { item } = msg;
-        if (!item) break;
-        const before = sessionLoot.get(item.uid) ?? 0;
-        sessionLoot.set(item.uid, item.count ?? 1);
-        consider(item, (item.count ?? 1) - before, 'session');
-        break;
-      }
-      case 'loot-remove':
-        sessionLoot.delete(msg.uid);
-        break;
-      case 'loot-update':
-        sessionLoot.clear();
-        for (const it of msg.slots ?? []) if (it) sessionLoot.set(it.uid, it.count ?? 1);
-        break;
-    }
-  }
-
-  game.onReady((gs) => {
-    for (const it of gs.loot?.() ?? []) if (it) sessionLoot.set(it.uid, it.count ?? 1);
-    gs.socket.messages$.subscribe(onMessage);
   });
 
   // Preview with the most valuable item you're carrying.

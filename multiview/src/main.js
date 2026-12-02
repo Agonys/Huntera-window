@@ -3,29 +3,37 @@
 // Overview: 2x2 grid of live views, zoomed out so the game keeps its desktop
 // layout. A transparent overlay on top catches clicks (a click picks a slot;
 // it never reaches the game). Focus: one view fills the window below a thin
-// bar; the others are hidden. Hotkeys: Ctrl+1..4 focus a slot, Ctrl+0 / Ctrl+`
-// back to the overview. Ctrl+Shift+F12: DevTools of the view in front.
+// bar; the others are hidden. Live: character data and the drop log of all slots.
+// Hotkeys: Ctrl+1..4 focus a slot, Ctrl+5 Live, Ctrl+0 / Ctrl+` overview. Ctrl+Shift+F12: DevTools of the view in front.
 //
 // Every slot has its own persistent storage partition (`persist:slotN`), so
 // cookies (the game's session) and localStorage are separate per slot, like
 // four browser profiles.
 const fs = require('node:fs');
 const path = require('node:path');
-const { app, BaseWindow, Menu, WebContentsView, ipcMain, shell } = require('electron');
+const { app, BaseWindow, Menu, WebContentsView, ipcMain, protocol, shell } = require('electron');
+const { createDropStore } = require('./drop-store');
+const { createIconStore } = require('./icon-store');
 
 const GAME_URL = 'https://huntera.com.br';
 const SLOTS = 4; // the game allows at most 4 accounts per person: never more
-const BAR = 32; // focus-mode bar height (px)
+const BAR = 32; // tab bar height (px)
 const GAP = 2; // gap between overview tiles (px)
 const OVERVIEW_ZOOM = 0.5;
 const BG = '#1a1b26';
+const DROPS_LOG = path.join(__dirname, '..', 'drops.log');
+const ICONS_DB = path.join(__dirname, '..', 'item-icons.sqlite');
+const LIVE_PUSH_MS = 250; // Live tab updates are sent at most this often
 // The Huntera Tweaks userscript, built by `pnpm build` in the project root.
 const USERSCRIPT = path.join(__dirname, '..', '..', 'dist', 'huntera.user.js');
 
 let win;
 let overlay;
-const slots = []; // { view, name } (name = nickname, '' until a character is in game)
-let focused = null; // null = overview, else slot index
+let live;
+let drops;
+let icons;
+const slots = []; // { view, name, character } (name = nickname, '' until a character is in game)
+let focused = null; // null = overview, 'live' = Live tab, else slot index
 
 function createSlot(i) {
   const view = new WebContentsView({
@@ -38,7 +46,7 @@ function createSlot(i) {
     },
   });
   view.setBackgroundColor(BG);
-  const slot = { view, name: '' };
+  const slot = { view, name: '', character: null };
   const wc = view.webContents;
 
   // Links meant for a new tab (Twitch, Discord, ...) open in the system browser.
@@ -47,7 +55,7 @@ function createSlot(i) {
     return { action: 'deny' };
   });
   // New page = not in game yet; game-preload reports the nickname again.
-  wc.on('did-navigate', () => { slot.name = ''; sendState(); });
+  wc.on('did-navigate', () => { slot.name = ''; slot.character = null; sendState(); pushLive(); });
   wc.on('did-finish-load', () => applyZoom(i)); // a navigation resets the zoom
   wc.on('before-input-event', onHotkey);
 
@@ -70,6 +78,45 @@ function createOverlay() {
   return view;
 }
 
+function createLive() {
+  const view = new WebContentsView({
+    webPreferences: { preload: path.join(__dirname, 'live-preload.js'), contextIsolation: true, sandbox: true },
+  });
+  view.setBackgroundColor(BG);
+  view.webContents.on('before-input-event', onHotkey);
+  view.webContents.on('did-finish-load', () => pushLive(true));
+  view.webContents.loadFile(path.join(__dirname, 'live.html'));
+  return view;
+}
+
+// Live tab updates: only while it is open, batched. `full` sends the whole
+// history (tab opened); otherwise just what's new since the last push.
+let liveTimer = null;
+let liveDrops = [];
+let liveIcons = [];
+function pushLive(full = false) {
+  if (focused !== 'live' || !live) { liveDrops = []; liveIcons = []; return; }
+  if (!full) {
+    liveTimer ??= setTimeout(sendLive, LIVE_PUSH_MS, false);
+    return;
+  }
+  sendLive(true);
+}
+function sendLive(full) {
+  clearTimeout(liveTimer);
+  liveTimer = null;
+  if (focused !== 'live' || !win) return;
+  live.webContents.send('live', {
+    full,
+    drops: full ? drops.all() : liveDrops,
+    oldest: drops.oldestId(),
+    icons: liveIcons,
+    characters: slots.map((s) => s.character),
+  });
+  liveDrops = [];
+  liveIcons = [];
+}
+
 function applyZoom(i) {
   const zoom = focused === null ? OVERVIEW_ZOOM : 1;
   const wc = slots[i].view.webContents;
@@ -79,11 +126,12 @@ function applyZoom(i) {
 function layout() {
   if (!win) return;
   const { width, height } = win.getContentBounds();
+  live.setVisible(focused === 'live');
   if (focused === null) {
     const w = Math.floor((width - GAP) / 2);
-    const h = Math.floor((height - GAP) / 2);
+    const h = Math.floor((height - BAR - GAP) / 2);
     slots.forEach(({ view }, i) => {
-      view.setBounds({ x: (i % 2) * (w + GAP), y: Math.floor(i / 2) * (h + GAP), width: w, height: h });
+      view.setBounds({ x: (i % 2) * (w + GAP), y: BAR + Math.floor(i / 2) * (h + GAP), width: w, height: h });
       view.setVisible(true);
       view.webContents.setAudioMuted(true);
       applyZoom(i);
@@ -97,6 +145,7 @@ function layout() {
       if (on) view.setBounds({ x: 0, y: BAR, width, height: height - BAR });
       applyZoom(i);
     });
+    if (focused === 'live') live.setBounds({ x: 0, y: BAR, width, height: height - BAR });
     overlay.setBounds({ x: 0, y: 0, width, height: BAR });
   }
   sendState();
@@ -109,7 +158,7 @@ function sendState() {
     slots: slots.map((s, i) => ({ index: i, title: s.name ? `Huntera - ${s.name}` : 'Huntera' })),
     tile: (() => {
       const { width, height } = win.getContentBounds();
-      return { w: Math.floor((width - GAP) / 2), h: Math.floor((height - GAP) / 2), gap: GAP };
+      return { w: Math.floor((width - GAP) / 2), h: Math.floor((height - BAR - GAP) / 2), gap: GAP, top: BAR };
     })(),
   });
 }
@@ -119,6 +168,13 @@ function focusSlot(i) {
   focused = i;
   layout();
   slots[i].view.webContents.focus();
+}
+
+function showLive() {
+  focused = 'live';
+  layout();
+  live.webContents.focus();
+  pushLive(true);
 }
 
 function showOverview() {
@@ -131,7 +187,7 @@ function onHotkey(event, input) {
   if (input.type !== 'keyDown') return;
   if (input.key === 'F12' && input.control && input.shift) { // DevTools of the view in front
     event.preventDefault();
-    (focused === null ? overlay : slots[focused].view).webContents.toggleDevTools();
+    (focused === null ? overlay : focused === 'live' ? live : slots[focused].view).webContents.toggleDevTools();
     return;
   }
   if (!input.control || input.alt || input.meta || input.shift) return;
@@ -139,6 +195,9 @@ function onHotkey(event, input) {
   if (input.key === '0' || input.key === '`' || input.code === 'Backquote') {
     event.preventDefault();
     showOverview();
+  } else if (input.key === '5') {
+    event.preventDefault();
+    showLive();
   } else if (/^[1-4]$/.test(input.key)) {
     event.preventDefault();
     focusSlot(Number(input.key) - 1);
@@ -148,17 +207,32 @@ function onHotkey(event, input) {
 // Dev only: MULTIVIEW_DEBUG_PORT=9333 exposes the views over the DevTools protocol.
 if (process.env.MULTIVIEW_DEBUG_PORT) app.commandLine.appendSwitch('remote-debugging-port', process.env.MULTIVIEW_DEBUG_PORT);
 
+// Item icons for the Live tab: item-icon://icon/<itemId>
+protocol.registerSchemesAsPrivileged([{ scheme: 'item-icon', privileges: { standard: true, secure: true } }]);
+
 // One app instance: a second launch just brings the existing window forward.
-if (!app.requestSingleInstanceLock()) app.quit();
+const firstInstance = app.requestSingleInstanceLock();
+if (!firstInstance) app.quit();
 app.on('second-instance', () => { if (win) { win.restore(); win.focus(); } });
 
 app.whenReady().then(() => {
+  if (!firstInstance) return; // quitting: don't touch the log or the icon database
+  drops = createDropStore(DROPS_LOG);
+  icons = createIconStore(ICONS_DB);
+  protocol.handle('item-icon', (req) => {
+    const png = icons.get(Number(new URL(req.url).pathname.slice(1)));
+    return png
+      ? new Response(png, { headers: { 'content-type': 'image/png', 'cache-control': 'max-age=31536000, immutable' } })
+      : new Response('', { status: 404 });
+  });
   Menu.setApplicationMenu(null); // no File/Edit/View bar; the game gets the whole window
   win = new BaseWindow({ width: 1600, height: 900, backgroundColor: BG, title: 'Huntera Multiview' });
   for (let i = 0; i < SLOTS; i++) {
     slots.push(createSlot(i));
     win.contentView.addChildView(slots[i].view);
   }
+  live = createLive();
+  win.contentView.addChildView(live);
   overlay = createOverlay();
   win.contentView.addChildView(overlay); // added last: on top
   win.on('resize', layout);
@@ -175,6 +249,35 @@ app.whenReady().then(() => {
     sendState();
   });
   ipcMain.on('focus-slot', (_e, i) => focusSlot(i));
+  // From multiview-feed.js in the game views. Only our own slots, values checked.
+  const slotOf = (e) => slots.find((s) => s.view.webContents === e.sender);
+  ipcMain.on('character', (e, c) => {
+    const slot = slotOf(e);
+    if (!slot) return;
+    slot.character = c && typeof c.name === 'string'
+      ? { name: c.name.slice(0, 64), vocation: String(c.vocation).slice(0, 64), level: Number(c.level) || 0, percent: Number(c.percent) || 0 }
+      : null;
+    pushLive();
+  });
+  ipcMain.on('drop', (e, d) => {
+    if (!slotOf(e) || !d || !Number.isInteger(d.itemId) || typeof d.name !== 'string' || typeof d.character !== 'string') return;
+    const entry = drops.add({
+      at: Number.isFinite(d.at) ? d.at : Date.now(),
+      character: d.character.slice(0, 64),
+      itemId: d.itemId,
+      name: d.name.slice(0, 128),
+      count: Number.isInteger(d.count) && d.count > 0 ? d.count : 1,
+    });
+    liveDrops.push(entry);
+    pushLive();
+  });
+  ipcMain.handle('needs-icon', (e, id) => !!slotOf(e) && Number.isInteger(id) && !icons.has(id));
+  ipcMain.on('icon', (e, id, dataUrl) => {
+    if (!slotOf(e) || !Number.isInteger(id) || !icons.add(id, dataUrl)) return;
+    liveIcons.push(id);
+    pushLive();
+  });
+  ipcMain.on('live', () => showLive());
   ipcMain.on('overview', () => showOverview());
   layout();
 });

@@ -13,6 +13,7 @@ import { huntReportColumns } from './controllers/hunt-report-columns.js';
 import { huntReportItemTiles } from './controllers/hunt-report-item-tiles.js';
 import { priceHighlights } from './controllers/price-highlights.js';
 import { dropAlerts } from './controllers/drop-alerts.js';
+import { multiviewFeed } from './controllers/multiview-feed.js';
 import { tradeWindowSize } from './controllers/trade-window-size.js';
 
 // localStorage keys of removed features, deleted on start.
@@ -36,6 +37,7 @@ const CONTROLLERS = {
   priceHighlights,     // Inventory: colour slot borders by item value (rules window from the ◈ button)
   dropAlerts,          // banner at the top when a hunt drops an item worth >= the alert threshold
   tradeWindowSize,     // bigger trade window (Store / Npc / Valuables / Auction / RMT)
+  multiviewFeed,       // inside the Multiview app only: reports character stats, drops and icons to its Live tab
 };
 
 // Guard against the script being injected twice into the same page.
