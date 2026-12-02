@@ -9,9 +9,10 @@
 //     alertMs = how long to show it as a valuable drop (null = not valuable)
 //   needsIcon(itemId) -> Promise<boolean>;  icon(itemId, pngDataUrl)
 import { SETTLE_MS, dropSource, trackDeaths } from '../core/drop-source.js';
+import { huntBalance, sessionLootWorth, trackBalance } from '../core/balance-meter.js';
 import { experienceRate, trackExperience } from '../core/exp-meter.js';
 import { game } from '../core/game.js';
-import { itemValue } from '../core/inventory.js';
+import { COINS, itemValue } from '../core/inventory.js';
 import { onDrop } from '../core/loot-drops.js';
 import { priceState, alertThreshold, ruleFor } from '../core/price-rules.js';
 
@@ -22,7 +23,6 @@ const VOCATIONS = {
   sorcerer: ['Sorcerer', 'Master Sorcerer'],
   druid: ['Druid', 'Elder Druid'],
 };
-const COINS = { 3031: 1, 3035: 100, 3043: 10000 }; // gold, platinum, crystal: no NPC price
 const ICON_SIZE = 64;
 const ICON_TIMEOUT_MS = 10_000;
 const POLL_MS = 1000;
@@ -51,6 +51,7 @@ export function multiviewFeed() {
 
   trackDeaths();
   trackExperience();
+  trackBalance();
   onDrop((item, count) => {
     const character = game.state.socket.playerName?.();
     if (!character) return; // watching someone else
@@ -89,8 +90,9 @@ function readCharacter(gs) {
     maxMana: stats.maxMana,
     manaRegen: stats.manaRegen,
     gold: gs.inventory?.()?.gold ?? null,
-    balance: readBalance(gs),
-    ...readLoot(gs),
+    ...readHunt(gs),
+    lootGold: coinsInLoot(gs),
+    lootItems: sessionLootWorth(gs),
     stamina: Number.isFinite(stats.staminaMs) ? Math.floor(stats.staminaMs / 60_000) : null, // minutes
     activity: readActivity(gs),
     dead: !!gs.death?.(),
@@ -109,23 +111,16 @@ function readRate(gs, stats) {
   };
 }
 
-/** Hunt Analyzer balance of the current hunt (loot - supplies), or null outside one. */
-function readBalance(gs) {
-  const a = gs.huntAnalyzer?.();
-  return a ? a.lootValue - a.waste : null;
+/** Loot, waste and what isn't sold yet in the current hunt; nulls outside one. */
+function readHunt(gs) {
+  const b = huntBalance(gs);
+  if (!b) return { loot: null, waste: null, balance: null, balanceEstimated: false, unsold: 0, balanceEstimate: null };
+  return { loot: b.loot, waste: b.waste, balance: b.loot - b.waste, balanceEstimated: b.estimated, unsold: b.unsold, balanceEstimate: b.estimate };
 }
 
-/** What lies in the Session Loot window: coins, and the worth of everything else. */
-function readLoot(gs) {
-  let lootGold = 0;
-  let lootItems = 0;
-  for (const it of gs.loot?.() ?? []) {
-    if (!it) continue;
-    const coin = COINS[it.itemId];
-    if (coin) lootGold += coin * it.count;
-    else lootItems += (itemValue(it.itemId) ?? 0) * it.count;
-  }
-  return { lootGold, lootItems };
+/** Coins in the Session Loot window. */
+function coinsInLoot(gs) {
+  return (gs.loot?.() ?? []).reduce((n, it) => n + (it ? (COINS[it.itemId] ?? 0) * it.count : 0), 0);
 }
 
 /** Hunt name, or another kind of fight; null = idle. */

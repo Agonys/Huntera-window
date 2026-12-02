@@ -1,6 +1,9 @@
 // Inventory helpers shared by controllers.
 import { game } from './game.js';
 
+/** Coin item id -> gp. The game lists no NPC price for them. */
+export const COINS = { 3031: 1, 3035: 100, 3043: 10000 };
+
 /** Inventory slot elements the game renders (backpack, satchel, equipment). */
 export const SLOT_SELECTOR = '.slot[data-pack], .slot[data-satchel], .slot[data-equip]';
 

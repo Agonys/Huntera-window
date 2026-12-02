@@ -276,7 +276,7 @@ function renderCharacters() {
 let goldKey = '';
 function renderGold() {
   const list = characters.filter((c) => c && c.gold !== null);
-  const key = JSON.stringify(list.map((c) => [c.name, c.gold, c.balance, c.lootGold, c.lootItems]));
+  const key = JSON.stringify(list.map((c) => [c.name, c.gold, c.loot, c.waste, c.balance, c.balanceEstimated, c.balanceEstimate, c.unsold, c.lootGold, c.lootItems]));
   if (key === goldKey) return;
   goldKey = key;
   const sum = (of) => list.reduce((n, c) => n + of(c), 0);
@@ -285,24 +285,37 @@ function renderGold() {
     e.append(el('span', null, label), el('span', null, value));
     return e;
   };
-  // Signed, coloured; no balance = not in a hunt.
-  const balanceLine = (n) => {
-    const e = line('', 'Hunt balance', n === null ? '–' : `${n > 0 ? '+' : ''}${gp(n)}`);
-    if (n) e.lastChild.className = n > 0 ? 'gain' : 'loss';
+  // '–' = not in a hunt; '~' = at least partly counted by us, not by the Hunt Analyzer.
+  const huntLine = (label, n, approx, cls = '') => {
+    const e = line('', label, n === null ? '–' : `${approx ? '~' : ''}${gp(n)}`);
+    if (n) e.lastChild.className = cls;
     return e;
   };
-  const withBalance = (c) => c.gold + (c.balance ?? 0);
-  const hunting = list.some((c) => c.balance !== null);
+  const balanceLine = (n, approx) => {
+    const e = huntLine('Balance', n, approx, n > 0 ? 'gain' : 'loss');
+    if (n > 0) e.lastChild.textContent = `${approx ? '~' : ''}+${gp(n)}`;
+    return e;
+  };
+  // Supplies and coins go through the gold itself, so only unsold loot is added to it.
+  const total = (c) => c.gold + c.unsold;
+  const hunting = list.filter((c) => c.balance !== null);
+  const approx = hunting.some((c) => c.balanceEstimated);
+  const huntSum = (of) => (hunting.length ? hunting.reduce((n, c) => n + of(c), 0) : null);
   $('gold').replaceChildren(
-    el('h2', null, 'Total gold (current + hunt balance)'),
-    el('div', 'sum', gp(sum(withBalance))),
+    el('h2', null, 'Total gold (current + unsold hunt loot)'),
+    el('div', 'sum', `${approx ? '~' : ''}${gp(sum(total))}`),
     line('', 'Current', gp(sum((c) => c.gold))),
-    balanceLine(hunting ? sum((c) => c.balance ?? 0) : null),
+    huntLine('Profit', huntSum((c) => c.loot), approx),
+    huntLine('Waste', huntSum((c) => c.waste), approx, 'loss'),
+    balanceLine(huntSum((c) => c.balance), approx),
     el('div', 'note', list.length ? `${list.length} of ${characters.length} characters in game` : 'No character in game'),
     ...list.map((c) => {
       const e = el('div', 'who');
-      e.append(line('main', c.name, gp(withBalance(c))), line('', 'Current', gp(c.gold)), balanceLine(c.balance),
-        line('', 'Session Loot (not in total)', gp(c.lootGold + c.lootItems)));
+      const balance = balanceLine(c.balance, c.balanceEstimated);
+      if (c.balance !== null && !c.balanceEstimated) balance.title = `From the Hunt Analyzer. Our estimate: ${gp(c.balanceEstimate)}`;
+      e.append(line('main', c.name, `${c.balanceEstimated ? '~' : ''}${gp(total(c))}`), line('', 'Current', gp(c.gold)),
+        huntLine('Profit', c.loot, c.balanceEstimated), huntLine('Waste', c.waste, c.balanceEstimated, 'loss'), balance,
+        line('', 'Session Loot (not counted)', gp(c.lootGold + c.lootItems)));
       return e;
     }),
   );

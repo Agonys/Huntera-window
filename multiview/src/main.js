@@ -261,6 +261,9 @@ app.whenReady().then(() => {
           expHour: Number.isFinite(c.expHour) ? c.expHour : null, expEstimated: !!c.expEstimated,
           levelMin: Number.isFinite(c.levelMin) ? c.levelMin : null,
           gold: Number.isFinite(c.gold) ? c.gold : null, balance: Number.isFinite(c.balance) ? c.balance : null,
+          loot: Number.isFinite(c.loot) ? c.loot : null, waste: Number.isFinite(c.waste) ? c.waste : null,
+          balanceEstimated: !!c.balanceEstimated, unsold: Number(c.unsold) || 0,
+          balanceEstimate: Number.isFinite(c.balanceEstimate) ? c.balanceEstimate : null,
           lootGold: Number(c.lootGold) || 0, lootItems: Number(c.lootItems) || 0,
           stamina: Number.isFinite(c.stamina) ? c.stamina : null,
           activity: typeof c.activity === 'string' ? c.activity.slice(0, 64) : null, dead: !!c.dead, online: !!c.online }
