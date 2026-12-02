@@ -207,12 +207,16 @@ $('search').addEventListener('input', applyFilters);
 
 /* ---------- characters ---------- */
 
-/** A bar with text on it. */
-function vital(cls, percent, center, left, right) {
-  const e = el('div', `vital ${cls}`);
-  const fill = el('div', 'fill');
+/** A bar with text on it. `old` (the same bar before) is updated in place, so its width animates. */
+function vital(old, cls, percent, center, left, right) {
+  const e = old ?? el('div');
+  if (!old) e.append(el('div', 'fill'), el('span', 'left'), el('span'), el('span', 'right'));
+  e.className = `vital ${cls}`;
+  const [fill, l, c, r] = e.children;
   fill.style.width = `${Math.min(100, Math.max(0, percent))}%`;
-  e.append(fill, el('span', 'left', left), el('span', null, center), el('span', 'right', right));
+  l.textContent = left;
+  c.textContent = center;
+  r.textContent = right;
   return e;
 }
 const ratio = (n, max) => (max > 0 ? (n / max) * 100 : 0);
@@ -241,34 +245,56 @@ function rate(c) {
   return e;
 }
 
+const cards = []; // per slot: { name, card, bars }; kept while the same character is in it
+function characterCard(c, i) {
+  if (!c) {
+    cards[i] = null;
+    return el('div', 'card empty', `Slot ${i + 1}: not in game`);
+  }
+  const kept = cards[i]?.name === c.name ? cards[i] : null;
+  const bars = kept?.bars ?? {};
+  const card = kept?.card ?? el('div');
+  const [state, label] = status(c);
+  card.className = `card ${state}`;
+  const line = (cls, ...children) => {
+    const e = el('div', `line ${cls}`);
+    e.append(...children);
+    return e;
+  };
+  const badge = el('span', 'badge', label);
+  badge.title = label;
+  const hp = ratio(c.health, c.maxHealth);
+  bars.hp = vital(bars.hp, hp < 30 ? 'hp low' : 'hp', hp, `${c.health} / ${c.maxHealth}`, '', regen(c.healthRegen));
+  bars.mana = vital(bars.mana, 'mana', ratio(c.mana, c.maxMana), `${c.mana} / ${c.maxMana}`, '', regen(c.manaRegen));
+  bars.exp = vital(bars.exp, 'exp', c.percent, '', `Lv ${c.level}`, `${c.percent.toFixed(1)}%`);
+  bars.stamina = c.stamina == null ? null : vital(bars.stamina, c.stamina < STAMINA_LOW_MIN ? 'stamina low' : 'stamina',
+    ratio(c.stamina, STAMINA_MAX_MIN), '', 'Stamina', `${hours(c.stamina)}h`);
+
+  const head = line('', el('span', 'name', c.name), el('span', 'level', c.vocation));
+  const foot = line('foot', badge, rate(c));
+  if (kept && !bars.stamina === !kept.hasStamina) {
+    // The bars must stay in the document: moving them would cancel the animation.
+    card.firstChild.replaceWith(head);
+    card.lastChild.replaceWith(foot);
+  } else {
+    card.replaceChildren(head, bars.hp, bars.mana, bars.exp, ...(bars.stamina ? [bars.stamina] : []), foot);
+  }
+  cards[i] = { name: c.name, card, bars, hasStamina: !!bars.stamina };
+  return card;
+}
+
 let charactersKey = '';
 function renderCharacters() {
   const key = JSON.stringify(characters);
   if (key === charactersKey) return;
   charactersKey = key;
-  charactersEl.replaceChildren(...characters.map((c, i) => {
-    if (!c) return el('div', 'card empty', `Slot ${i + 1}: not in game`);
-    const [state, label] = status(c);
-    const card = el('div', `card ${state}`);
-    const line = (cls, ...children) => {
-      const e = el('div', `line ${cls}`);
-      e.append(...children);
-      return e;
-    };
-    const badge = el('span', 'badge', label);
-    badge.title = label;
-    const hp = ratio(c.health, c.maxHealth);
-    card.append(
-      line('', el('span', 'name', c.name), el('span', 'level', c.vocation)),
-      vital(hp < 30 ? 'hp low' : 'hp', hp, `${c.health} / ${c.maxHealth}`, '', regen(c.healthRegen)),
-      vital('mana', ratio(c.mana, c.maxMana), `${c.mana} / ${c.maxMana}`, '', regen(c.manaRegen)),
-      vital('exp', c.percent, '', `Lv ${c.level}`, `${c.percent.toFixed(1)}%`),
-      c.stamina == null ? '' : vital(c.stamina < STAMINA_LOW_MIN ? 'stamina low' : 'stamina',
-        ratio(c.stamina, STAMINA_MAX_MIN), '', 'Stamina', `${hours(c.stamina)}h`),
-      line('foot', badge, rate(c)),
-    );
-    return card;
-  }));
+  characters.forEach((c, i) => {
+    const card = characterCard(c, i);
+    const at = charactersEl.children[i];
+    if (!at) charactersEl.append(card);
+    else if (at !== card) at.replaceWith(card);
+  });
+  while (charactersEl.children.length > characters.length) charactersEl.lastChild.remove();
 }
 
 /* ---------- gold ---------- */
