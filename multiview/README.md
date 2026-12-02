@@ -14,14 +14,20 @@ switches between them, and never sends input to a view you aren't looking at.
 - Hidden slots keep running (`backgroundThrottling: false`). Only the focused slot plays
   sound; everything is muted in the overview.
 - Links that open a new tab (Twitch, Discord…) go to your system browser.
+- **Huntera Tweaks built in:** every game view runs the userscript (`../dist/huntera.user.js`),
+  like Tampermonkey with `@grant none`. Settings are per slot (each has its own localStorage).
 
 ## Run
 
 ```sh
 cd multiview
 pnpm install
-pnpm start
+pnpm start        # builds the userscript in the project root, then starts the app
+pnpm start:only   # start without rebuilding
 ```
+
+After changing the userscript: `pnpm build` in the project root, then reload the view
+(it reads the file fresh on every page load).
 
 Electron 45 downloads its Chromium build on first start (~270 MB, into `node_modules`).
 
@@ -34,9 +40,9 @@ protocol (`http://127.0.0.1:9333/json/list`).
 |---|---|
 | `src/main.js` | Main process: one `BaseWindow`, four game `WebContentsView`s (one partition each) and a transparent overlay view on top. `layout()` places them for overview or focus mode, sets zoom and mute. Hotkeys via `before-input-event` on every view. Single-instance lock. |
 | `src/overlay.html`, `src/overlay.js` | Overlay page: in overview, one transparent hit-area per tile with its label; in focus mode, the top bar. Rebuilt from the `state` message (`{ focused, slots, tile }`). |
-| `src/overlay-preload.js` | The overlay's only bridge: `window.multiview.focusSlot(i)`, `.overview()`, `.onState(fn)`. Game views get no preload. |
+| `src/overlay-preload.js` | The overlay's only bridge: `window.multiview.focusSlot(i)`, `.overview()`, `.onState(fn)`. |
+| `src/game-preload.js` | Game views' preload: on `DOMContentLoaded` (like `@run-at document-idle`), only on `https://huntera.com.br`, asks main for the userscript text (`userscript-source`, sync IPC; main reads `../dist/huntera.user.js` fresh and answers only its own slots) and runs it in the page with `webFrame.executeJavaScript`. Exposes nothing to the page. |
 
 ## Not yet
 
-- Injecting the userscript (`../dist/huntera.user.js`) into each view.
 - Status overlay per tile (HP, hunting, drops), from the userscript through a preload bridge.

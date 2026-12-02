@@ -9,6 +9,7 @@
 // Every slot has its own persistent storage partition (`persist:slotN`), so
 // cookies (the game's session) and localStorage are separate per slot, like
 // four browser profiles.
+const fs = require('node:fs');
 const path = require('node:path');
 const { app, BaseWindow, Menu, WebContentsView, ipcMain, shell } = require('electron');
 
@@ -18,6 +19,8 @@ const BAR = 32; // focus-mode bar height (px)
 const GAP = 2; // gap between overview tiles (px)
 const OVERVIEW_ZOOM = 0.5;
 const BG = '#1a1b26';
+// The Huntera Tweaks userscript, built by `pnpm build` in the project root.
+const USERSCRIPT = path.join(__dirname, '..', '..', 'dist', 'huntera.user.js');
 
 let win;
 let overlay;
@@ -28,6 +31,7 @@ function createSlot(i) {
   const view = new WebContentsView({
     webPreferences: {
       partition: `persist:slot${i + 1}`,
+      preload: path.join(__dirname, 'game-preload.js'), // injects the userscript
       backgroundThrottling: false, // views you aren't looking at keep running
       contextIsolation: true,
       sandbox: true,
@@ -157,6 +161,11 @@ app.whenReady().then(() => {
   win.contentView.addChildView(overlay); // added last: on top
   win.on('resize', layout);
   win.on('closed', () => { win = null; });
+  // Game views ask for the userscript on every page load (read fresh: rebuild + reload updates it).
+  ipcMain.on('userscript-source', (e) => {
+    const isSlot = slots.some((s) => s.view.webContents === e.sender);
+    try { e.returnValue = isSlot ? fs.readFileSync(USERSCRIPT, 'utf8') : ''; } catch { e.returnValue = ''; }
+  });
   ipcMain.on('focus-slot', (_e, i) => focusSlot(i));
   ipcMain.on('overview', () => showOverview());
   layout();

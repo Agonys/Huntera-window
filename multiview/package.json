@@ -1,12 +1,13 @@
 {
   "name": "huntera-multiview",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Up to 4 Huntera accounts in one window: 2x2 overview, click a tile to play it full size.",
   "main": "src/main.js",
   "type": "commonjs",
   "scripts": {
-    "start": "electron ."
+    "start": "pnpm --dir .. build && electron .",
+    "start:only": "electron ."
   },
   "devDependencies": {
     "electron": "^45.5.0"
