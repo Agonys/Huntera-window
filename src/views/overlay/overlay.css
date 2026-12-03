@@ -52,6 +52,7 @@ body.overview #grid {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  cursor: pointer;
 }
 /* In the corner nearest the middle of the window. */
 .tile.left .label {
@@ -280,7 +281,7 @@ body.live #ticker {
   font: inherit;
   cursor: pointer;
 }
-.tile .account:hover {
+.tile .label:hover .account {
   color: var(--text);
   background: var(--border);
 }

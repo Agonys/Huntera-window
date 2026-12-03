@@ -154,7 +154,7 @@ app.whenReady().then(async () => {
       for (const [tile, type] of [[first, 'dragstart'], [third, 'dragover'], [third, 'drop'], [first, 'dragend']]) tile.dispatchEvent(new DragEvent(type, { bubbles: true, cancelable: true, dataTransfer }));
     }`);
     await record('tiles swapped by dragging', placesNow);
-    await run(overlay, 'document.querySelectorAll(".tile .account")[1].click()');
+    await run(overlay, 'document.querySelectorAll(".tile .label")[1].click()');
     await record('account menu', menuNow);
     await run(overlay, 'document.getElementById("settings-button").click()');
     await choose(0);

@@ -1,4 +1,5 @@
 import { createNode } from '../../shared/dom';
+import { openAccountMenuOnClick } from './openAccountMenuOnClick';
 
 export function createAccountButton(place: number): HTMLElement {
   const button = createNode('button', {
@@ -8,11 +9,7 @@ export function createAccountButton(place: number): HTMLElement {
     attributes: { type: 'button', 'aria-label': `Change the account of slot ${place + 1}` },
   });
 
-  button.addEventListener('click', (event) => {
-    // Not a click on the tile behind it.
-    event.stopPropagation();
-    window.multiview.showAccountMenu(place);
-  });
+  openAccountMenuOnClick(button, place);
 
   return button;
 }

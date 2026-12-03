@@ -9,7 +9,7 @@ them, and never sends input to a view you aren't looking at.
 - **Settings** (⚙ in the top right corner): the layout, 1×1, 2×1 or 2×2. It is also how many
   game views are open; closing one with a character in game asks first.
 - **Accounts and places:** drag a tile onto another one in the overview to swap them, without a
-  reload. ▾ on a tile (or right-click on a tile or tab) picks which account this place shows; the
+  reload. Click a tile's label (or right-click a tile or tab) picks which account this place shows; the
   menu says which accounts are in game, logged in or not logged in. With 1×1 and 2×1 the ▾ is on
   the tabs too.
 - **Focus:** one view fills the window under the tab bar.

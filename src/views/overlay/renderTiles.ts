@@ -4,6 +4,7 @@ import { getTileBounds } from '../../shared/utils';
 import { addAccountMenu } from './addAccountMenu';
 import { createAccountButton } from './createAccountButton';
 import { isDragging, makeSwappable } from './makeSwappable';
+import { openAccountMenuOnClick } from './openAccountMenuOnClick';
 import { getElement } from '../utils';
 
 const grid = getElement('grid');
@@ -31,12 +32,15 @@ function createTile(slot: OverlayState['slots'][number], state: OverlayState): H
 
   const label = createNode('div', {
     className: 'label',
+    title: 'Change the account · drag to swap places',
     children: [
       createNode('b', { text: String(slotNumber) }),
       slot.title,
       createAccountButton(slot.index),
     ],
   });
+
+  openAccountMenuOnClick(label, slot.index);
 
   const tile = createNode('div', {
     className: `tile ${getPositionClasses(slot.index, columns)}`,
