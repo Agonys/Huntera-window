@@ -1,0 +1,60 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  section.inventory-window { position: absolute; left: 900px; top: 100px; width: 300px; height: 300px; }
+  section.adventure-window .hunt-list { height: 50px; overflow: auto; }
+  section.adventure-window .hunt-list div { height: 500px; }
+  .shop-window { position: relative; width: 400px; height: 200px; }
+</style>
+<script>
+  // Deterministic ids.
+  let seed = 1;
+  Math.random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+</script>
+<script type="module" src="/chunk-FAKE01.js"></script>
+<script type="module" src="/chunk-FAKE02.js"></script>
+</head>
+<body>
+<app-game-shell>
+  <header>
+    <div class="header-brand">Huntera</div>
+    <span class="header-character-name">PLAYER</span>
+    <div class="header-purse"><span class="header-coin-group">5</span></div>
+    <button id="nav-store" class="nav-glow" _ngcontent-abc title="Store" aria-label="Store"><span class="nav-chase"></span><span class="nav-label">Store</span></button>
+    <button id="nav-twitch">Twitch</button>
+  </header>
+</app-game-shell>
+<section class="chat-panel"><header><span>Chat</span><span class="window-actions"><button>x</button></span></header><div>messages</div></section>
+<section class="loot-window"><header>Loot</header><div></div></section>
+<section class="inventory-window">
+  <header><span>Inventory</span><button id="inventory-close">x</button></header>
+  <div class="slot" data-pack="0"></div>
+  <div class="slot" data-pack="1"></div>
+  <div class="slot" data-pack="2"></div>
+  <div class="slot" data-satchel="0"></div>
+  <div class="slot" data-equip="head"></div>
+</section>
+<div class="shop-window"><nav class="tabs"><button class="tab">Buy</button><button class="tab active">Sell</button></nav></div>
+<section class="trade-window" hidden><button class="trade-tab active" data-tab="store">Store</button><button class="trade-tab" data-tab="npc">Npc</button><button class="trade-tab" data-tab="auction">Auction</button></section>
+<section class="twitch-window" hidden><header>Twitch <button class="twitch-close">x</button></header></section>
+<section class="adventure-window hunts-view" hidden><nav><button data-tab="hunts" class="active">Hunts</button></nav><div class="hunt-list"><div></div></div></section>
+<div class="hunt-loot">
+  <div class="hunt-loot-head">head</div>
+  <div class="hunt-loot-entry">
+    <span class="hunt-loot-take-cell"><input type="checkbox" class="hunt-loot-auto" checked></span>
+    <label class="hunt-loot-take"><canvas></canvas><span class="hunt-loot-copy">sword</span><span class="hunt-loot-rarity">rare</span></label>
+    <span class="hunt-loot-sell-cell"><select class="hunt-loot-dispatch" aria-label="Dispatch sword"><option value="">Don't</option><option value="sell">Sell</option><option value="depot">Depot</option><option value="guild" disabled>Guild</option></select></span>
+  </div>
+</div>
+<section class="hunt-report-window" style="position:absolute;left:10px;top:400px;width:300px">
+  <header><span>Last hunt</span><button class="hunt-report-close">x</button></header>
+  <div class="hunt-report-body"></div>
+</section>
+<section class="options-settings">
+  <div class="options-tabs" _ngcontent-xyz><button role="tab" aria-selected="true">General</button><button role="tab" aria-selected="false">Sound</button></div>
+  <div class="options-entries">game options</div>
+</section>
+</body>
+</html>

@@ -1,0 +1,117 @@
+// Electron entry of the smoke test: the real app with the game site faked (no network).
+const fs = require('node:fs');
+const path = require('node:path');
+const { app, session, webContents, BaseWindow } = require('electron');
+
+const root = path.join(__dirname, '..', '..');
+const { main } = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+const fakeGame = path.join(__dirname, 'fakeGame');
+const GAME_ORIGIN = 'https://huntera.com.br';
+const SLOTS = 4;
+
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const steps = {};
+const errors = [];
+
+app.whenReady().then(() => {
+  for (let slot = 1; slot <= SLOTS; slot++) {
+    session.fromPartition(`persist:slot${slot}`).protocol.handle('https', (request) => {
+      const url = new URL(request.url);
+      if (url.origin !== GAME_ORIGIN) return new Response('', { status: 404 });
+      const name = url.pathname === '/' ? 'index.html' : path.basename(url.pathname);
+      const file = path.join(fakeGame, name);
+      if (!fs.existsSync(file)) return new Response('', { status: 404 });
+      const type = name.endsWith('.js') ? 'text/javascript' : 'text/html';
+      return new Response(fs.readFileSync(file, 'utf8').replace('PLAYER', `Player${slot}`), { headers: { 'content-type': type } });
+    });
+  }
+});
+
+app.on('web-contents-created', (_event, contents) => {
+  contents.on('console-message', ({ level, message }) => {
+    if (level === 'error' || level === 'warning') errors.push(message);
+  });
+  contents.on('preload-error', (_preloadEvent, _file, error) => errors.push(String(error)));
+});
+
+require(path.join(root, main));
+
+const views = () => BaseWindow.getAllWindows()[0].contentView.children;
+const games = () => views().filter((view) => view.webContents.getURL().startsWith(GAME_ORIGIN));
+const page = (title) => webContents.getAllWebContents().find((contents) => contents.getURL().endsWith(`${title}.html`));
+const run = (contents, code) => contents.executeJavaScript(code);
+const layoutNow = () => views().map((view) => ({
+  bounds: view.getBounds(),
+  visible: view.getVisible(),
+  zoom: view.webContents.getZoomFactor(),
+  muted: view.webContents.isAudioMuted(),
+}));
+const record = async (name, read, settleMs = 600) => {
+  await wait(settleMs);
+  steps[name] = await read();
+};
+const press = async (contents, keyCode, modifiers = ['control']) => {
+  contents.sendInputEvent({ type: 'keyDown', keyCode, modifiers });
+  contents.sendInputEvent({ type: 'keyUp', keyCode, modifiers });
+};
+
+app.whenReady().then(async () => {
+  try {
+    await wait(4000);
+    BaseWindow.getAllWindows()[0].setContentSize(1600, 900);
+    const overlay = page('overlay');
+    const live = page('live');
+    const bodyOf = (contents) => run(contents, 'document.body.outerHTML');
+
+    await record('overview', async () => ({ layout: layoutNow(), overlay: await bodyOf(overlay) }));
+
+    const scenario = fs.readFileSync(path.join(__dirname, 'scenario.js'), 'utf8');
+    steps.game = await run(games()[0].webContents, `(async () => {${scenario}})()`);
+
+    await run(overlay, 'document.querySelectorAll(".tile")[1].click()');
+    await record('focus by tile', async () => ({ layout: layoutNow(), overlay: await bodyOf(overlay) }));
+
+    await run(games()[0].webContents, `(async () => {
+      for (const on of [true]) document.querySelector('.tm-alert input[type="checkbox"]').click();
+      fake.emit({ type: 'loot-drop', item: { uid: 99, itemId: 100, count: 2, name: 'fire sword' } });
+      fake.emit({ type: 'loot-drop', item: { uid: 98, itemId: 100, count: 1, name: 'fire sword' } });
+    })()`);
+    await record('alert in the tab bar', () => run(overlay, 'document.getElementById("ticker").outerHTML'), 900);
+
+    await press(games()[1].webContents, '5');
+    await record('live by hotkey', async () => ({ layout: layoutNow(), live: await bodyOf(live) }), 1500);
+
+    await run(live, 'document.getElementById("merge").click()');
+    await record('live unmerged', () => run(live, '[...document.querySelectorAll("#rows .row")].map((row) => row.innerText)'));
+    await run(live, 'document.getElementById("min-on").click(); const min = document.getElementById("min"); min.value = "3k"; min.dispatchEvent(new Event("input"))');
+    await record('live minimum', () => run(live, '[document.getElementById("total").textContent, [...document.querySelectorAll("#rows .row:not([hidden])")].length]'));
+    await run(live, 'min.value = "x"; min.dispatchEvent(new Event("input")); const search = document.getElementById("search"); search.value = "golem"; search.dispatchEvent(new Event("input"))');
+    await record('live search', () => run(live, '[document.getElementById("filters").outerHTML, [...document.querySelectorAll("#rows .row:not([hidden])")].length]'));
+    await run(live, 'document.querySelectorAll("#names button")[1].click()');
+    await record('live character filter', () => run(live, 'document.getElementById("names").outerHTML'));
+    await record('live images', () => run(live, '[...document.querySelectorAll("#rows img")].map((img) => [img.dataset.item, img.naturalWidth])'));
+    await record('live settings', () => run(live, 'localStorage.getItem("live")'));
+
+    // Two messages inside one poll, then one more drop: pushed while Live is open.
+    await run(games()[0].webContents, 'fake.state.stamina = 600 * 60000; fake.state.gold = 20000; fake.emit({ type: "player-stats" }); fake.emit({ type: "loot-drop", item: { uid: 97, itemId: 200, count: 1, name: "small ruby" } })');
+    await record('live updated', () => run(live, '[document.getElementById("characters").outerHTML, document.getElementById("gold").outerHTML, document.querySelectorAll("#rows .row").length]'), 1500);
+
+    await press(live, '0');
+    await record('overview by hotkey', () => layoutNow());
+    await press(overlay, '3');
+    await record('focus by hotkey', () => layoutNow());
+    BaseWindow.getAllWindows()[0].setContentSize(1200, 700);
+    await record('resized', () => layoutNow());
+    await run(overlay, 'document.querySelector("#tabs button").click()');
+    await record('overview by tab', () => layoutNow());
+    games()[0].webContents.reload();
+    await record('reloaded', async () => ({ zoom: games()[0].webContents.getZoomFactor(), loaded: await run(games()[0].webContents, 'window.__hunteraTweaksLoaded') }), 3000);
+
+    steps.errors = errors;
+    fs.writeFileSync(process.env.SMOKE_OUTPUT, JSON.stringify(steps, null, 2));
+    app.exit(0);
+  } catch (error) {
+    console.error('SMOKE FAILED', error, errors);
+    app.exit(1);
+  }
+});

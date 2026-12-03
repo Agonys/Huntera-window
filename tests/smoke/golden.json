@@ -1,0 +1,814 @@
+{
+  "overview": {
+    "layout": [
+      {
+        "bounds": {
+          "x": 0,
+          "y": 32,
+          "width": 799,
+          "height": 433
+        },
+        "visible": true,
+        "zoom": 0.5,
+        "muted": true
+      },
+      {
+        "bounds": {
+          "x": 801,
+          "y": 32,
+          "width": 799,
+          "height": 433
+        },
+        "visible": true,
+        "zoom": 0.5,
+        "muted": true
+      },
+      {
+        "bounds": {
+          "x": 0,
+          "y": 467,
+          "width": 799,
+          "height": 433
+        },
+        "visible": true,
+        "zoom": 0.5,
+        "muted": true
+      },
+      {
+        "bounds": {
+          "x": 801,
+          "y": 467,
+          "width": 799,
+          "height": 433
+        },
+        "visible": true,
+        "zoom": 0.5,
+        "muted": true
+      },
+      {
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "visible": false,
+        "zoom": 1,
+        "muted": false
+      },
+      {
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1600,
+          "height": 900
+        },
+        "visible": true,
+        "zoom": 1,
+        "muted": false
+      }
+    ],
+    "overlay": "<body class=\"overview\">\n  <div id=\"grid\"><div class=\"tile left top\" title=\"Play slot 1 (Ctrl+1)\" style=\"left: 0px; top: 32px; width: 799px; height: 433px;\"><div class=\"label\"><b>1</b>Huntera - Player1</div></div><div class=\"tile right top\" title=\"Play slot 2 (Ctrl+2)\" style=\"left: 801px; top: 32px; width: 799px; height: 433px;\"><div class=\"label\"><b>2</b>Huntera - Player2</div></div><div class=\"tile left bottom\" title=\"Play slot 3 (Ctrl+3)\" style=\"left: 0px; top: 467px; width: 799px; height: 433px;\"><div class=\"label\"><b>3</b>Huntera - Player3</div></div><div class=\"tile right bottom\" title=\"Play slot 4 (Ctrl+4)\" style=\"left: 801px; top: 467px; width: 799px; height: 433px;\"><div class=\"label\"><b>4</b>Huntera - Player4</div></div></div>\n  <div id=\"bar\">\n    <div id=\"tabs\"><button class=\"active\" title=\"Back to the overview (Ctrl+0)\">◱ Overview</button><span class=\"sep\"></span><button title=\"Ctrl+1\">1 · Huntera - Player1</button><button title=\"Ctrl+2\">2 · Huntera - Player2</button><button title=\"Ctrl+3\">3 · Huntera - Player3</button><button title=\"Ctrl+4\">4 · Huntera - Player4</button><span class=\"sep\"></span><button title=\"Characters and drops of all slots (Ctrl+5)\">● Live</button></div>\n    <div id=\"ticker\" aria-live=\"polite\" hidden=\"\"></div>\n    <span class=\"hint\">Ctrl+1…4 slot · Ctrl+5 live · Ctrl+0 overview</span>\n  </div>\n  <script src=\"overlay.js\"></script>\n\n\n</body>"
+  },
+  "game": {
+    "api": [
+      "auctionPrice",
+      "gameState",
+      "onMessage",
+      "priceRules",
+      "sellAll",
+      "send",
+      "socketService",
+      "testDropAlert",
+      "ws"
+    ],
+    "rules": [
+      "#nav-store .nav-chase { display: none !important; }",
+      "#nav-store { animation: auto ease 0s 1 normal none running none !important; box-shadow: none !important; }",
+      "#tm-nav-auction .nav-glyph-art { filter: hue-rotate(160deg) saturate(1.2); }",
+      "#tm-nav-auction { animation: auto ease 0s 1 normal none running none !important; box-shadow: none !important; }",
+      ".hunt-loot .hunt-loot-head { display: none !important; }",
+      ".hunt-loot-entry .hunt-loot-copy { grid-column: 2; min-width: 0px; align-self: end; }",
+      ".hunt-loot-entry .hunt-loot-rarity { grid-column: 2; align-self: start; line-height: 1.2; margin: 0px !important; }",
+      ".hunt-loot-entry .hunt-loot-sell-cell { flex: 0 0 auto; }",
+      ".hunt-loot-entry .hunt-loot-take > canvas { grid-row: 1 / span 2; }",
+      ".hunt-loot-entry .hunt-loot-take { grid-template-columns: 32px minmax(0px, 1fr); gap: 1px 8px; align-items: center; flex: 1 1 auto; min-width: 0px; display: grid !important; }",
+      ".hunt-loot-entry .hunt-loot-take-cell { display: none !important; }",
+      ".hunt-loot-entry label.hunt-loot-take { cursor: pointer; }",
+      ".hunt-loot-entry select.hunt-loot-dispatch { display: none !important; }",
+      ".hunt-loot-entry.ignored { opacity: 0.5; }",
+      ".hunt-loot-entry.ignored:hover { opacity: 0.75; }",
+      ".hunt-loot-entry:not(.always) { cursor: pointer; user-select: none; transition: background 0.12s, opacity 0.12s, box-shadow 0.12s; }",
+      ".hunt-loot-entry:not(.always):hover { background: rgb(38, 43, 64); }",
+      ".hunt-loot-entry:not(.always):not(.ignored) { box-shadow: rgb(122, 162, 247) 3px 0px 0px inset; }",
+      ".options-settings.tm-options-active .options-entries:not(#options-panel-tm-tweaks) { display: none !important; }",
+      ".options-settings:not(.tm-options-active) #options-panel-tm-tweaks { display: none !important; }",
+      ".shop-window nav.tabs { position: relative; }",
+      ".tm-collapse-btn { cursor: pointer; font-weight: bold; min-width: 18px; }",
+      ".tm-dispatch-seg button { appearance: none; border-width: 0px 0px 0px 1px; border-style: none none none solid; border-color: currentcolor currentcolor currentcolor rgb(59, 66, 97); border-image: none; margin: 0px; padding: 3px 7px; min-width: 0px; background: transparent; color: rgb(154, 165, 206); font-family: inherit; font-size: 10px; font-weight: 600; line-height: 1.2; cursor: pointer; transition: background 0.12s, color 0.12s; }",
+      ".tm-dispatch-seg button.active { background: rgb(122, 162, 247); color: rgb(22, 22, 30); }",
+      ".tm-dispatch-seg button:disabled { opacity: 0.35; cursor: not-allowed; }",
+      ".tm-dispatch-seg button:first-child { border-left: 0px; }",
+      ".tm-dispatch-seg button:hover:not(:disabled):not(.active) { background: rgb(38, 43, 64); color: rgb(192, 202, 245); }",
+      ".tm-dispatch-seg { display: inline-flex; border: 1px solid rgb(59, 66, 97); border-radius: 4px; overflow: hidden; background: rgb(22, 22, 30); }",
+      ".tm-drop * { box-sizing: border-box; }",
+      ".tm-drop { --accent: #b991ed; position: relative; isolation: isolate; width: 320px; max-width: calc(-16px + 100vw); overflow: hidden; box-sizing: border-box; border-top-style: ; border-top-width: ; border-right-color: ; border-right-style: ; border-right-width: ; border-bottom-color: ; border-bottom-style: ; border-bottom-width: ; border-left-color: ; border-left-style: ; border-left-width: ; border-image-source: ; border-image-slice: ; border-image-width: ; border-image-outset: ; border-image-repeat: ; border-top-color: color-mix(in srgb, var(--accent) 70%, white 10%); border-radius: 8px; background: radial-gradient(ellipse at 18% 70%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 64%),\n        linear-gradient(115deg, #202133f5, #141a28fa 75%); box-shadow: 0 14px 45px #0008, 0 0 28px color-mix(in srgb, var(--accent) 10%, transparent), inset 0 1px #ffffff0a; color: rgb(229, 233, 245); font: 14px / 1.5 system-ui, sans-serif; pointer-events: auto; animation: 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0s 1 normal both running tm-drop-arrive; }",
+      ".tm-drop-body { display: flex; align-items: center; gap: 10px; padding: 7px 12px; }",
+      ".tm-drop-corners { position: absolute; inset: 0px; background-image: ; background-position-x: ; background-position-y: ; background-size: ; background-attachment: ; background-origin: ; background-clip: ; background-color: ; background-repeat: no-repeat; opacity: 0.7; }",
+      ".tm-drop-dismiss { display: grid; place-items: center; width: 20px; height: 20px; margin: -2px -3px -2px 0px; padding: 0px; border: 0px; border-radius: 4px; background: transparent; color: rgb(174, 180, 200); font: 16px / 1 system-ui; cursor: pointer; }",
+      ".tm-drop-dismiss:hover { color: rgb(255, 255, 255); background: rgba(255, 255, 255, 0.07); }",
+      ".tm-drop-head { display: flex; align-items: center; gap: 6px; min-height: 24px; padding: 3px 8px 3px 12px; border-bottom: 1px solid rgba(167, 155, 204, 0.086); color: rgb(167, 175, 198); font: 7px / 1.4 ui-monospace, monospace; letter-spacing: 0.12em; }",
+      ".tm-drop-info .tm-drop-value span { margin-right: 3px; color: rgb(117, 198, 207); font-size: 11px; }",
+      ".tm-drop-info .tm-drop-value { font-size: 9px; color: rgb(161, 172, 192); }",
+      ".tm-drop-info h2 { margin: 0px 0px 1px; color: color-mix(in srgb, var(--accent) 70%, white); font-size: 15px; font-weight: 600; line-height: 1.15; letter-spacing: -0.025em; text-transform: capitalize; overflow-wrap: anywhere; text-shadow: 0 0 22px color-mix(in srgb, var(--accent) 15%, transparent); }",
+      ".tm-drop-info p strong { color: rgb(224, 229, 243); font-weight: 600; }",
+      ".tm-drop-info p { margin: 0px; color: rgb(170, 177, 199); font-size: 10px; overflow-wrap: anywhere; }",
+      ".tm-drop-info { min-width: 0px; }",
+      ".tm-drop-item canvas { position: relative; width: 32px; height: 32px; image-rendering: pixelated; filter: drop-shadow(rgba(10, 8, 28, 0.8) 0px 3px 7px); }",
+      ".tm-drop-item { position: relative; flex: 0 0 46px; height: 46px; display: grid; place-items: center; background: radial-gradient(ellipse, color-mix(in srgb, var(--accent) 24%, transparent), transparent 72%); animation: 0.65s ease 0.12s 1 normal both running tm-drop-item; }",
+      ".tm-drop-life span { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), #83e1df); transform-origin: left center; animation: tm-drop-life var(--tm-drop-duration) linear forwards; }",
+      ".tm-drop-life { height: 2px; background: color-mix(in srgb, var(--accent) 11%, transparent); }",
+      ".tm-drop-orbit { position: absolute; inset: 4px; border: 1px solid color-mix(in srgb, var(--accent) 23%, transparent); border-radius: 8px; transform: rotate(45deg); }",
+      ".tm-drop-qty { position: absolute; right: 0px; bottom: 0px; padding: 0px 3px; border: 1px solid rgb(116, 96, 132); border-radius: 3px; background: rgb(26, 23, 39); color: rgb(228, 217, 241); font: 8px ui-monospace, monospace; }",
+      ".tm-drop-scan { position: absolute; z-index: 2; inset: 0px; pointer-events: none; background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.063) 47%, rgba(202, 251, 255, 0.098) 50%, transparent 65%); transform: translate(-120%); animation: 1.25s ease-out 0.15s 1 normal both running tm-drop-scan; }",
+      ".tm-drop-signal i { width: 2px; height: 4px; background: rgb(131, 221, 217); }",
+      ".tm-drop-signal i:nth-child(2) { height: 6px; }",
+      ".tm-drop-signal i:nth-child(3) { height: 9px; }",
+      ".tm-drop-signal { display: flex; gap: 2px; align-items: end; height: 9px; }",
+      ".tm-drop-stack { position: fixed; left: 50%; top: var(--tm-drop-top, 64px); z-index: 100000; display: flex; flex-direction: column; align-items: center; gap: 6px; transform: translateX(-50%); pointer-events: none; }",
+      ".tm-drop-tag { margin-left: auto; padding: 1px 5px; border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent); border-radius: 3px; background: color-mix(in srgb, var(--accent) 5%, transparent); color: color-mix(in srgb, var(--accent) 75%, white); font-size: 7px; letter-spacing: 0.07em; white-space: nowrap; }",
+      ".tm-drop.departing { animation: 300ms ease-out 0s 1 normal both running tm-drop-depart; }",
+      ".tm-drop::before { content: \"\"; position: absolute; left: 18%; top: 0px; width: 50%; height: 1px; background: linear-gradient(90deg, transparent, var(--accent), #81e3e7, transparent); box-shadow: 0 0 12px var(--accent); }",
+      ".tm-drop:hover .tm-drop-life span { animation-play-state: paused; }",
+      ".tm-price-window .tm-alert h3 input { margin: 0px; accent-color: rgb(122, 162, 247); cursor: pointer; }",
+      ".tm-price-window .tm-alert h3 label { display: flex; align-items: center; gap: 6px; cursor: pointer; }",
+      ".tm-price-window .tm-alert h3 { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(59, 66, 97, 0.75); }",
+      ".tm-price-window .tm-alert input.invalid { border-color: rgb(247, 118, 142); }",
+      ".tm-price-window .tm-alert input:disabled { color: rgb(86, 95, 137); }",
+      ".tm-price-window .tm-alert input:focus, .tm-price-window .tm-alert select:focus { outline: none; border-color: rgb(122, 162, 247); }",
+      ".tm-price-window .tm-alert input[type=\"text\"] { text-align: right; }",
+      ".tm-price-window .tm-alert select option { background: rgb(26, 27, 38); color: rgb(192, 202, 245); }",
+      ".tm-price-window .tm-alert select { border-left: 3px solid var(--tm-alert-color); font-family: inherit; cursor: pointer; }",
+      ".tm-price-window .tm-alert select, .tm-price-window .tm-alert input[type=\"text\"] { width: 100%; min-width: 0px; box-sizing: border-box; height: 22px; padding: 2px 5px; border: 1px solid rgba(59, 66, 97, 0.9); border-radius: 3px; background: rgba(16, 20, 24, 0.72); color: rgb(192, 202, 245); font: 0.75rem monospace; }",
+      ".tm-price-window .tm-alert-grid { display: grid; grid-template-columns: auto minmax(0px, 1fr) minmax(0px, 1fr); align-items: center; gap: 5px 6px; padding: 6px 8px 8px; }",
+      ".tm-price-window .tm-alert-label { color: rgb(154, 165, 206); font-size: 0.72rem; }",
+      ".tm-price-window .tm-alert-test { padding: 1px 7px; border: 1px solid rgb(59, 66, 97); border-radius: 3px; background: rgb(36, 40, 59); color: rgb(154, 165, 206); font-style: inherit; font-variant: inherit; font-weight: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 0.68rem; cursor: pointer; }",
+      ".tm-price-window .tm-alert-test:hover { border-color: rgb(122, 162, 247); color: rgb(122, 162, 247); }",
+      ".tm-price-window .tm-alert-unit { color: rgb(86, 95, 137); font: 0.72rem monospace; }",
+      ".tm-price-window .tm-alert.off .tm-alert-grid { opacity: 0.45; }",
+      ".tm-price-window .tm-price-add { flex: 0 0 auto; padding: 3px 9px; border: 1px solid rgb(59, 66, 97); border-radius: 4px; background: rgb(36, 40, 59); color: rgb(192, 202, 245); font-style: inherit; font-variant: inherit; font-stretch: inherit; font-size: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-weight: 600; cursor: pointer; }",
+      ".tm-price-window .tm-price-add:hover { border-color: rgb(122, 162, 247); color: rgb(122, 162, 247); }",
+      ".tm-price-window .tm-price-count { color: rgb(154, 165, 206); font: 0.7rem monospace; text-align: right; }",
+      ".tm-price-window .tm-price-dash { color: rgb(86, 95, 137); }",
+      ".tm-price-window .tm-price-del { padding: 0px; background: none; border: 0px; color: rgb(86, 95, 137); font-size: 0.9rem; line-height: 1; cursor: pointer; }",
+      ".tm-price-window .tm-price-del:hover { color: rgb(247, 118, 142); }",
+      ".tm-price-window .tm-price-empty { padding: 6px; color: rgb(86, 95, 137); text-align: center; }",
+      ".tm-price-window .tm-price-handle { align-self: stretch; display: grid; place-items: center; color: rgb(86, 95, 137); font-size: 0.85rem; line-height: 1; cursor: grab; touch-action: none; user-select: none; }",
+      ".tm-price-window .tm-price-handle:hover { color: rgb(192, 202, 245); }",
+      ".tm-price-window .tm-price-note { color: rgb(86, 95, 137); font-size: 0.68rem; line-height: 1.25; }",
+      ".tm-price-window .tm-price-rule input.invalid { border-color: rgb(247, 118, 142); }",
+      ".tm-price-window .tm-price-rule input[type=\"color\"] { width: 24px; height: 20px; padding: 0px; border: 1px solid rgb(59, 66, 97); border-radius: 3px; background: none; cursor: pointer; }",
+      ".tm-price-window .tm-price-rule input[type=\"color\"]::-webkit-color-swatch { border: 0px; border-radius: 2px; }",
+      ".tm-price-window .tm-price-rule input[type=\"color\"]::-webkit-color-swatch-wrapper { padding: 1px; }",
+      ".tm-price-window .tm-price-rule input[type=\"text\"] { width: 100%; min-width: 0px; box-sizing: border-box; padding: 2px 5px; border: 1px solid rgba(59, 66, 97, 0.9); border-radius: 3px; background: rgba(16, 20, 24, 0.72); color: rgb(192, 202, 245); font: 0.75rem monospace; text-align: right; }",
+      ".tm-price-window .tm-price-rule input[type=\"text\"]:focus { outline: none; border-color: rgb(122, 162, 247); }",
+      ".tm-price-window .tm-price-rule { display: grid; grid-template-columns: 10px 26px minmax(0px, 1fr) auto minmax(0px, 1fr) 30px 18px; align-items: center; gap: 4px; padding: 3px 4px; border-top: 1px solid rgb(59, 66, 97); border-right: 1px solid rgb(59, 66, 97); border-bottom: 1px solid rgb(59, 66, 97); border-image: none; border-left: 3px solid var(--tm-price-color); border-radius: 4px; background: rgb(22, 22, 30); }",
+      ".tm-price-window .tm-price-rule.dragging { position: relative; z-index: 1; background: rgb(31, 35, 53); border-color: rgb(122, 162, 247); box-shadow: rgba(0, 0, 0, 0.45) 0px 4px 12px; }",
+      ".tm-price-window .tm-price-rules { display: flex; flex-direction: column; gap: 4px; padding: 6px; max-height: 320px; overflow-y: auto; }",
+      ".tm-price-window .tm-price-rules.sorting .tm-price-handle { cursor: grabbing; }",
+      ".tm-price-window .tm-price-rules.sorting { cursor: grabbing; user-select: none; }",
+      ".tm-price-window > header button { display: grid; place-items: center; width: 18px; height: 18px; padding: 0px; background: none; border: 0px; color: rgb(192, 202, 245); font-size: 1rem; line-height: 1; cursor: pointer; }",
+      ".tm-price-window > header { display: flex; justify-content: space-between; align-items: center; padding: 0.25rem 0.6rem; background: rgba(36, 40, 59, 0.9); border-bottom: 1px solid rgba(59, 66, 97, 0.75); color: rgb(122, 162, 247); font-weight: 700; cursor: move; touch-action: none; user-select: none; }",
+      ".tm-price-window footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px; border-top: 1px solid rgba(59, 66, 97, 0.75); }",
+      ".tm-price-window h3 { margin: 0px; padding: 0.4rem 0.6rem; border-bottom: 1px solid rgba(59, 66, 97, 0.75); background: rgba(22, 22, 30, 0.75); color: rgb(154, 165, 206); font-size: 0.72rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }",
+      ".tm-price-window { position: absolute; z-index: 1150; width: 300px; display: flex; flex-direction: column; box-sizing: border-box; background: rgb(26, 27, 38); border: 1px solid rgba(59, 66, 97, 0.85); border-radius: 6px; box-shadow: rgba(0, 0, 0, 0.5) 0px 8px 24px; font-size: 0.8rem; color: rgb(192, 202, 245); overflow: hidden; }",
+      ".tm-price-window[hidden] { display: none; }",
+      ".tm-sell-all { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); padding: 3px 10px; font: 600 12px sans-serif; cursor: pointer; color: rgb(232, 217, 168); background: rgb(58, 47, 23); border: 1px solid rgb(138, 109, 42); border-radius: 4px; }",
+      ".tm-sell-all:disabled { opacity: 0.45; cursor: default; }",
+      ".tm-sell-all:hover:not(:disabled) { background: rgb(77, 62, 29); }",
+      "@keyframes tm-drop-arrive { \n  0% { opacity: 0; transform: translateY(-12px) scale(0.97); }\n  100% { opacity: 1; transform: none; }\n}",
+      "@keyframes tm-drop-depart { \n  0% { opacity: 1; transform: none; }\n  100% { opacity: 0; transform: translateY(-8px); }\n}",
+      "@keyframes tm-drop-item { \n  0% { opacity: 0; transform: scale(0.82); }\n  100% { opacity: 1; transform: none; }\n}",
+      "@keyframes tm-drop-life { \n  0% { transform: scaleX(1); }\n  100% { transform: scaleX(0); }\n}",
+      "@keyframes tm-drop-scan { \n  100% { transform: translate(120%); }\n}",
+      "@media (prefers-reduced-motion: reduce) {\n  .tm-drop, .tm-drop-item, .tm-drop-scan { animation: auto ease 0s 1 normal none running none !important; }\n  .tm-drop-scan { display: none; }\n}",
+      "html:not(.tm-show-coins) .header-purse > .header-coin-group { display: none !important; }",
+      "html:not(.tm-show-discord) #nav-ticket { display: none !important; }",
+      "html:not(.tm-show-logo) app-game-shell > header > .header-brand { display: none !important; }",
+      "html:not(.tm-show-pip) #nav-pip { display: none !important; }",
+      "html:not(.tm-show-twitch) #nav-twitch { display: none !important; }",
+      "section.hunt-report-window .tm-loot-tiles .hunt-report-item > canvas { width: 32px; height: 32px; flex: 0 0 auto; margin: 0px !important; }",
+      "section.hunt-report-window .tm-loot-tiles .hunt-report-item { flex-direction: column; align-items: center; justify-content: flex-start; gap: 3px; min-width: 0px; padding: 6px 4px 5px; border: 1px solid rgb(43, 49, 80); border-radius: 4px; background: rgb(26, 30, 46); text-align: center; display: flex !important; }",
+      "section.hunt-report-window .tm-loot-tiles .hunt-report-item-name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; width: 100%; font-size: 11px; line-height: 1.25; text-transform: capitalize; white-space: normal !important; margin: 0px !important; flex: 0 0 auto !important; }",
+      "section.hunt-report-window .tm-loot-tiles .tm-tile-meta { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 5px; align-self: stretch; margin-top: auto; font-size: 10px; line-height: 1.3; color: rgb(154, 165, 206); }",
+      "section.hunt-report-window .tm-loot-tiles .tm-tile-meta.wrapped .tm-tile-sep { display: none; }",
+      "section.hunt-report-window .tm-loot-tiles .tm-tile-meta.wrapped .tm-tile-total { flex-basis: 100% !important; }",
+      "section.hunt-report-window .tm-loot-tiles .tm-tile-qty { white-space: nowrap; }",
+      "section.hunt-report-window .tm-loot-tiles .tm-tile-sep { color: rgb(59, 66, 97); }",
+      "section.hunt-report-window .tm-loot-tiles .tm-tile-total { white-space: nowrap; font-weight: 600; margin: 0px !important; padding: 0px !important; min-width: 0px !important; width: auto !important; flex: 0 0 auto !important; text-align: center !important; }",
+      "section.hunt-report-window .tm-loot-tiles { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; display: grid !important; }",
+      "section.hunt-report-window .tm-report-cols { display: flex; flex-direction: column; gap: inherit; min-width: 0px; }",
+      "section.hunt-report-window .tm-report-mode { margin-left: auto; margin-right: 4px; cursor: pointer; font-weight: bold; min-width: 20px; }",
+      "section.hunt-report-window .tm-report-mode[aria-pressed=\"true\"] { color: rgb(122, 162, 247); }",
+      "section.hunt-report-window.tm-report-wide .hunt-report-body { grid-template-columns: repeat(3, minmax(0px, 1fr)); align-items: start; display: grid !important; }",
+      "section.hunt-report-window.tm-report-wide { width: min(1320px, -16px + 100vw) !important; max-width: none !important; }",
+      "section.inventory-window .slot[data-tm-price] { box-shadow: inset 0 0 0 1px var(--tm-price-color), inset 0 0 8px color-mix(in srgb, var(--tm-price-color) 35%, transparent); border-color: var(--tm-price-color) !important; }",
+      "section.inventory-window header .tm-price-open { margin-left: auto; margin-right: 6px; display: grid; place-items: center; width: 18px; height: 18px; padding: 0px; background: none; border: 0px; color: rgb(192, 202, 245); font-size: 0.85rem; line-height: 1; cursor: pointer; }",
+      "section.inventory-window header .tm-price-open:hover, section.inventory-window header .tm-price-open[aria-pressed=\"true\"] { color: rgb(122, 162, 247); }",
+      "section.tm-collapsed > :not(header) { display: none !important; }",
+      "section.tm-collapsed { height: auto !important; min-height: 0px !important; resize: none !important; }",
+      "section.trade-window { width: min(1480px, 96vw); height: min(900px, 90vh); }"
+    ],
+    "header": "<app-game-shell>\n  <header>\n    <div class=\"header-brand\">Huntera</div>\n    <span class=\"header-character-name\">Player1</span>\n    <div class=\"header-purse\"><span class=\"header-coin-group\">5</span></div>\n    <button id=\"nav-store\" class=\"\" _ngcontent-abc=\"\" title=\"NPC Shop\" aria-label=\"NPC Shop\"><span class=\"nav-label\">NPC Shop</span></button><button id=\"tm-nav-auction\" class=\"\" _ngcontent-abc=\"\" title=\"Auction\" aria-label=\"Auction\"><span class=\"nav-label\">Auction</span></button>\n    <button id=\"nav-twitch\">Twitch</button>\n  </header>\n</app-game-shell>",
+    "inventory": "<section class=\"inventory-window\">\n  <header><span>Inventory</span><button type=\"button\" class=\"tm-price-open\" title=\"Price highlights\" aria-label=\"Price highlights\" aria-pressed=\"false\">◈</button><button id=\"inventory-close\">x</button></header>\n  <div class=\"slot\" data-pack=\"0\" data-tm-price=\"\" style=\"--tm-price-color: #9ece6a;\"></div>\n  <div class=\"slot\" data-pack=\"1\"></div>\n  <div class=\"slot\" data-pack=\"2\"></div>\n  <div class=\"slot\" data-satchel=\"0\" data-tm-price=\"\" style=\"--tm-price-color: #9ece6a;\"></div>\n  <div class=\"slot\" data-equip=\"head\"></div>\n</section>",
+    "shop": "<div class=\"shop-window\"><nav class=\"tabs\"><button class=\"tab\">Buy</button><button class=\"tab active\">Sell</button><button type=\"button\" class=\"tm-sell-all\" disabled=\"\">Sell all</button></nav></div>",
+    "chat": "<section class=\"chat-panel\"><header><span>Chat</span><span class=\"window-actions\"><button type=\"button\" class=\"tm-collapse-btn\" aria-label=\"Collapse\" title=\"Collapse\">▁</button><button>x</button></span></header><div>messages</div></section>",
+    "loot list": "<div class=\"hunt-loot\">\n  <div class=\"hunt-loot-head\">head</div>\n  <div class=\"hunt-loot-entry\" data-tm-enhanced=\"1\">\n    <span class=\"hunt-loot-take-cell\"><input type=\"checkbox\" class=\"hunt-loot-auto\" checked=\"\"></span>\n    <label class=\"hunt-loot-take\"><canvas></canvas><span class=\"hunt-loot-copy\">sword</span><span class=\"hunt-loot-rarity\">rare</span></label>\n    <span class=\"hunt-loot-sell-cell\"><select class=\"hunt-loot-dispatch\" aria-label=\"Dispatch sword\"><option value=\"\">Don't</option><option value=\"sell\">Sell</option><option value=\"depot\">Depot</option><option value=\"guild\" disabled=\"\">Guild</option></select><span class=\"tm-dispatch-seg\" role=\"group\" aria-label=\"Dispatch sword\"><button type=\"button\" data-value=\"sell\" aria-pressed=\"false\">Sell</button><button type=\"button\" data-value=\"depot\" aria-pressed=\"false\">Depot</button><button type=\"button\" data-value=\"guild\" disabled=\"\" aria-pressed=\"false\">Guild</button></span></span>\n  </div>\n</div>",
+    "options": "<section class=\"options-settings\">\n  <div class=\"options-tabs\" _ngcontent-xyz=\"\"><button role=\"tab\" aria-selected=\"true\">General</button><button role=\"tab\" aria-selected=\"false\">Sound</button><button _ngcontent-xyz=\"\" type=\"button\" id=\"options-tab-tm-tweaks\" role=\"tab\" aria-controls=\"options-panel-tm-tweaks\" aria-selected=\"false\" title=\"Huntera tweaks\">Tweaks</button></div>\n  <div class=\"options-entries\">game options</div><div _ngcontent-xyz=\"\" class=\"options-entries\" id=\"options-panel-tm-tweaks\" role=\"tabpanel\" aria-labelledby=\"options-tab-tm-tweaks\" tabindex=\"0\"><div _ngcontent-xyz=\"\" class=\"options-section-intro\"><h2 _ngcontent-xyz=\"\">Top bar</h2><p _ngcontent-xyz=\"\">Buttons the script hides. Switch one on to show it again.</p></div><div _ngcontent-xyz=\"\" class=\"options-setting\"><div _ngcontent-xyz=\"\" class=\"options-setting-copy\"><strong _ngcontent-xyz=\"\" id=\"options-tm-0-0-label\">Huntera logo</strong><small _ngcontent-xyz=\"\" id=\"options-tm-0-0-description\">The logo at the left end of the top bar.</small></div><button _ngcontent-xyz=\"\" class=\"options-switch\" type=\"button\" role=\"switch\" aria-labelledby=\"options-tm-0-0-label\" aria-describedby=\"options-tm-0-0-description\" aria-checked=\"false\"><span _ngcontent-xyz=\"\" class=\"options-switch-state\">Off</span><span _ngcontent-xyz=\"\" class=\"options-switch-track\" aria-hidden=\"true\"><span _ngcontent-xyz=\"\"></span></span></button></div><div _ngcontent-xyz=\"\" class=\"options-setting\"><div _ngcontent-xyz=\"\" class=\"options-setting-copy\"><strong _ngcontent-xyz=\"\" id=\"options-tm-0-1-label\">Huntera Coins</strong><small _ngcontent-xyz=\"\" id=\"options-tm-0-1-description\">The premium coin counter and its \"+\" buy button.</small></div><button _ngcontent-xyz=\"\" class=\"options-switch\" type=\"button\" role=\"switch\" aria-labelledby=\"options-tm-0-1-label\" aria-describedby=\"options-tm-0-1-description\" aria-checked=\"false\"><span _ngcontent-xyz=\"\" class=\"options-switch-state\">Off</span><span _ngcontent-xyz=\"\" class=\"options-switch-track\" aria-hidden=\"true\"><span _ngcontent-xyz=\"\"></span></span></button></div><div _ngcontent-xyz=\"\" class=\"options-setting\"><div _ngcontent-xyz=\"\" class=\"options-setting-copy\"><strong _ngcontent-xyz=\"\" id=\"options-tm-0-2-label\">Discord button</strong><small _ngcontent-xyz=\"\" id=\"options-tm-0-2-description\">\"Talk to us on Discord\" in the right-hand nav.</small></div><button _ngcontent-xyz=\"\" class=\"options-switch\" type=\"button\" role=\"switch\" aria-labelledby=\"options-tm-0-2-label\" aria-describedby=\"options-tm-0-2-description\" aria-checked=\"false\"><span _ngcontent-xyz=\"\" class=\"options-switch-state\">Off</span><span _ngcontent-xyz=\"\" class=\"options-switch-track\" aria-hidden=\"true\"><span _ngcontent-xyz=\"\"></span></span></button></div><div _ngcontent-xyz=\"\" class=\"options-setting\"><div _ngcontent-xyz=\"\" class=\"options-setting-copy\"><strong _ngcontent-xyz=\"\" id=\"options-tm-0-3-label\">Twitch button</strong><small _ngcontent-xyz=\"\" id=\"options-tm-0-3-description\">Opens the Twitch player.</small></div><button _ngcontent-xyz=\"\" class=\"options-switch\" type=\"button\" role=\"switch\" aria-labelledby=\"options-tm-0-3-label\" aria-describedby=\"options-tm-0-3-description\" aria-checked=\"false\"><span _ngcontent-xyz=\"\" class=\"options-switch-state\">Off</span><span _ngcontent-xyz=\"\" class=\"options-switch-track\" aria-hidden=\"true\"><span _ngcontent-xyz=\"\"></span></span></button></div><div _ngcontent-xyz=\"\" class=\"options-setting\"><div _ngcontent-xyz=\"\" class=\"options-setting-copy\"><strong _ngcontent-xyz=\"\" id=\"options-tm-0-4-label\">Float button</strong><small _ngcontent-xyz=\"\" id=\"options-tm-0-4-description\">Float game window (picture-in-picture).</small></div><button _ngcontent-xyz=\"\" class=\"options-switch\" type=\"button\" role=\"switch\" aria-labelledby=\"options-tm-0-4-label\" aria-describedby=\"options-tm-0-4-description\" aria-checked=\"false\"><span _ngcontent-xyz=\"\" class=\"options-switch-state\">Off</span><span _ngcontent-xyz=\"\" class=\"options-switch-track\" aria-hidden=\"true\"><span _ngcontent-xyz=\"\"></span></span></button></div></div>\n</section>",
+    "dispatch": {
+      "calls": [
+        [
+          "configureQuickSellItem",
+          100,
+          false
+        ],
+        [
+          "configureQuickSellItem",
+          266,
+          true,
+          "sell"
+        ]
+      ],
+      "toasts": [
+        "fire sword: don't dispatch",
+        "health potion: sell",
+        "The shop does not buy this"
+      ]
+    },
+    "sell all": [
+      [
+        "sellShopItem",
+        100,
+        1
+      ],
+      [
+        "sellShopItem",
+        266,
+        20
+      ]
+    ],
+    "sell all hidden off the Sell tab": "<div class=\"shop-window\"><nav class=\"tabs\"><button class=\"tab\">Buy</button><button class=\"tab\">Sell</button><button type=\"button\" class=\"tm-sell-all\" hidden=\"\">Sell all (4,100 gp)</button></nav></div>",
+    "npc tab": "<section class=\"trade-window\"><button class=\"trade-tab\" data-tab=\"store\">Store</button><button class=\"trade-tab active\" data-tab=\"npc\">Npc</button><button class=\"trade-tab\" data-tab=\"auction\">Auction</button></section>",
+    "auction tab": "<section class=\"trade-window\"><button class=\"trade-tab\" data-tab=\"store\">Store</button><button class=\"trade-tab\" data-tab=\"npc\">Npc</button><button class=\"trade-tab active\" data-tab=\"auction\">Auction</button></section>",
+    "auction tab from closed": "<section class=\"trade-window\"><button class=\"trade-tab\" data-tab=\"store\">Store</button><button class=\"trade-tab\" data-tab=\"npc\">Npc</button><button class=\"trade-tab active\" data-tab=\"auction\">Auction</button></section>",
+    "options open": {
+      "html": "<section class=\"options-settings tm-options-active\">\n  <div class=\"options-tabs\" _ngcontent-xyz=\"\"><button role=\"tab\" aria-selected=\"false\">General</button><button role=\"tab\" aria-selected=\"false\">Sound</button><button _ngcontent-xyz=\"\" type=\"button\" id=\"options-tab-tm-tweaks\" role=\"tab\" aria-controls=\"options-panel-tm-tweaks\" aria-selected=\"true\" title=\"Huntera tweaks\">Tweaks</button></div>\n  <div class=\"options-entries\">game options</div><div _ngcontent-xyz=\"\" class=\"options-entries\" id=\"options-panel-tm-tweaks\" role=\"tabpanel\" aria-labelledby=\"options-tab-tm-tweaks\" tabindex=\"0\"><div _ngcontent-xyz=\"\" class=\"options-section-intro\"><h2 _ngcontent-xyz=\"\">Top bar</h2><p _ngcontent-xyz=\"\">Buttons the script hides. Switch one on to show it again.</p></div><div _ngcontent-xyz=\"\" class=\"options-setting\"><div _ngcontent-xyz=\"\" class=\"options-setting-copy\"><strong _ngcontent-xyz=\"\" id=\"options-tm-0-0-label\">Huntera logo</strong><small _ngcontent-xyz=\"\" id=\"options-tm-0-0-description\">The logo at the left end of the top bar.</small></div><button _ngcontent-xyz=\"\" class=\"options-switch\" type=\"button\" role=\"switch\" aria-labelledby=\"options-tm-0-0-label\" aria-describedby=\"options-tm-0-0-description\" aria-checked=\"true\"><span _ngcontent-xyz=\"\" class=\"options-switch-state\">On</span><span _ngcontent-xyz=\"\" class=\"options-switch-track\" aria-hidden=\"true\"><span _ngcontent-xyz=\"\"></span></span></button></div><div _ngcontent-xyz=\"\" class=\"options-setting\"><div _ngcontent-xyz=\"\" class=\"options-setting-copy\"><strong _ngcontent-xyz=\"\" id=\"options-tm-0-1-label\">Huntera Coins</strong><small _ngcontent-xyz=\"\" id=\"options-tm-0-1-description\">The premium coin counter and its \"+\" buy button.</small></div><button _ngcontent-xyz=\"\" class=\"options-switch\" type=\"button\" role=\"switch\" aria-labelledby=\"options-tm-0-1-label\" aria-describedby=\"options-tm-0-1-description\" aria-checked=\"false\"><span _ngcontent-xyz=\"\" class=\"options-switch-state\">Off</span><span _ngcontent-xyz=\"\" class=\"options-switch-track\" aria-hidden=\"true\"><span _ngcontent-xyz=\"\"></span></span></button></div><div _ngcontent-xyz=\"\" class=\"options-setting\"><div _ngcontent-xyz=\"\" class=\"options-setting-copy\"><strong _ngcontent-xyz=\"\" id=\"options-tm-0-2-label\">Discord button</strong><small _ngcontent-xyz=\"\" id=\"options-tm-0-2-description\">\"Talk to us on Discord\" in the right-hand nav.</small></div><button _ngcontent-xyz=\"\" class=\"options-switch\" type=\"button\" role=\"switch\" aria-labelledby=\"options-tm-0-2-label\" aria-describedby=\"options-tm-0-2-description\" aria-checked=\"false\"><span _ngcontent-xyz=\"\" class=\"options-switch-state\">Off</span><span _ngcontent-xyz=\"\" class=\"options-switch-track\" aria-hidden=\"true\"><span _ngcontent-xyz=\"\"></span></span></button></div><div _ngcontent-xyz=\"\" class=\"options-setting\"><div _ngcontent-xyz=\"\" class=\"options-setting-copy\"><strong _ngcontent-xyz=\"\" id=\"options-tm-0-3-label\">Twitch button</strong><small _ngcontent-xyz=\"\" id=\"options-tm-0-3-description\">Opens the Twitch player.</small></div><button _ngcontent-xyz=\"\" class=\"options-switch\" type=\"button\" role=\"switch\" aria-labelledby=\"options-tm-0-3-label\" aria-describedby=\"options-tm-0-3-description\" aria-checked=\"false\"><span _ngcontent-xyz=\"\" class=\"options-switch-state\">Off</span><span _ngcontent-xyz=\"\" class=\"options-switch-track\" aria-hidden=\"true\"><span _ngcontent-xyz=\"\"></span></span></button></div><div _ngcontent-xyz=\"\" class=\"options-setting\"><div _ngcontent-xyz=\"\" class=\"options-setting-copy\"><strong _ngcontent-xyz=\"\" id=\"options-tm-0-4-label\">Float button</strong><small _ngcontent-xyz=\"\" id=\"options-tm-0-4-description\">Float game window (picture-in-picture).</small></div><button _ngcontent-xyz=\"\" class=\"options-switch\" type=\"button\" role=\"switch\" aria-labelledby=\"options-tm-0-4-label\" aria-describedby=\"options-tm-0-4-description\" aria-checked=\"false\"><span _ngcontent-xyz=\"\" class=\"options-switch-state\">Off</span><span _ngcontent-xyz=\"\" class=\"options-switch-track\" aria-hidden=\"true\"><span _ngcontent-xyz=\"\"></span></span></button></div></div>\n</section>",
+      "root": "tm-show-logo"
+    },
+    "options closed": "<section class=\"options-settings\">\n  <div class=\"options-tabs\" _ngcontent-xyz=\"\"><button role=\"tab\" aria-selected=\"true\">General</button><button role=\"tab\" aria-selected=\"false\">Sound</button><button _ngcontent-xyz=\"\" type=\"button\" id=\"options-tab-tm-tweaks\" role=\"tab\" aria-controls=\"options-panel-tm-tweaks\" aria-selected=\"false\" title=\"Huntera tweaks\">Tweaks</button></div>\n  <div class=\"options-entries\">game options</div><div _ngcontent-xyz=\"\" class=\"options-entries\" id=\"options-panel-tm-tweaks\" role=\"tabpanel\" aria-labelledby=\"options-tab-tm-tweaks\" tabindex=\"0\"><div _ngcontent-xyz=\"\" class=\"options-section-intro\"><h2 _ngcontent-xyz=\"\">Top bar</h2><p _ngcontent-xyz=\"\">Buttons the script hides. Switch one on to show it again.</p></div><div _ngcontent-xyz=\"\" class=\"options-setting\"><div _ngcontent-xyz=\"\" class=\"options-setting-copy\"><strong _ngcontent-xyz=\"\" id=\"options-tm-0-0-label\">Huntera logo</strong><small _ngcontent-xyz=\"\" id=\"options-tm-0-0-description\">The logo at the left end of the top bar.</small></div><button _ngcontent-xyz=\"\" class=\"options-switch\" type=\"button\" role=\"switch\" aria-labelledby=\"options-tm-0-0-label\" aria-describedby=\"options-tm-0-0-description\" aria-checked=\"true\"><span _ngcontent-xyz=\"\" class=\"options-switch-state\">On</span><span _ngcontent-xyz=\"\" class=\"options-switch-track\" aria-hidden=\"true\"><span _ngcontent-xyz=\"\"></span></span></button></div><div _ngcontent-xyz=\"\" class=\"options-setting\"><div _ngcontent-xyz=\"\" class=\"options-setting-copy\"><strong _ngcontent-xyz=\"\" id=\"options-tm-0-1-label\">Huntera Coins</strong><small _ngcontent-xyz=\"\" id=\"options-tm-0-1-description\">The premium coin counter and its \"+\" buy button.</small></div><button _ngcontent-xyz=\"\" class=\"options-switch\" type=\"button\" role=\"switch\" aria-labelledby=\"options-tm-0-1-label\" aria-describedby=\"options-tm-0-1-description\" aria-checked=\"false\"><span _ngcontent-xyz=\"\" class=\"options-switch-state\">Off</span><span _ngcontent-xyz=\"\" class=\"options-switch-track\" aria-hidden=\"true\"><span _ngcontent-xyz=\"\"></span></span></button></div><div _ngcontent-xyz=\"\" class=\"options-setting\"><div _ngcontent-xyz=\"\" class=\"options-setting-copy\"><strong _ngcontent-xyz=\"\" id=\"options-tm-0-2-label\">Discord button</strong><small _ngcontent-xyz=\"\" id=\"options-tm-0-2-description\">\"Talk to us on Discord\" in the right-hand nav.</small></div><button _ngcontent-xyz=\"\" class=\"options-switch\" type=\"button\" role=\"switch\" aria-labelledby=\"options-tm-0-2-label\" aria-describedby=\"options-tm-0-2-description\" aria-checked=\"false\"><span _ngcontent-xyz=\"\" class=\"options-switch-state\">Off</span><span _ngcontent-xyz=\"\" class=\"options-switch-track\" aria-hidden=\"true\"><span _ngcontent-xyz=\"\"></span></span></button></div><div _ngcontent-xyz=\"\" class=\"options-setting\"><div _ngcontent-xyz=\"\" class=\"options-setting-copy\"><strong _ngcontent-xyz=\"\" id=\"options-tm-0-3-label\">Twitch button</strong><small _ngcontent-xyz=\"\" id=\"options-tm-0-3-description\">Opens the Twitch player.</small></div><button _ngcontent-xyz=\"\" class=\"options-switch\" type=\"button\" role=\"switch\" aria-labelledby=\"options-tm-0-3-label\" aria-describedby=\"options-tm-0-3-description\" aria-checked=\"false\"><span _ngcontent-xyz=\"\" class=\"options-switch-state\">Off</span><span _ngcontent-xyz=\"\" class=\"options-switch-track\" aria-hidden=\"true\"><span _ngcontent-xyz=\"\"></span></span></button></div><div _ngcontent-xyz=\"\" class=\"options-setting\"><div _ngcontent-xyz=\"\" class=\"options-setting-copy\"><strong _ngcontent-xyz=\"\" id=\"options-tm-0-4-label\">Float button</strong><small _ngcontent-xyz=\"\" id=\"options-tm-0-4-description\">Float game window (picture-in-picture).</small></div><button _ngcontent-xyz=\"\" class=\"options-switch\" type=\"button\" role=\"switch\" aria-labelledby=\"options-tm-0-4-label\" aria-describedby=\"options-tm-0-4-description\" aria-checked=\"false\"><span _ngcontent-xyz=\"\" class=\"options-switch-state\">Off</span><span _ngcontent-xyz=\"\" class=\"options-switch-track\" aria-hidden=\"true\"><span _ngcontent-xyz=\"\"></span></span></button></div></div>\n</section>",
+    "loot list clicks": {
+      "changes": [
+        "sell",
+        "depot",
+        ""
+      ],
+      "taken": false,
+      "html": "<div class=\"hunt-loot\">\n  <div class=\"hunt-loot-head\">head</div>\n  <div class=\"hunt-loot-entry\" data-tm-enhanced=\"1\">\n    <span class=\"hunt-loot-take-cell\"><input type=\"checkbox\" class=\"hunt-loot-auto\" checked=\"\"></span>\n    <label class=\"hunt-loot-take\"><canvas></canvas><span class=\"hunt-loot-copy\">sword</span><span class=\"hunt-loot-rarity\">rare</span></label>\n    <span class=\"hunt-loot-sell-cell\"><select class=\"hunt-loot-dispatch\" aria-label=\"Dispatch sword\"><option value=\"\">Don't</option><option value=\"sell\">Sell</option><option value=\"depot\">Depot</option><option value=\"guild\" disabled=\"\">Guild</option></select><span class=\"tm-dispatch-seg\" role=\"group\" aria-label=\"Dispatch sword\"><button type=\"button\" data-value=\"sell\" aria-pressed=\"false\" class=\"\">Sell</button><button type=\"button\" data-value=\"depot\" aria-pressed=\"false\" class=\"\">Depot</button><button type=\"button\" data-value=\"guild\" disabled=\"\" aria-pressed=\"false\">Guild</button></span></span>\n  </div>\n</div>"
+    },
+    "loot list re-sync": "<span class=\"tm-dispatch-seg\" role=\"group\" aria-label=\"Dispatch sword\"><button type=\"button\" data-value=\"sell\" aria-pressed=\"true\" class=\"active\">Sell</button><button type=\"button\" data-value=\"depot\" aria-pressed=\"false\" class=\"\">Depot</button><button type=\"button\" data-value=\"guild\" disabled=\"\" aria-pressed=\"false\">Guild</button></span>",
+    "report": "<section class=\"hunt-report-window\" style=\"position:absolute;left:10px;top:400px;width:300px\">\n  <header><span>Last hunt</span><button type=\"button\" class=\"tm-report-mode\" aria-pressed=\"false\" title=\"Three-column layout\" aria-label=\"Three-column layout\">▥</button><button class=\"hunt-report-close\">x</button></header>\n  <div class=\"hunt-report-body\">\n  <div class=\"summary\">summary</div>\n  <details class=\"hunt-report-section\"><summary><span>Monsters</span></summary><div class=\"hunt-report-kill\">Golem</div></details>\n  <details class=\"hunt-report-section\"><summary><span>Damage dealt</span></summary><div class=\"hunt-report-bar\"></div></details>\n  <details class=\"hunt-report-section\" open=\"\"><summary><span>Loot</span></summary><div class=\"hunt-report-section-body tm-loot-tiles\"><div class=\"hunt-report-item\"><canvas></canvas><span class=\"hunt-report-item-name\">gold coin</span><span class=\"hunt-report-item-count\" hidden=\"\">3.27k</span><span class=\"tm-tile-meta wrapped\"><span class=\"tm-tile-qty\">3,273 × 1gp</span><span class=\"tm-tile-sep\">|</span><span class=\"hunt-report-item-value tm-tile-total\">3.27k</span></span></div></div></details>\n  <details class=\"hunt-report-section\" open=\"\"><summary><span>???</span></summary><div class=\"hunt-report-section-body tm-loot-tiles\"><div class=\"hunt-report-item\"><span class=\"hunt-report-item-name\">rune</span><span class=\"hunt-report-item-count\" hidden=\"\">1.5k</span><span class=\"tm-tile-meta wrapped\"><span class=\"tm-tile-qty\">1,500 × 2,000gp</span><span class=\"tm-tile-sep\">|</span><span class=\"hunt-report-item-value tm-tile-total\">3M</span></span></div></div></details></div>\n</section>",
+    "report columns": "<section class=\"hunt-report-window tm-report-wide\" style=\"position:absolute;left:10px;top:400px;width:300px\">\n  <header><span>Last hunt</span><button type=\"button\" class=\"tm-report-mode\" aria-pressed=\"true\" title=\"Single-column layout\" aria-label=\"Single-column layout\">▥</button><button class=\"hunt-report-close\">x</button></header>\n  <div class=\"hunt-report-body\">\n  \n  \n  \n  \n  <div class=\"tm-report-cols\"><div class=\"summary\" data-tm-order=\"0\">summary</div><details class=\"hunt-report-section\" data-tm-order=\"1\"><summary><span>Monsters</span></summary><div class=\"hunt-report-kill\">Golem</div></details></div><div class=\"tm-report-cols\"><details class=\"hunt-report-section\" data-tm-order=\"2\"><summary><span>Damage dealt</span></summary><div class=\"hunt-report-bar\"></div></details><details class=\"hunt-report-section\" open=\"\" data-tm-order=\"4\"><summary><span>???</span></summary><div class=\"hunt-report-section-body tm-loot-tiles\"><div class=\"hunt-report-item\"><span class=\"hunt-report-item-name\">rune</span><span class=\"hunt-report-item-count\" hidden=\"\">1.5k</span><span class=\"tm-tile-meta wrapped\"><span class=\"tm-tile-qty\">1,500 × 2,000gp</span><span class=\"tm-tile-sep\">|</span><span class=\"hunt-report-item-value tm-tile-total\">3M</span></span></div></div></details></div><div class=\"tm-report-cols\"><details class=\"hunt-report-section\" open=\"\" data-tm-order=\"3\"><summary><span>Loot</span></summary><div class=\"hunt-report-section-body tm-loot-tiles\"><div class=\"hunt-report-item\"><canvas></canvas><span class=\"hunt-report-item-name\">gold coin</span><span class=\"hunt-report-item-count\" hidden=\"\">3.27k</span><span class=\"tm-tile-meta wrapped\"><span class=\"tm-tile-qty\">3,273 × 1gp</span><span class=\"tm-tile-sep\">|</span><span class=\"hunt-report-item-value tm-tile-total\">3.27k</span></span></div></div></details></div></div>\n</section>",
+    "report back": "<section class=\"hunt-report-window\" style=\"position:absolute;left:10px;top:400px;width:300px\">\n  <header><span>Last hunt</span><button type=\"button\" class=\"tm-report-mode\" aria-pressed=\"false\" title=\"Three-column layout\" aria-label=\"Three-column layout\">▥</button><button class=\"hunt-report-close\">x</button></header>\n  <div class=\"hunt-report-body\">\n  \n  \n  \n  \n  <div class=\"summary\" data-tm-order=\"0\">summary</div><details class=\"hunt-report-section\" data-tm-order=\"1\"><summary><span>Monsters</span></summary><div class=\"hunt-report-kill\">Golem</div></details><details class=\"hunt-report-section\" data-tm-order=\"2\"><summary><span>Damage dealt</span></summary><div class=\"hunt-report-bar\"></div></details><details class=\"hunt-report-section\" open=\"\" data-tm-order=\"3\"><summary><span>Loot</span></summary><div class=\"hunt-report-section-body tm-loot-tiles\"><div class=\"hunt-report-item\"><canvas></canvas><span class=\"hunt-report-item-name\">gold coin</span><span class=\"hunt-report-item-count\" hidden=\"\">3.27k</span><span class=\"tm-tile-meta wrapped\"><span class=\"tm-tile-qty\">3,273 × 1gp</span><span class=\"tm-tile-sep\">|</span><span class=\"hunt-report-item-value tm-tile-total\">3.27k</span></span></div></div></details><details class=\"hunt-report-section\" open=\"\" data-tm-order=\"4\"><summary><span>???</span></summary><div class=\"hunt-report-section-body tm-loot-tiles\"><div class=\"hunt-report-item\"><span class=\"hunt-report-item-name\">rune</span><span class=\"hunt-report-item-count\" hidden=\"\">1.5k</span><span class=\"tm-tile-meta wrapped\"><span class=\"tm-tile-qty\">1,500 × 2,000gp</span><span class=\"tm-tile-sep\">|</span><span class=\"hunt-report-item-value tm-tile-total\">3M</span></span></div></div></details></div>\n</section>",
+    "collapsed": [
+      "<section class=\"chat-panel tm-collapsed\"><header><span>Chat</span><span class=\"window-actions\"><button type=\"button\" class=\"tm-collapse-btn\" aria-label=\"Restore\" title=\"Restore\">▢</button><button>x</button></span></header><div>messages</div></section>",
+      "<section class=\"loot-window tm-collapsed\"><header>Loot<button type=\"button\" class=\"tm-collapse-btn\" aria-label=\"Restore\" title=\"Restore\">▢</button></header><div></div></section>"
+    ],
+    "twitch opened by itself": true,
+    "twitch opened by a click": false,
+    "adventures scroll": 200,
+    "price window": "<section class=\"tm-price-window\" style=\"left: 590px; top: 100px; z-index: 1;\"><header><span>Price highlights</span><button type=\"button\" aria-label=\"Close price highlights\">×</button></header><h3 title=\"Rules are checked top to bottom; the first one that matches colours the slot.\">Item value (gp) → border colour · first match wins</h3><div class=\"tm-price-rules\"><div class=\"tm-price-rule\" data-index=\"0\" style=\"--tm-price-color: #9ece6a;\"><span class=\"tm-price-handle\" title=\"Drag to reorder\">⠿</span><input type=\"color\" title=\"Border colour\"><input type=\"text\" title=\"Empty: from 0, and also items with no price\" inputmode=\"numeric\" placeholder=\"–\"><span class=\"tm-price-dash\">–</span><input type=\"text\" title=\"Empty: no upper limit\" inputmode=\"numeric\" placeholder=\"∞\"><span class=\"tm-price-count\" title=\"Matching slots\">2×</span><button type=\"button\" class=\"tm-price-del\" title=\"Remove rule\">×</button></div></div><footer><span class=\"tm-price-note\">Value: Own value, else the analyzer mode (Npc / Auction). 1k, 2.5k, 1kk ok.</span><button type=\"button\" class=\"tm-price-add\">+ Add rule</button></footer><div class=\"tm-alert\" style=\"--tm-alert-color: #3b4261;\"><h3><label><input type=\"checkbox\"> Valuable drop alert</label><button type=\"button\" class=\"tm-alert-test\" title=\"Show a sample alert\">Test</button></h3><div class=\"tm-alert-grid\"><span class=\"tm-alert-label\">Min value</span><select title=\"Use a custom amount, or follow the min of one of the rules above\" data-sig=\"[[&quot;&quot;,&quot;Custom&quot;],[&quot;000d58av&quot;,&quot;Rule 1: 1_000 – 9_999&quot;]]\"><option value=\"\">Custom</option><option value=\"000d58av\">Rule 1: 1_000 – 9_999</option></select><input type=\"text\" title=\"Alert when one item is worth at least this much (gp)\" inputmode=\"numeric\" placeholder=\"0\"><span class=\"tm-alert-label\">Show for</span><input type=\"text\" inputmode=\"numeric\" title=\"How long the alert stays on screen (ms)\"><span class=\"tm-alert-unit\">ms</span></div></div></section>",
+    "price rule added": [
+      "<section class=\"tm-price-window\" style=\"left: 590px; top: 100px; z-index: 1;\"><header><span>Price highlights</span><button type=\"button\" aria-label=\"Close price highlights\">×</button></header><h3 title=\"Rules are checked top to bottom; the first one that matches colours the slot.\">Item value (gp) → border colour · first match wins</h3><div class=\"tm-price-rules\"><div class=\"tm-price-rule\" data-index=\"0\" style=\"--tm-price-color: #9ece6a;\"><span class=\"tm-price-handle\" title=\"Drag to reorder\">⠿</span><input type=\"color\" title=\"Border colour\"><input type=\"text\" title=\"Empty: from 0, and also items with no price\" inputmode=\"numeric\" placeholder=\"–\"><span class=\"tm-price-dash\">–</span><input type=\"text\" title=\"Empty: no upper limit\" inputmode=\"numeric\" placeholder=\"∞\"><span class=\"tm-price-count\" title=\"Matching slots\">2×</span><button type=\"button\" class=\"tm-price-del\" title=\"Remove rule\">×</button></div><div class=\"tm-price-rule\" data-index=\"1\" style=\"--tm-price-color: #e0af68;\"><span class=\"tm-price-handle\" title=\"Drag to reorder\">⠿</span><input type=\"color\" title=\"Border colour\"><input type=\"text\" title=\"Empty: from 0, and also items with no price\" inputmode=\"numeric\" placeholder=\"–\"><span class=\"tm-price-dash\">–</span><input type=\"text\" title=\"Empty: no upper limit\" inputmode=\"numeric\" placeholder=\"∞\" class=\"invalid\"><span class=\"tm-price-count\" title=\"Matching slots\">1×</span><button type=\"button\" class=\"tm-price-del\" title=\"Remove rule\">×</button></div></div><footer><span class=\"tm-price-note\">Value: Own value, else the analyzer mode (Npc / Auction). 1k, 2.5k, 1kk ok.</span><button type=\"button\" class=\"tm-price-add\">+ Add rule</button></footer><div class=\"tm-alert\" style=\"--tm-alert-color: #3b4261;\"><h3><label><input type=\"checkbox\"> Valuable drop alert</label><button type=\"button\" class=\"tm-alert-test\" title=\"Show a sample alert\">Test</button></h3><div class=\"tm-alert-grid\"><span class=\"tm-alert-label\">Min value</span><select title=\"Use a custom amount, or follow the min of one of the rules above\" data-sig=\"[[&quot;&quot;,&quot;Custom&quot;],[&quot;000d58av&quot;,&quot;Rule 1: 1_000 – 9_999&quot;],[&quot;4qh0z1qv&quot;,&quot;Rule 2: 10_000 – ∞&quot;]]\"><option value=\"\">Custom</option><option value=\"000d58av\">Rule 1: 1_000 – 9_999</option><option value=\"4qh0z1qv\">Rule 2: 10_000 – ∞</option></select><input type=\"text\" title=\"Alert when one item is worth at least this much (gp)\" inputmode=\"numeric\" placeholder=\"0\"><span class=\"tm-alert-label\">Show for</span><input type=\"text\" inputmode=\"numeric\" title=\"How long the alert stays on screen (ms)\"><span class=\"tm-alert-unit\">ms</span></div></div></section>",
+      "<section class=\"inventory-window\">\n  <header><span>Inventory</span><button type=\"button\" class=\"tm-price-open\" title=\"Price highlights\" aria-label=\"Price highlights\" aria-pressed=\"true\">◈</button><button id=\"inventory-close\">x</button></header>\n  <div class=\"slot\" data-pack=\"0\" data-tm-price=\"\" style=\"--tm-price-color: #9ece6a;\"></div>\n  <div class=\"slot\" data-pack=\"1\"></div>\n  <div class=\"slot\" data-pack=\"2\"></div>\n  <div class=\"slot\" data-satchel=\"0\" data-tm-price=\"\" style=\"--tm-price-color: #9ece6a;\"></div>\n  <div class=\"slot\" data-equip=\"head\" data-tm-price=\"\" style=\"--tm-price-color: #e0af68;\"></div>\n</section>"
+    ],
+    "price rule edited": [
+      "<section class=\"tm-price-window\" style=\"left: 590px; top: 100px; z-index: 1;\"><header><span>Price highlights</span><button type=\"button\" aria-label=\"Close price highlights\">×</button></header><h3 title=\"Rules are checked top to bottom; the first one that matches colours the slot.\">Item value (gp) → border colour · first match wins</h3><div class=\"tm-price-rules\"><div class=\"tm-price-rule\" data-index=\"0\" style=\"--tm-price-color: #9ece6a;\"><span class=\"tm-price-handle\" title=\"Drag to reorder\">⠿</span><input type=\"color\" title=\"Border colour\"><input type=\"text\" title=\"Empty: from 0, and also items with no price\" inputmode=\"numeric\" placeholder=\"–\"><span class=\"tm-price-dash\">–</span><input type=\"text\" title=\"Empty: no upper limit\" inputmode=\"numeric\" placeholder=\"∞\"><span class=\"tm-price-count\" title=\"Matching slots\">2×</span><button type=\"button\" class=\"tm-price-del\" title=\"Remove rule\">×</button></div><div class=\"tm-price-rule\" data-index=\"1\" style=\"--tm-price-color: #ff0000;\"><span class=\"tm-price-handle\" title=\"Drag to reorder\">⠿</span><input type=\"color\" title=\"Border colour\"><input type=\"text\" title=\"Empty: from 0, and also items with no price\" inputmode=\"numeric\" placeholder=\"–\"><span class=\"tm-price-dash\">–</span><input type=\"text\" title=\"Empty: no upper limit\" inputmode=\"numeric\" placeholder=\"∞\" class=\"\"><span class=\"tm-price-count\" title=\"Matching slots\">1×</span><button type=\"button\" class=\"tm-price-del\" title=\"Remove rule\">×</button></div></div><footer><span class=\"tm-price-note\">Value: Own value, else the analyzer mode (Npc / Auction). 1k, 2.5k, 1kk ok.</span><button type=\"button\" class=\"tm-price-add\">+ Add rule</button></footer><div class=\"tm-alert\" style=\"--tm-alert-color: #3b4261;\"><h3><label><input type=\"checkbox\"> Valuable drop alert</label><button type=\"button\" class=\"tm-alert-test\" title=\"Show a sample alert\">Test</button></h3><div class=\"tm-alert-grid\"><span class=\"tm-alert-label\">Min value</span><select title=\"Use a custom amount, or follow the min of one of the rules above\" data-sig=\"[[&quot;&quot;,&quot;Custom&quot;],[&quot;000d58av&quot;,&quot;Rule 1: 1_000 – 9_999&quot;],[&quot;4qh0z1qv&quot;,&quot;Rule 2: 10_000 – 2_000_000&quot;]]\"><option value=\"\">Custom</option><option value=\"000d58av\">Rule 1: 1_000 – 9_999</option><option value=\"4qh0z1qv\">Rule 2: 10_000 – 2_000_000</option></select><input type=\"text\" title=\"Alert when one item is worth at least this much (gp)\" inputmode=\"numeric\" placeholder=\"0\"><span class=\"tm-alert-label\">Show for</span><input type=\"text\" inputmode=\"numeric\" title=\"How long the alert stays on screen (ms)\"><span class=\"tm-alert-unit\">ms</span></div></div></section>",
+      "<section class=\"inventory-window\">\n  <header><span>Inventory</span><button type=\"button\" class=\"tm-price-open\" title=\"Price highlights\" aria-label=\"Price highlights\" aria-pressed=\"true\">◈</button><button id=\"inventory-close\">x</button></header>\n  <div class=\"slot\" data-pack=\"0\" data-tm-price=\"\" style=\"--tm-price-color: #9ece6a;\"></div>\n  <div class=\"slot\" data-pack=\"1\"></div>\n  <div class=\"slot\" data-pack=\"2\"></div>\n  <div class=\"slot\" data-satchel=\"0\" data-tm-price=\"\" style=\"--tm-price-color: #9ece6a;\"></div>\n  <div class=\"slot\" data-equip=\"head\" data-tm-price=\"\" style=\"--tm-price-color: #ff0000;\"></div>\n</section>",
+      "2_000_000"
+    ],
+    "alert linked to a rule": "<div class=\"tm-alert\" style=\"--tm-alert-color: #ff0000;\"><h3><label><input type=\"checkbox\"> Valuable drop alert</label><button type=\"button\" class=\"tm-alert-test\" title=\"Show a sample alert\">Test</button></h3><div class=\"tm-alert-grid\"><span class=\"tm-alert-label\">Min value</span><select title=\"Use a custom amount, or follow the min of one of the rules above\" data-sig=\"[[&quot;&quot;,&quot;Custom&quot;],[&quot;000d58av&quot;,&quot;Rule 1: 1_000 – 9_999&quot;],[&quot;4qh0z1qv&quot;,&quot;Rule 2: 10_000 – 2_000_000&quot;]]\"><option value=\"\">Custom</option><option value=\"000d58av\">Rule 1: 1_000 – 9_999</option><option value=\"4qh0z1qv\">Rule 2: 10_000 – 2_000_000</option></select><input type=\"text\" title=\"Alert when one item is worth at least this much (gp)\" inputmode=\"numeric\" placeholder=\"0\" disabled=\"\"><span class=\"tm-alert-label\">Show for</span><input type=\"text\" inputmode=\"numeric\" title=\"How long the alert stays on screen (ms)\"><span class=\"tm-alert-unit\">ms</span></div></div>",
+    "alert duration invalid": "<div class=\"tm-alert\" style=\"--tm-alert-color: #ff0000;\"><h3><label><input type=\"checkbox\"> Valuable drop alert</label><button type=\"button\" class=\"tm-alert-test\" title=\"Show a sample alert\">Test</button></h3><div class=\"tm-alert-grid\"><span class=\"tm-alert-label\">Min value</span><select title=\"Use a custom amount, or follow the min of one of the rules above\" data-sig=\"[[&quot;&quot;,&quot;Custom&quot;],[&quot;000d58av&quot;,&quot;Rule 1: 1_000 – 9_999&quot;],[&quot;4qh0z1qv&quot;,&quot;Rule 2: 10_000 – 2_000_000&quot;]]\"><option value=\"\">Custom</option><option value=\"000d58av\">Rule 1: 1_000 – 9_999</option><option value=\"4qh0z1qv\">Rule 2: 10_000 – 2_000_000</option></select><input type=\"text\" title=\"Alert when one item is worth at least this much (gp)\" inputmode=\"numeric\" placeholder=\"0\" disabled=\"\"><span class=\"tm-alert-label\">Show for</span><input type=\"text\" inputmode=\"numeric\" title=\"How long the alert stays on screen (ms)\" class=\"invalid\"><span class=\"tm-alert-unit\">ms</span></div></div>",
+    "rules reordered": [
+      "<section class=\"tm-price-window\" style=\"left: 590px; top: 100px; z-index: 1;\"><header><span>Price highlights</span><button type=\"button\" aria-label=\"Close price highlights\">×</button></header><h3 title=\"Rules are checked top to bottom; the first one that matches colours the slot.\">Item value (gp) → border colour · first match wins</h3><div class=\"tm-price-rules\"><div class=\"tm-price-rule\" data-index=\"0\" style=\"--tm-price-color: #ff0000;\"><span class=\"tm-price-handle\" title=\"Drag to reorder\">⠿</span><input type=\"color\" title=\"Border colour\"><input type=\"text\" title=\"Empty: from 0, and also items with no price\" inputmode=\"numeric\" placeholder=\"–\"><span class=\"tm-price-dash\">–</span><input type=\"text\" title=\"Empty: no upper limit\" inputmode=\"numeric\" placeholder=\"∞\"><span class=\"tm-price-count\" title=\"Matching slots\">1×</span><button type=\"button\" class=\"tm-price-del\" title=\"Remove rule\">×</button></div><div class=\"tm-price-rule\" data-index=\"1\" style=\"--tm-price-color: #9ece6a;\"><span class=\"tm-price-handle\" title=\"Drag to reorder\">⠿</span><input type=\"color\" title=\"Border colour\"><input type=\"text\" title=\"Empty: from 0, and also items with no price\" inputmode=\"numeric\" placeholder=\"–\"><span class=\"tm-price-dash\">–</span><input type=\"text\" title=\"Empty: no upper limit\" inputmode=\"numeric\" placeholder=\"∞\"><span class=\"tm-price-count\" title=\"Matching slots\">2×</span><button type=\"button\" class=\"tm-price-del\" title=\"Remove rule\">×</button></div></div><footer><span class=\"tm-price-note\">Value: Own value, else the analyzer mode (Npc / Auction). 1k, 2.5k, 1kk ok.</span><button type=\"button\" class=\"tm-price-add\">+ Add rule</button></footer><div class=\"tm-alert\" style=\"--tm-alert-color: #ff0000;\"><h3><label><input type=\"checkbox\"> Valuable drop alert</label><button type=\"button\" class=\"tm-alert-test\" title=\"Show a sample alert\">Test</button></h3><div class=\"tm-alert-grid\"><span class=\"tm-alert-label\">Min value</span><select title=\"Use a custom amount, or follow the min of one of the rules above\" data-sig=\"[[&quot;&quot;,&quot;Custom&quot;],[&quot;4qh0z1qv&quot;,&quot;Rule 1: 10_000 – 2_000_000&quot;],[&quot;000d58av&quot;,&quot;Rule 2: 1_000 – 9_999&quot;]]\"><option value=\"\">Custom</option><option value=\"4qh0z1qv\">Rule 1: 10_000 – 2_000_000</option><option value=\"000d58av\">Rule 2: 1_000 – 9_999</option></select><input type=\"text\" title=\"Alert when one item is worth at least this much (gp)\" inputmode=\"numeric\" placeholder=\"0\" disabled=\"\"><span class=\"tm-alert-label\">Show for</span><input type=\"text\" inputmode=\"numeric\" title=\"How long the alert stays on screen (ms)\" class=\"\"><span class=\"tm-alert-unit\">ms</span></div></div></section>",
+      [
+        [
+          10000,
+          2000000,
+          "#ff0000"
+        ],
+        [
+          1000,
+          9999,
+          "#9ece6a"
+        ]
+      ]
+    ],
+    "price window moved": "left: 490px; top: 140px; z-index: 1;",
+    "rule removed": "<section class=\"tm-price-window\" style=\"left: 490px; top: 140px; z-index: 1;\"><header><span>Price highlights</span><button type=\"button\" aria-label=\"Close price highlights\">×</button></header><h3 title=\"Rules are checked top to bottom; the first one that matches colours the slot.\">Item value (gp) → border colour · first match wins</h3><div class=\"tm-price-rules\"><div class=\"tm-price-rule\" data-index=\"0\" style=\"--tm-price-color: #9ece6a;\"><span class=\"tm-price-handle\" title=\"Drag to reorder\">⠿</span><input type=\"color\" title=\"Border colour\"><input type=\"text\" title=\"Empty: from 0, and also items with no price\" inputmode=\"numeric\" placeholder=\"–\"><span class=\"tm-price-dash\">–</span><input type=\"text\" title=\"Empty: no upper limit\" inputmode=\"numeric\" placeholder=\"∞\"><span class=\"tm-price-count\" title=\"Matching slots\">2×</span><button type=\"button\" class=\"tm-price-del\" title=\"Remove rule\">×</button></div></div><footer><span class=\"tm-price-note\">Value: Own value, else the analyzer mode (Npc / Auction). 1k, 2.5k, 1kk ok.</span><button type=\"button\" class=\"tm-price-add\">+ Add rule</button></footer><div class=\"tm-alert\" style=\"--tm-alert-color: #3b4261;\"><h3><label><input type=\"checkbox\"> Valuable drop alert</label><button type=\"button\" class=\"tm-alert-test\" title=\"Show a sample alert\">Test</button></h3><div class=\"tm-alert-grid\"><span class=\"tm-alert-label\">Min value</span><select title=\"Use a custom amount, or follow the min of one of the rules above\" data-sig=\"[[&quot;&quot;,&quot;Custom&quot;],[&quot;000d58av&quot;,&quot;Rule 1: 1_000 – 9_999&quot;]]\"><option value=\"\">Custom</option><option value=\"000d58av\">Rule 1: 1_000 – 9_999</option></select><input type=\"text\" title=\"Alert when one item is worth at least this much (gp)\" inputmode=\"numeric\" placeholder=\"0\"><span class=\"tm-alert-label\">Show for</span><input type=\"text\" inputmode=\"numeric\" title=\"How long the alert stays on screen (ms)\" class=\"\"><span class=\"tm-alert-unit\">ms</span></div></div></section>",
+    "price window closed": [
+      true,
+      "<header><span>Inventory</span><button type=\"button\" class=\"tm-price-open\" title=\"Price highlights\" aria-label=\"Price highlights\" aria-pressed=\"false\">◈</button><button id=\"inventory-close\">x</button></header>"
+    ],
+    "drop alerts": "<div class=\"tm-drop-stack\" aria-live=\"polite\" style=\"--tm-drop-top: 72px;\"><article class=\"tm-drop\" style=\"--accent: #9ece6a; --tm-drop-duration: 60000ms;\"><div class=\"tm-drop-scan\"></div><header class=\"tm-drop-head\"><span class=\"tm-drop-signal\"><i></i><i></i><i></i></span><span>HUNTERA • YOUR HUNT</span><span class=\"tm-drop-tag\">VALUABLE DROP</span><button class=\"tm-drop-dismiss\" type=\"button\" aria-label=\"Close notification\">×</button></header><div class=\"tm-drop-body\"><div class=\"tm-drop-item\"><span class=\"tm-drop-orbit\"></span><span class=\"tm-drop-corners\"></span><canvas width=\"64\" height=\"64\" style=\"background-image: url(&quot;blob:URL&quot;);\"></canvas></div><div class=\"tm-drop-info\"><p><strong>You</strong> looted</p><h2>fire sword</h2><p class=\"tm-drop-value\"><span>◇</span>4,000 gp</p></div></div><div class=\"tm-drop-life\"><span></span></div></article><article class=\"tm-drop\" style=\"--accent: #9ece6a; --tm-drop-duration: 60000ms;\"><div class=\"tm-drop-scan\"></div><header class=\"tm-drop-head\"><span class=\"tm-drop-signal\"><i></i><i></i><i></i></span><span>HUNTERA • YOUR HUNT</span><span class=\"tm-drop-tag\">VALUABLE DROP</span><button class=\"tm-drop-dismiss\" type=\"button\" aria-label=\"Close notification\">×</button></header><div class=\"tm-drop-body\"><div class=\"tm-drop-item\"><span class=\"tm-drop-orbit\"></span><span class=\"tm-drop-corners\"></span><canvas width=\"64\" height=\"64\" style=\"background-image: url(&quot;blob:URL&quot;);\"></canvas><span class=\"tm-drop-qty\">×2</span></div><div class=\"tm-drop-info\"><p>Dropped into <strong>Session Loot</strong></p><h2>small ruby</h2><p class=\"tm-drop-value\"><span>◇</span>1,500 gp each · 3,000 gp</p></div></div><div class=\"tm-drop-life\"><span></span></div></article><article class=\"tm-drop\" style=\"--accent: #9ece6a; --tm-drop-duration: 60000ms;\"><div class=\"tm-drop-scan\"></div><header class=\"tm-drop-head\"><span class=\"tm-drop-signal\"><i></i><i></i><i></i></span><span>HUNTERA • YOUR HUNT</span><span class=\"tm-drop-tag\">VALUABLE DROP</span><button class=\"tm-drop-dismiss\" type=\"button\" aria-label=\"Close notification\">×</button></header><div class=\"tm-drop-body\"><div class=\"tm-drop-item\"><span class=\"tm-drop-orbit\"></span><span class=\"tm-drop-corners\"></span><canvas width=\"64\" height=\"64\" style=\"background-image: url(&quot;blob:URL&quot;);\"></canvas><span class=\"tm-drop-qty\">×3</span></div><div class=\"tm-drop-info\"><p>Dropped into <strong>Session Loot</strong></p><h2>small ruby</h2><p class=\"tm-drop-value\"><span>◇</span>1,500 gp each · 4,500 gp</p></div></div><div class=\"tm-drop-life\"><span></span></div></article></div>",
+    "drop alert limit": 4,
+    "drop alert dismissed": 3,
+    "drop alerts off": [
+      3,
+      "<div class=\"tm-alert off\" style=\"--tm-alert-color: #3b4261;\"><h3><label><input type=\"checkbox\"> Valuable drop alert</label><button type=\"button\" class=\"tm-alert-test\" title=\"Show a sample alert\">Test</button></h3><div class=\"tm-alert-grid\"><span class=\"tm-alert-label\">Min value</span><select title=\"Use a custom amount, or follow the min of one of the rules above\" data-sig=\"[[&quot;&quot;,&quot;Custom&quot;],[&quot;000d58av&quot;,&quot;Rule 1: 1_000 – 9_999&quot;]]\"><option value=\"\">Custom</option><option value=\"000d58av\">Rule 1: 1_000 – 9_999</option></select><input type=\"text\" title=\"Alert when one item is worth at least this much (gp)\" inputmode=\"numeric\" placeholder=\"0\"><span class=\"tm-alert-label\">Show for</span><input type=\"text\" inputmode=\"numeric\" title=\"How long the alert stays on screen (ms)\" class=\"\"><span class=\"tm-alert-unit\">ms</span></div></div>"
+    ],
+    "storage": {
+      "tibia-web.twitchCloseAsked": "1",
+      "tm-huntera-adventure-scroll-v2": "{\"hunts-view|hunts#hunt-list\":200}",
+      "tm-huntera-minimized": "{\"chat\":true,\"loot\":false}",
+      "tm-huntera-price-rules": "{\"rules\":[{\"min\":1000,\"max\":9999,\"color\":\"#9ece6a\",\"id\":\"000d58av\"}],\"alert\":{\"enabled\":false,\"ruleId\":null,\"threshold\":1000,\"durationMs\":60000},\"open\":false,\"pos\":{\"left\":490,\"top\":140}}",
+      "tm-huntera-report-columns": "false",
+      "tm-huntera-top-bar": "{\"logo\":true}"
+    }
+  },
+  "focus by tile": {
+    "layout": [
+      {
+        "bounds": {
+          "x": 0,
+          "y": 32,
+          "width": 799,
+          "height": 433
+        },
+        "visible": false,
+        "zoom": 0.5,
+        "muted": true
+      },
+      {
+        "bounds": {
+          "x": 0,
+          "y": 32,
+          "width": 1600,
+          "height": 868
+        },
+        "visible": true,
+        "zoom": 1,
+        "muted": false
+      },
+      {
+        "bounds": {
+          "x": 0,
+          "y": 467,
+          "width": 799,
+          "height": 433
+        },
+        "visible": false,
+        "zoom": 0.5,
+        "muted": true
+      },
+      {
+        "bounds": {
+          "x": 801,
+          "y": 467,
+          "width": 799,
+          "height": 433
+        },
+        "visible": false,
+        "zoom": 0.5,
+        "muted": true
+      },
+      {
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "visible": false,
+        "zoom": 1,
+        "muted": false
+      },
+      {
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1600,
+          "height": 32
+        },
+        "visible": true,
+        "zoom": 1,
+        "muted": false
+      }
+    ],
+    "overlay": "<body class=\"focus\">\n  <div id=\"grid\"><div class=\"tile left top\" title=\"Play slot 1 (Ctrl+1)\" style=\"left: 0px; top: 32px; width: 799px; height: 433px;\"><div class=\"label\"><b>1</b>Huntera - Player1</div></div><div class=\"tile right top\" title=\"Play slot 2 (Ctrl+2)\" style=\"left: 801px; top: 32px; width: 799px; height: 433px;\"><div class=\"label\"><b>2</b>Huntera - Player2</div></div><div class=\"tile left bottom\" title=\"Play slot 3 (Ctrl+3)\" style=\"left: 0px; top: 467px; width: 799px; height: 433px;\"><div class=\"label\"><b>3</b>Huntera - Player3</div></div><div class=\"tile right bottom\" title=\"Play slot 4 (Ctrl+4)\" style=\"left: 801px; top: 467px; width: 799px; height: 433px;\"><div class=\"label\"><b>4</b>Huntera - Player4</div></div></div>\n  <div id=\"bar\">\n    <div id=\"tabs\"><button title=\"Back to the overview (Ctrl+0)\">◱ Overview</button><span class=\"sep\"></span><button title=\"Ctrl+1\">1 · Huntera - Player1</button><button class=\"active\" title=\"Ctrl+2\">2 · Huntera - Player2</button><button title=\"Ctrl+3\">3 · Huntera - Player3</button><button title=\"Ctrl+4\">4 · Huntera - Player4</button><span class=\"sep\"></span><button title=\"Characters and drops of all slots (Ctrl+5)\">● Live</button></div>\n    <div id=\"ticker\" aria-live=\"polite\" style=\"--price: #9ece6a;\"><b>fire sword</b> - 4,000 gp - Player1</div>\n    <span class=\"hint\">Ctrl+1…4 slot · Ctrl+5 live · Ctrl+0 overview</span>\n  </div>\n  <script src=\"overlay.js\"></script>\n\n\n</body>"
+  },
+  "alert in the tab bar": "<div id=\"ticker\" aria-live=\"polite\" style=\"--price: #9ece6a;\"><b>fire sword</b> - 4,000 gp - Player1</div>",
+  "live by hotkey": {
+    "layout": [
+      {
+        "bounds": {
+          "x": 0,
+          "y": 32,
+          "width": 799,
+          "height": 433
+        },
+        "visible": false,
+        "zoom": 0.5,
+        "muted": true
+      },
+      {
+        "bounds": {
+          "x": 801,
+          "y": 32,
+          "width": 799,
+          "height": 433
+        },
+        "visible": false,
+        "zoom": 0.5,
+        "muted": true
+      },
+      {
+        "bounds": {
+          "x": 0,
+          "y": 467,
+          "width": 799,
+          "height": 433
+        },
+        "visible": false,
+        "zoom": 0.5,
+        "muted": true
+      },
+      {
+        "bounds": {
+          "x": 801,
+          "y": 467,
+          "width": 799,
+          "height": 433
+        },
+        "visible": false,
+        "zoom": 0.5,
+        "muted": true
+      },
+      {
+        "bounds": {
+          "x": 0,
+          "y": 32,
+          "width": 1600,
+          "height": 868
+        },
+        "visible": true,
+        "zoom": 1,
+        "muted": false
+      },
+      {
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1600,
+          "height": 32
+        },
+        "visible": true,
+        "zoom": 1,
+        "muted": false
+      }
+    ],
+    "live": "<body>\n  <section id=\"characters\" aria-label=\"Characters\"><div class=\"card busy\"><div class=\"line \"><span class=\"name\">Player1</span><span class=\"level\">Royal Paladin</span></div><div class=\"vital hp\"><div class=\"fill\" style=\"width: 77.2532%;\"></div><span class=\"left\"></span><span>900 / 1165</span><span class=\"right\">+3</span></div><div class=\"vital mana\"><div class=\"fill\" style=\"width: 25.641%;\"></div><span class=\"left\"></span><span>400 / 1560</span><span class=\"right\">+7</span></div><div class=\"vital exp\"><div class=\"fill\" style=\"width: 25%;\"></div><span class=\"left\">Lv 106</span><span></span><span class=\"right\">25.0%</span></div><div class=\"vital stamina low\"><div class=\"fill\" style=\"width: 13.8889%;\"></div><span class=\"left\">Stamina</span><span></span><span class=\"right\">1:40h</span></div><div class=\"vital capacity\" title=\"Carrying 132 of 1,000 oz\" style=\"--fill: hsl(112.6, 54%, 40%);\"><div class=\"fill\" style=\"width: 13.2%;\"></div><span class=\"left\">Capacity</span><span></span><span class=\"right\">868 oz free</span></div><div class=\"line foot\"><span class=\"badge\" title=\"Golem Workshop\">Golem Workshop</span></div></div><div class=\"card empty\">Slot 2: not in game</div><div class=\"card empty\">Slot 3: not in game</div><div class=\"card empty\">Slot 4: not in game</div></section>\n  <div id=\"filters\">\n    <div id=\"names\"><button aria-pressed=\"true\">All</button><button aria-pressed=\"false\">Player1</button></div>\n    <input id=\"search\" type=\"search\" placeholder=\"Search item or monster\" aria-label=\"Search item or monster\">\n    <button id=\"min-on\" title=\"Show only items worth at least this much each\" aria-pressed=\"false\">Min value</button>\n    <input id=\"min\" size=\"7\" aria-label=\"Minimum value in gp (1000, 10k, 1kk)\" title=\"gp each: 1000, 10k, 1kk\" aria-invalid=\"false\">\n    <button id=\"merge\" title=\"One row per item and character\" aria-pressed=\"true\">Merge same items</button>\n    <span id=\"total\">7 drops · 27,540 gp</span>\n  </div>\n  <div id=\"main\">\n  <section id=\"log\" aria-label=\"Drops\">\n    <div class=\"row head\"><span></span><span>Item</span><span>Value</span><span>Dropped from</span><span>Character</span><span>When</span></div>\n    <div id=\"rows\"><div class=\"row priced\" style=\"--price: #9ece6a;\"><img alt=\"\" data-item=\"100\" loading=\"lazy\" src=\"item-icon://icon/100\"><span class=\"item\">fire sword<b>×5</b></span><span class=\"value\" title=\"4,000 gp each\">20,000 gp</span><span class=\"from\" title=\"Golem: 1\">Golem</span><span class=\"who\">Player1</span><span class=\"when\" title=\"YYYY-MM-DD, HH:MM:SS\">HH:MM:SS</span></div><div class=\"row\" style=\"--price: transparent;\"><img alt=\"\" data-item=\"3031\" loading=\"lazy\" src=\"item-icon://icon/3031\"><span class=\"item\">gold coin<b>×40</b></span><span class=\"value\" title=\"1 gp each\">40 gp</span><span class=\"from\" title=\"Golem: 1\">Golem</span><span class=\"who\">Player1</span><span class=\"when\" title=\"YYYY-MM-DD, HH:MM:SS\">HH:MM:SS</span></div><div class=\"row priced\" style=\"--price: #9ece6a;\"><img alt=\"\" data-item=\"200\" loading=\"lazy\" src=\"item-icon://icon/200\"><span class=\"item\">small ruby<b>×5</b></span><span class=\"value\" title=\"1,500 gp each\">7,500 gp</span><span class=\"from\" title=\"Golem: 2\">Golem</span><span class=\"who\">Player1</span><span class=\"when\" title=\"YYYY-MM-DD, HH:MM:SS\">HH:MM:SS</span></div></div>\n    <div id=\"none\" hidden=\"\">No drops match the filters.</div>\n  </section>\n  <aside id=\"gold\" aria-label=\"Gold\"><h2>Total gold (current + unsold hunt loot)</h2><div class=\"sum\">~36,800 gp</div><div class=\"line \"><span>Current</span><span>12,300 gp</span></div><div class=\"line \"><span>Profit</span><span class=\"\">~24,540 gp</span></div><div class=\"line \"><span>Waste</span><span class=\"loss\">~379 gp</span></div><div class=\"line balance\"><span>Balance</span><span class=\"gain\">~+24,161 gp</span></div><div class=\"note\">1 of 4 characters in game</div><div class=\"who\"><div class=\"line main\"><span>Player1</span><span>~36,800 gp</span></div><div class=\"line \"><span>Current</span><span>12,300 gp</span></div><div class=\"line \"><span>Profit</span><span class=\"\">~24,540 gp</span></div><div class=\"line \"><span>Waste</span><span class=\"loss\">~379 gp</span></div><div class=\"line balance\"><span>Balance</span><span class=\"gain\">~+24,161 gp</span></div><div class=\"line \"><span>Session Loot (not counted)</span><span>3,000 gp</span></div></div></aside>\n  </div>\n  <script src=\"live.js\"></script>\n\n\n</body>"
+  },
+  "live unmerged": [
+    "Fire Sword\n4,000 gp\n–\nPlayer1\nHH:MM:SS",
+    "Fire Sword×2\n8,000 gp\n–\nPlayer1\nHH:MM:SS",
+    "Fire Sword\n4,000 gp\n–\nPlayer1\nHH:MM:SS",
+    "Gold Coin×40\n40 gp\nGolem\nPlayer1\nHH:MM:SS",
+    "Small Ruby×3\n4,500 gp\nGolem\nPlayer1\nHH:MM:SS",
+    "Small Ruby×2\n3,000 gp\nGolem\nPlayer1\nHH:MM:SS",
+    "Fire Sword\n4,000 gp\nGolem\nPlayer1\nHH:MM:SS"
+  ],
+  "live minimum": [
+    "4 drops · 20,000 gp",
+    4
+  ],
+  "live search": [
+    "<div id=\"filters\">\n    <div id=\"names\"><button aria-pressed=\"true\">All</button><button aria-pressed=\"false\">Player1</button></div>\n    <input id=\"search\" type=\"search\" placeholder=\"Search item or monster\" aria-label=\"Search item or monster\">\n    <button id=\"min-on\" title=\"Show only items worth at least this much each\" aria-pressed=\"true\">Min value</button>\n    <input id=\"min\" size=\"7\" aria-label=\"Minimum value in gp (1000, 10k, 1kk)\" title=\"gp each: 1000, 10k, 1kk\" aria-invalid=\"true\">\n    <button id=\"merge\" title=\"One row per item and character\" aria-pressed=\"false\">Merge same items</button>\n    <span id=\"total\">4 drops · 11,540 gp</span>\n  </div>",
+    4
+  ],
+  "live character filter": "<div id=\"names\"><button aria-pressed=\"false\">All</button><button aria-pressed=\"true\">Player1</button></div>",
+  "live images": [
+    [
+      "100",
+      64
+    ],
+    [
+      "100",
+      64
+    ],
+    [
+      "100",
+      64
+    ],
+    [
+      "3031",
+      64
+    ],
+    [
+      "200",
+      64
+    ],
+    [
+      "200",
+      64
+    ],
+    [
+      "100",
+      64
+    ]
+  ],
+  "live settings": "{\"merge\":false,\"minOn\":true,\"min\":\"x\"}",
+  "live updated": [
+    "<section id=\"characters\" aria-label=\"Characters\"><div class=\"card busy\"><div class=\"line \"><span class=\"name\">Player1</span><span class=\"level\">Royal Paladin</span></div><div class=\"vital hp\"><div class=\"fill\" style=\"width: 77.2532%;\"></div><span class=\"left\"></span><span>900 / 1165</span><span class=\"right\">+3</span></div><div class=\"vital mana\"><div class=\"fill\" style=\"width: 25.641%;\"></div><span class=\"left\"></span><span>400 / 1560</span><span class=\"right\">+7</span></div><div class=\"vital exp\"><div class=\"fill\" style=\"width: 25%;\"></div><span class=\"left\">Lv 106</span><span></span><span class=\"right\">25.0%</span></div><div class=\"vital stamina\"><div class=\"fill\" style=\"width: 83.3333%;\"></div><span class=\"left\">Stamina</span><span></span><span class=\"right\">10:00h</span></div><div class=\"vital capacity\" title=\"Carrying 132 of 1,000 oz\" style=\"--fill: hsl(112.6, 54%, 40%);\"><div class=\"fill\" style=\"width: 13.2%;\"></div><span class=\"left\">Capacity</span><span></span><span class=\"right\">868 oz free</span></div><div class=\"line foot\"><span class=\"badge\" title=\"Golem Workshop\">Golem Workshop</span></div></div><div class=\"card empty\">Slot 2: not in game</div><div class=\"card empty\">Slot 3: not in game</div><div class=\"card empty\">Slot 4: not in game</div></section>",
+    "<aside id=\"gold\" aria-label=\"Gold\"><h2>Total gold (current + unsold hunt loot)</h2><div class=\"sum\">~46,000 gp</div><div class=\"line \"><span>Current</span><span>20,000 gp</span></div><div class=\"line \"><span>Profit</span><span class=\"\">~26,040 gp</span></div><div class=\"line \"><span>Waste</span><span class=\"loss\">~379 gp</span></div><div class=\"line balance\"><span>Balance</span><span class=\"gain\">~+25,661 gp</span></div><div class=\"note\">1 of 4 characters in game</div><div class=\"who\"><div class=\"line main\"><span>Player1</span><span>~46,000 gp</span></div><div class=\"line \"><span>Current</span><span>20,000 gp</span></div><div class=\"line \"><span>Profit</span><span class=\"\">~26,040 gp</span></div><div class=\"line \"><span>Waste</span><span class=\"loss\">~379 gp</span></div><div class=\"line balance\"><span>Balance</span><span class=\"gain\">~+25,661 gp</span></div><div class=\"line \"><span>Session Loot (not counted)</span><span>3,000 gp</span></div></div></aside>",
+    8
+  ],
+  "overview by hotkey": [
+    {
+      "bounds": {
+        "x": 0,
+        "y": 32,
+        "width": 799,
+        "height": 433
+      },
+      "visible": true,
+      "zoom": 0.5,
+      "muted": true
+    },
+    {
+      "bounds": {
+        "x": 801,
+        "y": 32,
+        "width": 799,
+        "height": 433
+      },
+      "visible": true,
+      "zoom": 0.5,
+      "muted": true
+    },
+    {
+      "bounds": {
+        "x": 0,
+        "y": 467,
+        "width": 799,
+        "height": 433
+      },
+      "visible": true,
+      "zoom": 0.5,
+      "muted": true
+    },
+    {
+      "bounds": {
+        "x": 801,
+        "y": 467,
+        "width": 799,
+        "height": 433
+      },
+      "visible": true,
+      "zoom": 0.5,
+      "muted": true
+    },
+    {
+      "bounds": {
+        "x": 0,
+        "y": 32,
+        "width": 1600,
+        "height": 868
+      },
+      "visible": false,
+      "zoom": 1,
+      "muted": false
+    },
+    {
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1600,
+        "height": 900
+      },
+      "visible": true,
+      "zoom": 1,
+      "muted": false
+    }
+  ],
+  "focus by hotkey": [
+    {
+      "bounds": {
+        "x": 0,
+        "y": 32,
+        "width": 799,
+        "height": 433
+      },
+      "visible": false,
+      "zoom": 0.5,
+      "muted": true
+    },
+    {
+      "bounds": {
+        "x": 801,
+        "y": 32,
+        "width": 799,
+        "height": 433
+      },
+      "visible": false,
+      "zoom": 0.5,
+      "muted": true
+    },
+    {
+      "bounds": {
+        "x": 0,
+        "y": 32,
+        "width": 1600,
+        "height": 868
+      },
+      "visible": true,
+      "zoom": 1,
+      "muted": false
+    },
+    {
+      "bounds": {
+        "x": 801,
+        "y": 467,
+        "width": 799,
+        "height": 433
+      },
+      "visible": false,
+      "zoom": 0.5,
+      "muted": true
+    },
+    {
+      "bounds": {
+        "x": 0,
+        "y": 32,
+        "width": 1600,
+        "height": 868
+      },
+      "visible": false,
+      "zoom": 1,
+      "muted": false
+    },
+    {
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1600,
+        "height": 32
+      },
+      "visible": true,
+      "zoom": 1,
+      "muted": false
+    }
+  ],
+  "resized": [
+    {
+      "bounds": {
+        "x": 0,
+        "y": 32,
+        "width": 599,
+        "height": 333
+      },
+      "visible": false,
+      "zoom": 0.5,
+      "muted": true
+    },
+    {
+      "bounds": {
+        "x": 601,
+        "y": 32,
+        "width": 599,
+        "height": 333
+      },
+      "visible": false,
+      "zoom": 0.5,
+      "muted": true
+    },
+    {
+      "bounds": {
+        "x": 0,
+        "y": 32,
+        "width": 1200,
+        "height": 668
+      },
+      "visible": true,
+      "zoom": 1,
+      "muted": false
+    },
+    {
+      "bounds": {
+        "x": 601,
+        "y": 367,
+        "width": 599,
+        "height": 333
+      },
+      "visible": false,
+      "zoom": 0.5,
+      "muted": true
+    },
+    {
+      "bounds": {
+        "x": 0,
+        "y": 32,
+        "width": 1600,
+        "height": 868
+      },
+      "visible": false,
+      "zoom": 1,
+      "muted": false
+    },
+    {
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 32
+      },
+      "visible": true,
+      "zoom": 1,
+      "muted": false
+    }
+  ],
+  "overview by tab": [
+    {
+      "bounds": {
+        "x": 0,
+        "y": 32,
+        "width": 599,
+        "height": 333
+      },
+      "visible": true,
+      "zoom": 0.5,
+      "muted": true
+    },
+    {
+      "bounds": {
+        "x": 601,
+        "y": 32,
+        "width": 599,
+        "height": 333
+      },
+      "visible": true,
+      "zoom": 0.5,
+      "muted": true
+    },
+    {
+      "bounds": {
+        "x": 0,
+        "y": 367,
+        "width": 599,
+        "height": 333
+      },
+      "visible": true,
+      "zoom": 0.5,
+      "muted": true
+    },
+    {
+      "bounds": {
+        "x": 601,
+        "y": 367,
+        "width": 599,
+        "height": 333
+      },
+      "visible": true,
+      "zoom": 0.5,
+      "muted": true
+    },
+    {
+      "bounds": {
+        "x": 0,
+        "y": 32,
+        "width": 1600,
+        "height": 868
+      },
+      "visible": false,
+      "zoom": 1,
+      "muted": false
+    },
+    {
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 700
+      },
+      "visible": true,
+      "zoom": 1,
+      "muted": false
+    }
+  ],
+  "reloaded": {
+    "zoom": 0.5,
+    "loaded": true
+  },
+  "errors": [
+    "ResizeObserver loop completed with undelivered notifications."
+  ]
+}
