@@ -50,7 +50,7 @@ function renderTile(row: Element, reportItems: ReportItem[]): void {
   if (countNode) countNode.hidden = true;
 }
 
-// See docs/decisions.md#tile-wrapping
+/** @see docs/decisions/tweaks/tile-wrapping.md */
 function wrapLongDetails(body: Element): void {
   for (const details of body.querySelectorAll(`.${DETAILS_CLASS}`)) {
     const quantity = details.querySelector<HTMLElement>(`.${QUANTITY_CLASS}`);

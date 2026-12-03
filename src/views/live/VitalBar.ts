@@ -8,7 +8,7 @@ interface VitalBarContent {
   right?: string;
 }
 
-// See docs/decisions.md#live-bars-are-updated-in-place
+/** @see docs/decisions/app/live-bars-are-updated-in-place.md */
 export class VitalBar {
   readonly element: HTMLElement;
 

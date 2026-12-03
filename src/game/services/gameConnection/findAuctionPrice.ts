@@ -27,7 +27,7 @@ function findMapGetter(functions: AnyFunction[], mapName: string): PriceGetter |
   return (getter as PriceGetter | undefined) ?? null;
 }
 
-// See docs/decisions.md#finding-game-code-by-shape
+/** @see docs/decisions/tweaks/finding-game-code-by-shape.md */
 export async function findAuctionPrice(): Promise<void> {
   for (const url of getLoadedChunkUrls()) {
     const chunk = await importChunk(url);

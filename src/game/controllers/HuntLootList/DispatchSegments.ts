@@ -11,7 +11,7 @@ function findOption(select: HTMLSelectElement, route: string): HTMLOptionElement
   return [...select.options].find(({ value }) => value === route);
 }
 
-// See docs/decisions.md#hidden-game-controls
+/** @see docs/decisions/tweaks/hidden-game-controls.md */
 function chooseRoute(select: HTMLSelectElement, route: string): void {
   const isActive = select.value === route;
 

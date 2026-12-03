@@ -8,7 +8,7 @@ import { toggleDevTools } from './toggleDevTools';
 const LIVE_KEY = String(APP.SLOT_COUNT + 1);
 
 function isOverviewKey({ key, code }: Input): boolean {
-  // See docs/decisions.md#backquote-hotkey
+  // See docs/decisions/app/backquote-hotkey.md
   return key === '0' || key === '`' || code === 'Backquote';
 }
 

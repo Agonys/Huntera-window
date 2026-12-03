@@ -1,6 +1,6 @@
 import type { GameMessage } from './gameMessages';
 
-// See docs/decisions.md#game-types
+// See docs/decisions/tweaks/game-types.md
 
 export interface GameItem {
   uid: number;

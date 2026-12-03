@@ -3,7 +3,7 @@ import { app } from 'electron';
 import { APP } from '../config/app';
 
 function pinDataFolder(): void {
-  // See docs/decisions.md#data-folder
+  // See docs/decisions/app/data-folder.md
   if (app.commandLine.hasSwitch('user-data-dir')) return;
 
   app.setPath('userData', path.join(app.getPath('appData'), APP.DATA_FOLDER));

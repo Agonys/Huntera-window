@@ -7,7 +7,7 @@ import { appState } from './state';
 configureApp();
 registerItemIconScheme();
 
-// See docs/decisions.md#single-instance
+// See docs/decisions/app/single-instance.md
 if (app.requestSingleInstanceLock()) {
   void app.whenReady().then(startApp);
 } else {

@@ -1,13 +1,13 @@
 export const GAME_URL = 'https://huntera.com.br';
 
 export const APP = {
-  // See docs/decisions.md#data-folder
+  /** @see docs/decisions/app/data-folder.md */
   DATA_FOLDER: 'huntera-multiview',
   ICON_DATABASE: 'item-icons.sqlite',
   WINDOW_TITLE: 'Huntera Multiview',
   WINDOW_WIDTH_PX: 1600,
   WINDOW_HEIGHT_PX: 900,
-  // See docs/decisions.md#four-slots
+  /** @see docs/decisions/app/four-slots.md */
   SLOT_COUNT: 4,
 } as const;
 

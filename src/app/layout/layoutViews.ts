@@ -27,7 +27,7 @@ export function layoutViews(): void {
   live.setVisible(isLive);
   if (isLive) live.setBounds(focusedBounds);
 
-  // See docs/decisions.md#hidden-views-keep-their-overview-size
+  // See docs/decisions/app/hidden-views-keep-their-overview-size.md
   slots.forEach(({ view }, slotIndex) => {
     const isFocused = slotIndex === focusedView;
 

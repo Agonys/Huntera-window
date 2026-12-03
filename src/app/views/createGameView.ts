@@ -51,7 +51,7 @@ export function createGameView(slotIndex: number): Slot {
     liveUpdates.scheduleUpdate();
   });
 
-  // See docs/decisions.md#zoom-after-navigation
+  // See docs/decisions/app/zoom-after-navigation.md
   view.webContents.on('did-finish-load', () => applyZoom(slotIndex));
   view.webContents.on('before-input-event', handleHotkey);
 

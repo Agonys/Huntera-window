@@ -16,7 +16,7 @@ function getEstimateMark(isEstimated: boolean): string {
   return isEstimated ? '~' : '';
 }
 
-// See docs/decisions.md#total-gold
+/** @see docs/decisions/app/total-gold.md */
 function getTotalGold({ gold, unsold }: CharacterWithGold): number {
   return gold + unsold;
 }

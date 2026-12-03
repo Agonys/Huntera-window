@@ -43,7 +43,7 @@ async function findRenderer(chunkUrl: string, source: string): Promise<unknown> 
   return null;
 }
 
-// See docs/decisions.md#finding-game-code-by-shape
+/** @see docs/decisions/tweaks/finding-game-code-by-shape.md */
 export async function findItemIcon(): Promise<void> {
   for (const url of getLoadedChunkUrls()) {
     const source = await fetchChunkSource(url);

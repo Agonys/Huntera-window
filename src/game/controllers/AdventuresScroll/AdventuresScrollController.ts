@@ -63,7 +63,7 @@ export class AdventuresScrollController extends BaseController {
     this.lastViewKey = viewKey;
   };
 
-  // See docs/decisions.md#adventures-scroll
+  /** @see docs/decisions/tweaks/adventures-scroll.md */
   private restore(adventuresWindow: HTMLElement): void {
     const prefix = `${getViewKey(adventuresWindow)}#`;
     const apply = (): void => this.applyPositions(adventuresWindow, prefix);

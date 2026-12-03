@@ -6,7 +6,7 @@ import type { GameBridge } from '../shared/types';
 const NAME_POLL_MS = 1000;
 const NAME_SELECTOR = '.header-character-name';
 
-// See docs/decisions.md#display-aid-only
+/** @see docs/decisions/app/display-aid-only.md */
 const bridge: GameBridge = {
   character: (character) => ipcRenderer.send(CHANNELS.CHARACTER, character),
   drop: (drop) => ipcRenderer.send(CHANNELS.DROP, drop),

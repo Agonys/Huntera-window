@@ -2,7 +2,7 @@ export type GameModule = Record<string, unknown>;
 
 const CHUNK_URL = /\/chunk-[A-Z0-9]+\.js$/;
 
-// See docs/decisions.md#finding-game-code-by-shape
+/** @see docs/decisions/tweaks/finding-game-code-by-shape.md */
 export function getLoadedChunkUrls(): string[] {
   return performance
     .getEntriesByType('resource')

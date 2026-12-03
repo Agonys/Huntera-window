@@ -14,7 +14,7 @@ const ACTIVE_CLASS = 'tm-options-active';
 const GAME_PANEL_SELECTOR = `.options-entries:not(#${PANEL_ID})`;
 const SELECTED_GAME_TAB_SELECTOR = `button[aria-selected="true"]:not(#${TAB_ID})`;
 
-// See docs/decisions.md#options-tab
+/** @see docs/decisions/tweaks/options-tab.md */
 export class OptionsTab {
   private readonly sections: OptionsSection[] = [];
   private switches: OptionsSwitch[] = [];

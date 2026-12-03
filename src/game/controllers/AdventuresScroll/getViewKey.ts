@@ -2,7 +2,7 @@ const ACTIVE_TABS_SELECTOR = ['.active', '[aria-selected="true"]', '[aria-presse
   .map((state) => `nav button${state}`)
   .join(', ');
 
-// See docs/decisions.md#adventures-scroll
+/** @see docs/decisions/tweaks/adventures-scroll.md */
 export function getViewKey(adventuresWindow: HTMLElement): string {
   const views = [...adventuresWindow.classList].filter((className) => className.endsWith('-view'));
   const activeTabs = adventuresWindow.querySelectorAll<HTMLElement>(ACTIVE_TABS_SELECTOR);

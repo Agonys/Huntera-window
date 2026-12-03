@@ -16,7 +16,7 @@ TypeScript, bundled by esbuild.
 - Don't build or start the app while the user plays in it. Test in a copy or a git worktree.
 - The user's game views are live. Don't reload them, and don't leave game settings changed (dispatch routes, analyzer values, …). If a test changes something, restore it.
 - Don't hard-code chunk names or minified identifiers. The game redeploys with new hashes, so look things up by shape.
-- Keep this file and `docs/decisions.md` up to date when you add, move or change files.
+- Keep this file and `docs/decisions/` up to date when you add, move or change files.
 - `favicon.svg` belongs to the user; leave it alone.
 
 ## Code style
@@ -30,7 +30,7 @@ ESLint and Prettier check most of it (`pnpm lint`, `pnpm format`). Beyond that:
 - Selectors, class names and messages are named constants in the file that uses them.
 - Numbers to tune go to `src/config/`, with the unit in the name (`POLL_MS`, `ICON_SIZE_PX`).
 - CSS of the tweaks lives in `Name.styles.ts`, a function that takes class names and selectors as arguments.
-- Comments only when really necessary. A reason goes to [docs/decisions.md](docs/decisions.md) as a section, and the code points to it: `// See docs/decisions.md#section`. A unit test checks the pointers.
+- Comments only when really necessary. A reason gets its own file in `docs/decisions/app/` or `docs/decisions/tweaks/` ([index](docs/decisions/README.md)). The code points to it: `/** @see docs/decisions/tweaks/name.md */` on a declaration, `// See docs/decisions/tweaks/name.md` inside a function. Plain paths, so the editor can open them. Then run `pnpm decisions` to update the index; a unit test checks pointers and index.
 
 ## Commands
 
@@ -42,6 +42,7 @@ pnpm dev         # rebuild on change
 pnpm typecheck / pnpm lint / pnpm format
 pnpm test:unit   # vitest, no Electron
 pnpm test:smoke  # the whole app against a fake game (needs xvfb-run and a build)
+pnpm decisions   # update docs/decisions/README.md
 pnpm check       # all of the above checks
 ```
 
@@ -59,6 +60,8 @@ pnpm check       # all of the above checks
 | `src/preload/` | Bridges between the main process and each page |
 | `src/views/` | The app's own pages: `live/` and `overlay/` |
 | `src/game/` | The tweaks, bundled into `dist/tweaks.js` |
+| `docs/decisions/` | Why some of the code is the way it is, one decision per file |
+| `scripts/` | Generates the index of the decisions |
 | `tests/unit/`, `tests/smoke/` | See "Testing" |
 
 ## App (`src/app/`)
@@ -146,7 +149,7 @@ hand-built `innerHTML`): **scan → enhance once (mark it) → sync again**.
 
 ## Testing
 
-- **Unit** (`tests/unit/`): logic without Electron, and the pointers to `docs/decisions.md`.
+- **Unit** (`tests/unit/`): logic without Electron, and the pointers to `docs/decisions/`.
 - **Smoke** (`tests/smoke/`): starts the built app under xvfb with its own data folder and a fake game (`fakeGame/`), walks through every feature (`scenario.js`) and compares everything it sees with `golden.json`. A difference is a behaviour change: fix it, or, if it's intended, run `node tests/smoke/run.mjs --update` and review the diff.
 - **Real game, read-only:** the user starts the app with `MULTIVIEW_DEBUG_PORT=9333`; use the DevTools protocol. Or inject a standalone esbuild bundle of the module under test into a browser tab, and remove what it added afterwards.
 

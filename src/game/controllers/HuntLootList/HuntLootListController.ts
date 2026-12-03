@@ -11,8 +11,11 @@ const SELECT_SELECTOR = 'select.hunt-loot-dispatch';
 const TAKE_CHECKBOX_SELECTOR = '.hunt-loot-auto';
 const OWN_CLICKS_SELECTOR = '.hunt-loot-sell-cell, label.hunt-loot-take';
 
-// See docs/decisions.md#hidden-game-controls
-/** The "possible loot" list: clickable rows, rarity under the name, dispatch buttons. */
+/**
+ * The "possible loot" list: clickable rows, rarity under the name, dispatch buttons.
+ *
+ * @see docs/decisions/tweaks/hidden-game-controls.md
+ */
 export class HuntLootListController extends BaseController {
   readonly name = 'huntLootList';
 

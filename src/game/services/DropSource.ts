@@ -10,7 +10,7 @@ interface Death {
 const { DEATH_WINDOW_MS, SETTLE_MS, HIT_WINDOW_MS, EXTRA_KEEP_MS } = DROP_SOURCE;
 const KEEP_DEATHS_MS = DEATH_WINDOW_MS + SETTLE_MS + EXTRA_KEEP_MS;
 
-// See docs/decisions.md#drop-source
+/** @see docs/decisions/tweaks/drop-source.md */
 export class DropSource {
   private readonly monsterNames = new Map<number, string>();
   private readonly lastHits = new Map<number, number>();

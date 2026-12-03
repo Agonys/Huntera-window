@@ -108,7 +108,7 @@ export class DropAlertsController extends BaseController {
 
     dismissButton.addEventListener('click', close);
 
-    // See docs/decisions.md#alert-lifetime
+    // See docs/decisions/tweaks/alert-lifetime.md
     lifetimeBar.addEventListener('animationend', close);
 
     stack.style.setProperty('--tm-drop-top', `${getStackTop()}px`);

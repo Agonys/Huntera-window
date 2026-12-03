@@ -18,8 +18,11 @@ import { CharacterReader } from './CharacterReader';
 import { CharacterReporter } from './CharacterReporter';
 import { IconReporter } from './IconReporter';
 
-// See docs/decisions.md#display-aid-only
-/** Reports the character, drops and item icons to the Live tab. */
+/**
+ * Reports the character, drops and item icons to the Live tab.
+ *
+ * @see docs/decisions/app/display-aid-only.md
+ */
 export class MultiviewFeedController extends BaseController {
   readonly name = 'multiviewFeed';
 
@@ -66,7 +69,7 @@ export class MultiviewFeedController extends BaseController {
   private reportDrop(drop: Drop): void {
     const alertMs = this.isValuable(drop.value) ? priceState.alert.durationMs : null;
 
-    // See docs/decisions.md#drop-source
+    // See docs/decisions/tweaks/drop-source.md
     setTimeout(() => {
       const monster = this.dropSource.findMonster(drop.itemId, drop.at);
 

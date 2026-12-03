@@ -15,7 +15,7 @@ export function getReportSections(container: Element): Element[] {
   return [...container.querySelectorAll('.hunt-report-section')];
 }
 
-// See docs/decisions.md#report-sections
+/** @see docs/decisions/tweaks/report-sections.md */
 export function getReportSectionKind(
   section: Element,
   allSections: Element[],

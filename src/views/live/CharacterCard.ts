@@ -125,7 +125,7 @@ export class CharacterCard {
   private place(header: HTMLElement, footer: HTMLElement): void {
     const barNames = BAR_ORDER.filter((name) => this.bars.has(name));
 
-    // See docs/decisions.md#live-bars-are-updated-in-place
+    // See docs/decisions/app/live-bars-are-updated-in-place.md
     if (barNames.join() === this.shownBars.join()) {
       this.element.firstElementChild?.replaceWith(header);
       this.element.lastElementChild?.replaceWith(footer);

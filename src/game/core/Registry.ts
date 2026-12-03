@@ -26,7 +26,7 @@ export class Registry {
       return;
     }
 
-    // See docs/decisions.md#broken-controllers
+    // See docs/decisions/tweaks/broken-controllers.md
     try {
       controller.init();
       this.loadedControllers.set(name, { controller, loadedAt: Date.now() });

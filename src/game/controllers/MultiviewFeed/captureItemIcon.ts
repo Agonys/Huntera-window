@@ -17,7 +17,7 @@ function getBackgroundUrl({ style }: HTMLElement): string | null {
   return style.backgroundImage.match(/^url\("?(.+?)"?\)$/)?.[1] ?? null;
 }
 
-// See docs/decisions.md#item-icons
+/** @see docs/decisions/tweaks/item-icons.md */
 async function getSpriteUrl(itemId: number): Promise<string | null> {
   const canvas = createIconCanvas();
   const giveUpAt = Date.now() + ICON_TIMEOUT_MS;

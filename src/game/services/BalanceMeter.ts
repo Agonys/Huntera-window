@@ -41,7 +41,7 @@ function getAnalyzerCoins({ loot = [] }: HuntAnalyzer): number {
   return loot.reduce((sum, { itemId, count }) => sum + (COIN_VALUES[itemId] ?? 0) * count, 0);
 }
 
-// See docs/decisions.md#waste-estimate
+/** @see docs/decisions/tweaks/waste-estimate.md */
 export class BalanceMeter {
   private hunt = createTotals(null);
   private gold: number | null = null;

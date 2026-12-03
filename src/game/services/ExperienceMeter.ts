@@ -19,7 +19,7 @@ function getHourlyRate(amount: number, elapsedMs: number): number {
   return (amount * MS_PER_HOUR) / elapsedMs;
 }
 
-// See docs/decisions.md#experience-rate
+/** @see docs/decisions/tweaks/experience-rate.md */
 export class ExperienceMeter {
   private gains: ExperienceGain[] = [];
   private startedAt = Date.now();

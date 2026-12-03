@@ -15,7 +15,7 @@ const STAT_MESSAGES = new Set<GameMessage['type']>([
   'loot-update',
 ]);
 
-// See docs/decisions.md#instant-stats
+/** @see docs/decisions/tweaks/instant-stats.md */
 export class CharacterReporter {
   private lastCharacter: OfflineCharacter | null = null;
   private lastReport = '';

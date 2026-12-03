@@ -1,4 +1,4 @@
-// See docs/decisions.md#storage-keys
+/** @see docs/decisions/tweaks/storage-keys.md */
 export const STORAGE_PREFIX = 'tm-huntera-';
 
 export const STORAGE_KEYS = {

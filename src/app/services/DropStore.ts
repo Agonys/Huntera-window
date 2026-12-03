@@ -1,7 +1,7 @@
 import { DROP_STORE } from '../../config/app';
 import type { Drop, StoredDrop } from '../../shared/types';
 
-// See docs/decisions.md#drop-history
+/** @see docs/decisions/app/drop-history.md */
 export class DropStore {
   private nextId = 1;
   private history: StoredDrop[] = [];

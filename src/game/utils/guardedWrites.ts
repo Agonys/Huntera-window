@@ -1,4 +1,4 @@
-// See docs/decisions.md#guarded-dom-writes
+// See docs/decisions/tweaks/guarded-dom-writes.md
 
 export function setClass(element: Element, className: string, isOn: boolean): void {
   if (element.classList.contains(className) !== isOn) element.classList.toggle(className, isOn);

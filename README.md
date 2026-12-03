@@ -60,7 +60,7 @@ protocol (`http://127.0.0.1:9333/json/list`).
 | `src/shared/` | Types and helpers used by all of them |
 
 [AGENT.md](AGENT.md) says what each part does, how the code is written and how versions work.
-[docs/decisions.md](docs/decisions.md) says why some of it is the way it is.
+[docs/decisions](docs/decisions/README.md) says why some of it is the way it is.
 
 ## Develop
 

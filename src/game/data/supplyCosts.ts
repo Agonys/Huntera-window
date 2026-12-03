@@ -1,4 +1,8 @@
-/** Gold per use. See docs/decisions.md#waste-estimate */
+/**
+ * Gold per use.
+ *
+ * @see docs/decisions/tweaks/waste-estimate.md
+ */
 export const SUPPLY_COSTS: Record<number, number> = {
   // Health potions
   7876: 0,

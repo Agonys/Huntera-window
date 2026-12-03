@@ -6,7 +6,7 @@ export type DropPlace = 'looted' | 'session';
 
 type DropListener = (item: GameItem, count: number, place: DropPlace) => void;
 
-// See docs/decisions.md#loot-drops
+/** @see docs/decisions/tweaks/loot-drops.md */
 class LootDrops {
   private readonly listeners: DropListener[] = [];
   private readonly sessionCounts = new Map<number, number>();

@@ -19,7 +19,7 @@ function findSlotRule(slot: HTMLElement): PriceRule | null {
   return item ? findPriceRule(getItemValue(item.itemId)) : null;
 }
 
-// See docs/decisions.md#guarded-dom-writes
+/** @see docs/decisions/tweaks/guarded-dom-writes.md */
 function markSlot(slot: HTMLElement, color: string): void {
   if (!slot.hasAttribute(MARK_ATTRIBUTE)) slot.setAttribute(MARK_ATTRIBUTE, '');
 

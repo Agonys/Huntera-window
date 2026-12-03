@@ -11,7 +11,7 @@ const OBSERVED_CHANGES: MutationObserverInit = {
   attributeFilter: ['hidden', 'class', 'title', 'aria-selected', 'aria-pressed'],
 };
 
-// See docs/decisions.md#guarded-dom-writes
+/** @see docs/decisions/tweaks/guarded-dom-writes.md */
 class DomObserver {
   private readonly recordsListeners = new Set<RecordsListener>();
   private readonly frameListeners = new Set<FrameListener>();
