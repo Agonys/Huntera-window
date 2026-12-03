@@ -1,0 +1,51 @@
+import { REMOVED_STORAGE_KEYS } from '../config/storageKeys';
+import {
+  AdventuresScrollController,
+  CollapsibleWindowsController,
+  DispatchMiddleClickController,
+  DropAlertsController,
+  HuntLootListController,
+  HuntReportColumnsController,
+  HuntReportItemTilesController,
+  MultiviewFeedController,
+  PriceHighlightsController,
+  ShopSellAllController,
+  TopBarController,
+  TradeWindowSizeController,
+  TwitchBlockerController,
+} from './controllers';
+import { Registry } from './core';
+import { connectGame, logger, storage } from './services';
+
+function start(): void {
+  for (const key of REMOVED_STORAGE_KEYS) storage.remove(key);
+
+  connectGame();
+
+  const registry = new Registry();
+
+  registry.loadAll([
+    new CollapsibleWindowsController(),
+    new DispatchMiddleClickController(),
+    new ShopSellAllController(),
+    new TwitchBlockerController(),
+    new AdventuresScrollController(),
+    new TopBarController(),
+    new HuntLootListController(),
+    new HuntReportColumnsController(),
+    new HuntReportItemTilesController(),
+    new PriceHighlightsController(),
+    new DropAlertsController(),
+    new TradeWindowSizeController(),
+    new MultiviewFeedController(),
+  ]);
+
+  logger.info(`started: ${registry.loadedNames.join(', ')}`);
+}
+
+if (window.__hunteraTweaksLoaded) {
+  logger.warn('already running; skipping second copy');
+} else {
+  window.__hunteraTweaksLoaded = true;
+  start();
+}

@@ -73,6 +73,7 @@ describe('sanitizeDrop', () => {
 describe('sanitizeCharacter', () => {
   it('needs a name and fills in the rest', () => {
     expect(sanitizeCharacter({ level: 5 })).toBeNull();
+
     expect(sanitizeCharacter({ name: 'Player', level: '106', stamina: NaN })).toMatchObject({
       name: 'Player',
       level: 106,

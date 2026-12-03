@@ -36,7 +36,7 @@ const targets = [
   },
   {
     ...shared,
-    entryPoints: [{ in: 'src/game/main.js', out: 'tweaks' }],
+    entryPoints: [{ in: 'src/game/main.ts', out: 'tweaks' }],
     format: 'iife',
     target: 'chrome120',
   },
