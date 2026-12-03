@@ -35,13 +35,13 @@ them, and never sends input to a view you aren't looking at.
 
 ```sh
 pnpm install
-pnpm start        # builds the tweaks, then starts the app
+pnpm start        # builds, then starts the app
 pnpm start:only   # start without rebuilding
-pnpm dev          # rebuild the tweaks whenever src/game/ changes
+pnpm dev          # rebuild whenever a source file changes
 ```
 
 After changing the tweaks, rebuild and reload the view: it reads `dist/tweaks.js` fresh on
-every page load. Changes to the app itself (`src/app`, `src/preload`, `src/views`) need a restart.
+every page load. Everything else is also built into `dist/` and needs a restart.
 
 Electron downloads its Chromium build on first start (~270 MB, into `node_modules`).
 
@@ -56,24 +56,38 @@ protocol (`http://127.0.0.1:9333/json/list`).
 | `src/preload/` | Bridges between the main process and each page |
 | `src/views/` | The app's own pages: Live tab and overlay |
 | `src/game/` | The tweaks: run inside the game page, bundled into `dist/tweaks.js` |
+| `src/config/` | Everything to tune: sizes, timings, limits |
+| `src/shared/` | Types and helpers used by all of them |
 
-See [AGENT.md](AGENT.md) for what each file does and how it works, plus the versioning rules.
+[AGENT.md](AGENT.md) says what each part does, how the code is written and how versions work.
+[docs/decisions.md](docs/decisions.md) says why some of it is the way it is.
+
+## Develop
+
+```sh
+pnpm check   # types, lint, unit tests and the smoke test
+pnpm format
+```
+
+The smoke test starts the built app under `xvfb-run` against a fake game and compares what
+it sees with `tests/smoke/golden.json`.
 
 ## Adding a tweak
 
-1. Create `src/game/controllers/my-feature.js`:
-   ```js
-   import { css, onMutation } from '../core/dom.js';
-   import { game } from '../core/game.js';
+1. Create `src/game/controllers/MyFeature/MyFeatureController.ts`:
+   ```ts
+   import { BaseController } from '../../core';
 
-   export function myFeature() {
-     // ...
+   export class MyFeatureController extends BaseController {
+     readonly name = 'myFeature';
+
+     init(): void {
+       // ...
+     }
    }
    ```
-2. Import it in `src/game/main.js` and add it to `CONTROLLERS`.
-3. Bump the minor version in `package.json` (patch for tweaks) and run `pnpm build`.
-
-`onMutation` callbacks must guard their own DOM writes. For example, set `el.hidden` only when the value actually differs: the observer watches those attributes, and an unguarded write would trigger the callback again every frame.
+2. Export it from `src/game/controllers/index.ts` and add it to `src/game/main.ts`.
+3. Bump the minor version in `package.json` (patch for tweaks) and run `pnpm check`.
 
 ## Tampermonkey version
 
