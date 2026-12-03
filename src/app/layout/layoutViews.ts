@@ -3,17 +3,19 @@ import { getTileBounds } from '../../shared/utils';
 import { sendOverlayState } from '../sendOverlayState';
 import { appState } from '../state';
 import { applyZoom } from './applyZoom';
+import { getGrid } from './getGrid';
 import { getTileSize } from './getTileSize';
 
 const { TAB_BAR_HEIGHT_PX } = LAYOUT;
 
 export function layoutViews(): void {
-  const { window, live, overlay, slots, focusedView } = appState;
+  const { window, live, overlay, slots, focusedView, isSettingsOpen } = appState;
 
   if (!window || !live || !overlay) return;
 
   const { width: appWidth, height: appHeight } = window.getContentBounds();
-  const tile = getTileSize(appWidth, appHeight);
+  const grid = getGrid();
+  const tile = getTileSize(appWidth, appHeight, grid);
   const isOverview = focusedView === 'overview';
   const isLive = focusedView === 'live';
 
@@ -31,7 +33,7 @@ export function layoutViews(): void {
   slots.forEach(({ view }, slotIndex) => {
     const isFocused = slotIndex === focusedView;
 
-    view.setBounds(isFocused ? focusedBounds : getTileBounds(slotIndex, tile));
+    view.setBounds(isFocused ? focusedBounds : getTileBounds(slotIndex, tile, grid.columns));
     view.setVisible(isFocused || isOverview);
     view.webContents.setAudioMuted(!isFocused);
 
@@ -42,7 +44,7 @@ export function layoutViews(): void {
     x: 0,
     y: 0,
     width: appWidth,
-    height: isOverview ? appHeight : TAB_BAR_HEIGHT_PX,
+    height: isOverview || isSettingsOpen ? appHeight : TAB_BAR_HEIGHT_PX,
   });
 
   sendOverlayState();

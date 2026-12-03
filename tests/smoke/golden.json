@@ -68,7 +68,7 @@
         "muted": false
       }
     ],
-    "overlay": "<body class=\"overview\">\n  <div id=\"grid\"><div class=\"tile left top\" title=\"Play slot 1 (Ctrl+1)\" style=\"left: 0px; top: 32px; width: 799px; height: 433px;\"><div class=\"label\"><b>1</b>Huntera - Player1</div></div><div class=\"tile right top\" title=\"Play slot 2 (Ctrl+2)\" style=\"left: 801px; top: 32px; width: 799px; height: 433px;\"><div class=\"label\"><b>2</b>Huntera - Player2</div></div><div class=\"tile left bottom\" title=\"Play slot 3 (Ctrl+3)\" style=\"left: 0px; top: 467px; width: 799px; height: 433px;\"><div class=\"label\"><b>3</b>Huntera - Player3</div></div><div class=\"tile right bottom\" title=\"Play slot 4 (Ctrl+4)\" style=\"left: 801px; top: 467px; width: 799px; height: 433px;\"><div class=\"label\"><b>4</b>Huntera - Player4</div></div></div>\n  <div id=\"bar\">\n    <div id=\"tabs\"><button class=\"active\" title=\"Back to the overview (Ctrl+0)\">◱ Overview</button><span class=\"sep\"></span><button title=\"Ctrl+1\">1 · Huntera - Player1</button><button title=\"Ctrl+2\">2 · Huntera - Player2</button><button title=\"Ctrl+3\">3 · Huntera - Player3</button><button title=\"Ctrl+4\">4 · Huntera - Player4</button><span class=\"sep\"></span><button title=\"Characters and drops of all slots (Ctrl+5)\">● Live</button></div>\n    <div id=\"ticker\" aria-live=\"polite\" hidden=\"\"></div>\n    <span class=\"hint\">Ctrl+1…4 slot · Ctrl+5 live · Ctrl+0 overview</span>\n  </div>\n  <script src=\"overlay.js\"></script>\n\n\n</body>"
+    "overlay": "<body class=\"overview\">\n  <div id=\"grid\"><div class=\"tile left top\" title=\"Play slot 1 (Ctrl+1)\" style=\"left: 0px; top: 32px; width: 799px; height: 433px;\"><div class=\"label\"><b>1</b>Huntera - Player1</div></div><div class=\"tile right top\" title=\"Play slot 2 (Ctrl+2)\" style=\"left: 801px; top: 32px; width: 799px; height: 433px;\"><div class=\"label\"><b>2</b>Huntera - Player2</div></div><div class=\"tile left bottom\" title=\"Play slot 3 (Ctrl+3)\" style=\"left: 0px; top: 467px; width: 799px; height: 433px;\"><div class=\"label\"><b>3</b>Huntera - Player3</div></div><div class=\"tile right bottom\" title=\"Play slot 4 (Ctrl+4)\" style=\"left: 801px; top: 467px; width: 799px; height: 433px;\"><div class=\"label\"><b>4</b>Huntera - Player4</div></div></div>\n  <div id=\"bar\">\n    <div id=\"tabs\"><button class=\"active\" title=\"Back to the overview (Ctrl+0)\">◱ Overview</button><span class=\"sep\"></span><button title=\"Ctrl+1\">1 · Huntera - Player1</button><button title=\"Ctrl+2\">2 · Huntera - Player2</button><button title=\"Ctrl+3\">3 · Huntera - Player3</button><button title=\"Ctrl+4\">4 · Huntera - Player4</button><span class=\"sep\"></span><button title=\"Characters and drops of all slots (Ctrl+5)\">● Live</button></div>\n    <div id=\"ticker\" aria-live=\"polite\" hidden=\"\"></div>\n    <span class=\"hint\">Ctrl+1…4 slot · Ctrl+5 live · Ctrl+0 overview</span>\n    <button id=\"settings-button\" type=\"button\" title=\"Settings\" aria-label=\"Settings\">⚙</button>\n  </div>\n  <script src=\"overlay.js\"></script><div class=\"backdrop\" hidden=\"\"><section role=\"dialog\" aria-modal=\"true\" aria-label=\"Settings\" class=\"settings\"><header><h1>Settings</h1><button type=\"button\" aria-label=\"Close settings\" class=\"close\" title=\"Close (Esc)\">×</button></header><div class=\"setting\"><h2>Layout</h2><p>How many game views are open.</p><div role=\"group\" aria-label=\"Layout\" class=\"choices\"><button type=\"button\" class=\"choice\" title=\"One slot\" aria-pressed=\"false\"><span class=\"preview\" style=\"grid-template-columns: repeat(1, 1fr);\"><i></i></span>1 × 1</button><button type=\"button\" class=\"choice\" title=\"Two slots, side by side\" aria-pressed=\"false\"><span class=\"preview\" style=\"grid-template-columns: repeat(2, 1fr);\"><i></i><i></i></span>2 × 1</button><button type=\"button\" class=\"choice active\" title=\"Four slots\" aria-pressed=\"true\"><span class=\"preview\" style=\"grid-template-columns: repeat(2, 1fr);\"><i></i><i></i><i></i><i></i></span>2 × 2</button></div></div></section></div>\n\n\n</body>"
   },
   "game": {
     "api": [
@@ -381,7 +381,7 @@
         "muted": false
       }
     ],
-    "overlay": "<body class=\"focus\">\n  <div id=\"grid\"><div class=\"tile left top\" title=\"Play slot 1 (Ctrl+1)\" style=\"left: 0px; top: 32px; width: 799px; height: 433px;\"><div class=\"label\"><b>1</b>Huntera - Player1</div></div><div class=\"tile right top\" title=\"Play slot 2 (Ctrl+2)\" style=\"left: 801px; top: 32px; width: 799px; height: 433px;\"><div class=\"label\"><b>2</b>Huntera - Player2</div></div><div class=\"tile left bottom\" title=\"Play slot 3 (Ctrl+3)\" style=\"left: 0px; top: 467px; width: 799px; height: 433px;\"><div class=\"label\"><b>3</b>Huntera - Player3</div></div><div class=\"tile right bottom\" title=\"Play slot 4 (Ctrl+4)\" style=\"left: 801px; top: 467px; width: 799px; height: 433px;\"><div class=\"label\"><b>4</b>Huntera - Player4</div></div></div>\n  <div id=\"bar\">\n    <div id=\"tabs\"><button title=\"Back to the overview (Ctrl+0)\">◱ Overview</button><span class=\"sep\"></span><button title=\"Ctrl+1\">1 · Huntera - Player1</button><button class=\"active\" title=\"Ctrl+2\">2 · Huntera - Player2</button><button title=\"Ctrl+3\">3 · Huntera - Player3</button><button title=\"Ctrl+4\">4 · Huntera - Player4</button><span class=\"sep\"></span><button title=\"Characters and drops of all slots (Ctrl+5)\">● Live</button></div>\n    <div id=\"ticker\" aria-live=\"polite\" style=\"--price: #9ece6a;\"><b>fire sword</b> - 4,000 gp - Player1</div>\n    <span class=\"hint\">Ctrl+1…4 slot · Ctrl+5 live · Ctrl+0 overview</span>\n  </div>\n  <script src=\"overlay.js\"></script>\n\n\n</body>"
+    "overlay": "<body class=\"focus\">\n  <div id=\"grid\"><div class=\"tile left top\" title=\"Play slot 1 (Ctrl+1)\" style=\"left: 0px; top: 32px; width: 799px; height: 433px;\"><div class=\"label\"><b>1</b>Huntera - Player1</div></div><div class=\"tile right top\" title=\"Play slot 2 (Ctrl+2)\" style=\"left: 801px; top: 32px; width: 799px; height: 433px;\"><div class=\"label\"><b>2</b>Huntera - Player2</div></div><div class=\"tile left bottom\" title=\"Play slot 3 (Ctrl+3)\" style=\"left: 0px; top: 467px; width: 799px; height: 433px;\"><div class=\"label\"><b>3</b>Huntera - Player3</div></div><div class=\"tile right bottom\" title=\"Play slot 4 (Ctrl+4)\" style=\"left: 801px; top: 467px; width: 799px; height: 433px;\"><div class=\"label\"><b>4</b>Huntera - Player4</div></div></div>\n  <div id=\"bar\">\n    <div id=\"tabs\"><button title=\"Back to the overview (Ctrl+0)\">◱ Overview</button><span class=\"sep\"></span><button title=\"Ctrl+1\">1 · Huntera - Player1</button><button class=\"active\" title=\"Ctrl+2\">2 · Huntera - Player2</button><button title=\"Ctrl+3\">3 · Huntera - Player3</button><button title=\"Ctrl+4\">4 · Huntera - Player4</button><span class=\"sep\"></span><button title=\"Characters and drops of all slots (Ctrl+5)\">● Live</button></div>\n    <div id=\"ticker\" aria-live=\"polite\" style=\"--price: #9ece6a;\"><b>fire sword</b> - 4,000 gp - Player1</div>\n    <span class=\"hint\">Ctrl+1…4 slot · Ctrl+5 live · Ctrl+0 overview</span>\n    <button id=\"settings-button\" type=\"button\" title=\"Settings\" aria-label=\"Settings\">⚙</button>\n  </div>\n  <script src=\"overlay.js\"></script><div class=\"backdrop\" hidden=\"\"><section role=\"dialog\" aria-modal=\"true\" aria-label=\"Settings\" class=\"settings\"><header><h1>Settings</h1><button type=\"button\" aria-label=\"Close settings\" class=\"close\" title=\"Close (Esc)\">×</button></header><div class=\"setting\"><h2>Layout</h2><p>How many game views are open.</p><div role=\"group\" aria-label=\"Layout\" class=\"choices\"><button type=\"button\" class=\"choice\" title=\"One slot\" aria-pressed=\"false\"><span class=\"preview\" style=\"grid-template-columns: repeat(1, 1fr);\"><i></i></span>1 × 1</button><button type=\"button\" class=\"choice\" title=\"Two slots, side by side\" aria-pressed=\"false\"><span class=\"preview\" style=\"grid-template-columns: repeat(2, 1fr);\"><i></i><i></i></span>2 × 1</button><button type=\"button\" class=\"choice active\" title=\"Four slots\" aria-pressed=\"true\"><span class=\"preview\" style=\"grid-template-columns: repeat(2, 1fr);\"><i></i><i></i><i></i><i></i></span>2 × 2</button></div></div></section></div>\n\n\n</body>"
   },
   "alert in the tab bar": "<div id=\"ticker\" aria-live=\"polite\" style=\"--price: #9ece6a;\"><b>fire sword</b> - 4,000 gp - Player1</div>",
   "live by hotkey": {
@@ -784,6 +784,511 @@
   "reloaded": {
     "zoom": 0.5,
     "loaded": true
+  },
+  "settings open": {
+    "layout": [
+      {
+        "bounds": {
+          "x": 0,
+          "y": 32,
+          "width": 599,
+          "height": 333
+        },
+        "visible": true,
+        "zoom": 0.5,
+        "muted": true
+      },
+      {
+        "bounds": {
+          "x": 601,
+          "y": 32,
+          "width": 599,
+          "height": 333
+        },
+        "visible": true,
+        "zoom": 0.5,
+        "muted": true
+      },
+      {
+        "bounds": {
+          "x": 0,
+          "y": 367,
+          "width": 599,
+          "height": 333
+        },
+        "visible": true,
+        "zoom": 0.5,
+        "muted": true
+      },
+      {
+        "bounds": {
+          "x": 601,
+          "y": 367,
+          "width": 599,
+          "height": 333
+        },
+        "visible": true,
+        "zoom": 0.5,
+        "muted": true
+      },
+      {
+        "bounds": {
+          "x": 0,
+          "y": 32,
+          "width": 1600,
+          "height": 868
+        },
+        "visible": false,
+        "zoom": 1,
+        "muted": false
+      },
+      {
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 700
+        },
+        "visible": true,
+        "zoom": 1,
+        "muted": false
+      }
+    ],
+    "slots": 4,
+    "modal": "<div class=\"backdrop\"><section role=\"dialog\" aria-modal=\"true\" aria-label=\"Settings\" class=\"settings\"><header><h1>Settings</h1><button type=\"button\" aria-label=\"Close settings\" class=\"close\" title=\"Close (Esc)\">×</button></header><div class=\"setting\"><h2>Layout</h2><p>How many game views are open.</p><div role=\"group\" aria-label=\"Layout\" class=\"choices\"><button type=\"button\" class=\"choice\" title=\"One slot\" aria-pressed=\"false\"><span class=\"preview\" style=\"grid-template-columns: repeat(1, 1fr);\"><i></i></span>1 × 1</button><button type=\"button\" class=\"choice\" title=\"Two slots, side by side\" aria-pressed=\"false\"><span class=\"preview\" style=\"grid-template-columns: repeat(2, 1fr);\"><i></i><i></i></span>2 × 1</button><button type=\"button\" class=\"choice active\" title=\"Four slots\" aria-pressed=\"true\"><span class=\"preview\" style=\"grid-template-columns: repeat(2, 1fr);\"><i></i><i></i><i></i><i></i></span>2 × 2</button></div></div></section></div>",
+    "tabs": "◱ Overview\n1 · Huntera - Player1\n2 · Huntera - Player2\n3 · Huntera - Player3\n4 · Huntera - Player4\n● Live",
+    "tiles": [
+      "tile left top",
+      "tile right top",
+      "tile left bottom",
+      "tile right bottom"
+    ],
+    "questions": []
+  },
+  "layout change cancelled": {
+    "layout": [
+      {
+        "bounds": {
+          "x": 0,
+          "y": 32,
+          "width": 599,
+          "height": 333
+        },
+        "visible": true,
+        "zoom": 0.5,
+        "muted": true
+      },
+      {
+        "bounds": {
+          "x": 601,
+          "y": 32,
+          "width": 599,
+          "height": 333
+        },
+        "visible": true,
+        "zoom": 0.5,
+        "muted": true
+      },
+      {
+        "bounds": {
+          "x": 0,
+          "y": 367,
+          "width": 599,
+          "height": 333
+        },
+        "visible": true,
+        "zoom": 0.5,
+        "muted": true
+      },
+      {
+        "bounds": {
+          "x": 601,
+          "y": 367,
+          "width": 599,
+          "height": 333
+        },
+        "visible": true,
+        "zoom": 0.5,
+        "muted": true
+      },
+      {
+        "bounds": {
+          "x": 0,
+          "y": 32,
+          "width": 1600,
+          "height": 868
+        },
+        "visible": false,
+        "zoom": 1,
+        "muted": false
+      },
+      {
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 700
+        },
+        "visible": true,
+        "zoom": 1,
+        "muted": false
+      }
+    ],
+    "slots": 4,
+    "modal": "<div class=\"backdrop\"><section role=\"dialog\" aria-modal=\"true\" aria-label=\"Settings\" class=\"settings\"><header><h1>Settings</h1><button type=\"button\" aria-label=\"Close settings\" class=\"close\" title=\"Close (Esc)\">×</button></header><div class=\"setting\"><h2>Layout</h2><p>How many game views are open.</p><div role=\"group\" aria-label=\"Layout\" class=\"choices\"><button type=\"button\" class=\"choice\" title=\"One slot\" aria-pressed=\"false\"><span class=\"preview\" style=\"grid-template-columns: repeat(1, 1fr);\"><i></i></span>1 × 1</button><button type=\"button\" class=\"choice\" title=\"Two slots, side by side\" aria-pressed=\"false\"><span class=\"preview\" style=\"grid-template-columns: repeat(2, 1fr);\"><i></i><i></i></span>2 × 1</button><button type=\"button\" class=\"choice active\" title=\"Four slots\" aria-pressed=\"true\"><span class=\"preview\" style=\"grid-template-columns: repeat(2, 1fr);\"><i></i><i></i><i></i><i></i></span>2 × 2</button></div></div></section></div>",
+    "tabs": "◱ Overview\n1 · Huntera - Player1\n2 · Huntera - Player2\n3 · Huntera - Player3\n4 · Huntera - Player4\n● Live",
+    "tiles": [
+      "tile left top",
+      "tile right top",
+      "tile left bottom",
+      "tile right bottom"
+    ],
+    "questions": [
+      "Close Player3 and Player4?"
+    ]
+  },
+  "layout 2x1": {
+    "layout": [
+      {
+        "bounds": {
+          "x": 0,
+          "y": 32,
+          "width": 599,
+          "height": 668
+        },
+        "visible": true,
+        "zoom": 0.5,
+        "muted": true
+      },
+      {
+        "bounds": {
+          "x": 601,
+          "y": 32,
+          "width": 599,
+          "height": 668
+        },
+        "visible": true,
+        "zoom": 0.5,
+        "muted": true
+      },
+      {
+        "bounds": {
+          "x": 0,
+          "y": 32,
+          "width": 1600,
+          "height": 868
+        },
+        "visible": false,
+        "zoom": 1,
+        "muted": false
+      },
+      {
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 700
+        },
+        "visible": true,
+        "zoom": 1,
+        "muted": false
+      }
+    ],
+    "slots": 2,
+    "modal": "<div class=\"backdrop\"><section role=\"dialog\" aria-modal=\"true\" aria-label=\"Settings\" class=\"settings\"><header><h1>Settings</h1><button type=\"button\" aria-label=\"Close settings\" class=\"close\" title=\"Close (Esc)\">×</button></header><div class=\"setting\"><h2>Layout</h2><p>How many game views are open.</p><div role=\"group\" aria-label=\"Layout\" class=\"choices\"><button type=\"button\" class=\"choice\" title=\"One slot\" aria-pressed=\"false\"><span class=\"preview\" style=\"grid-template-columns: repeat(1, 1fr);\"><i></i></span>1 × 1</button><button type=\"button\" class=\"choice active\" title=\"Two slots, side by side\" aria-pressed=\"true\"><span class=\"preview\" style=\"grid-template-columns: repeat(2, 1fr);\"><i></i><i></i></span>2 × 1</button><button type=\"button\" class=\"choice\" title=\"Four slots\" aria-pressed=\"false\"><span class=\"preview\" style=\"grid-template-columns: repeat(2, 1fr);\"><i></i><i></i><i></i><i></i></span>2 × 2</button></div></div></section></div>",
+    "tabs": "◱ Overview\n1 · Huntera - Player1\n2 · Huntera - Player2\n● Live",
+    "tiles": [
+      "tile left top",
+      "tile right top"
+    ],
+    "questions": [
+      "Close Player3 and Player4?"
+    ]
+  },
+  "layout 1x1": {
+    "layout": [
+      {
+        "bounds": {
+          "x": 0,
+          "y": 32,
+          "width": 1200,
+          "height": 668
+        },
+        "visible": true,
+        "zoom": 1,
+        "muted": false
+      },
+      {
+        "bounds": {
+          "x": 0,
+          "y": 32,
+          "width": 1600,
+          "height": 868
+        },
+        "visible": false,
+        "zoom": 1,
+        "muted": false
+      },
+      {
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 700
+        },
+        "visible": true,
+        "zoom": 1,
+        "muted": false
+      }
+    ],
+    "slots": 1,
+    "modal": "<div class=\"backdrop\"><section role=\"dialog\" aria-modal=\"true\" aria-label=\"Settings\" class=\"settings\"><header><h1>Settings</h1><button type=\"button\" aria-label=\"Close settings\" class=\"close\" title=\"Close (Esc)\">×</button></header><div class=\"setting\"><h2>Layout</h2><p>How many game views are open.</p><div role=\"group\" aria-label=\"Layout\" class=\"choices\"><button type=\"button\" class=\"choice active\" title=\"One slot\" aria-pressed=\"true\"><span class=\"preview\" style=\"grid-template-columns: repeat(1, 1fr);\"><i></i></span>1 × 1</button><button type=\"button\" class=\"choice\" title=\"Two slots, side by side\" aria-pressed=\"false\"><span class=\"preview\" style=\"grid-template-columns: repeat(2, 1fr);\"><i></i><i></i></span>2 × 1</button><button type=\"button\" class=\"choice\" title=\"Four slots\" aria-pressed=\"false\"><span class=\"preview\" style=\"grid-template-columns: repeat(2, 1fr);\"><i></i><i></i><i></i><i></i></span>2 × 2</button></div></div></section></div>",
+    "tabs": "1 · Huntera - Player1\n● Live",
+    "tiles": [
+      "tile left top"
+    ],
+    "questions": [
+      "Close Player2?"
+    ]
+  },
+  "settings closed": {
+    "layout": [
+      {
+        "bounds": {
+          "x": 0,
+          "y": 32,
+          "width": 1200,
+          "height": 668
+        },
+        "visible": true,
+        "zoom": 1,
+        "muted": false
+      },
+      {
+        "bounds": {
+          "x": 0,
+          "y": 32,
+          "width": 1600,
+          "height": 868
+        },
+        "visible": false,
+        "zoom": 1,
+        "muted": false
+      },
+      {
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 32
+        },
+        "visible": true,
+        "zoom": 1,
+        "muted": false
+      }
+    ],
+    "slots": 1,
+    "modal": "<div class=\"backdrop\" hidden=\"\"><section role=\"dialog\" aria-modal=\"true\" aria-label=\"Settings\" class=\"settings\"><header><h1>Settings</h1><button type=\"button\" aria-label=\"Close settings\" class=\"close\" title=\"Close (Esc)\">×</button></header><div class=\"setting\"><h2>Layout</h2><p>How many game views are open.</p><div role=\"group\" aria-label=\"Layout\" class=\"choices\"><button type=\"button\" class=\"choice active\" title=\"One slot\" aria-pressed=\"true\"><span class=\"preview\" style=\"grid-template-columns: repeat(1, 1fr);\"><i></i></span>1 × 1</button><button type=\"button\" class=\"choice\" title=\"Two slots, side by side\" aria-pressed=\"false\"><span class=\"preview\" style=\"grid-template-columns: repeat(2, 1fr);\"><i></i><i></i></span>2 × 1</button><button type=\"button\" class=\"choice\" title=\"Four slots\" aria-pressed=\"false\"><span class=\"preview\" style=\"grid-template-columns: repeat(2, 1fr);\"><i></i><i></i><i></i><i></i></span>2 × 2</button></div></div></section></div>",
+    "tabs": "1 · Huntera - Player1\n● Live",
+    "tiles": [
+      "tile left top"
+    ],
+    "questions": []
+  },
+  "no overview with one slot": [
+    {
+      "bounds": {
+        "x": 0,
+        "y": 32,
+        "width": 1200,
+        "height": 668
+      },
+      "visible": true,
+      "zoom": 1,
+      "muted": false
+    },
+    {
+      "bounds": {
+        "x": 0,
+        "y": 32,
+        "width": 1600,
+        "height": 868
+      },
+      "visible": false,
+      "zoom": 1,
+      "muted": false
+    },
+    {
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 32
+      },
+      "visible": true,
+      "zoom": 1,
+      "muted": false
+    }
+  ],
+  "layout 2x2 again": {
+    "layout": [
+      {
+        "bounds": {
+          "x": 0,
+          "y": 32,
+          "width": 1200,
+          "height": 668
+        },
+        "visible": true,
+        "zoom": 1,
+        "muted": false
+      },
+      {
+        "bounds": {
+          "x": 601,
+          "y": 32,
+          "width": 599,
+          "height": 333
+        },
+        "visible": false,
+        "zoom": 0.5,
+        "muted": true
+      },
+      {
+        "bounds": {
+          "x": 0,
+          "y": 367,
+          "width": 599,
+          "height": 333
+        },
+        "visible": false,
+        "zoom": 0.5,
+        "muted": true
+      },
+      {
+        "bounds": {
+          "x": 601,
+          "y": 367,
+          "width": 599,
+          "height": 333
+        },
+        "visible": false,
+        "zoom": 0.5,
+        "muted": true
+      },
+      {
+        "bounds": {
+          "x": 0,
+          "y": 32,
+          "width": 1600,
+          "height": 868
+        },
+        "visible": false,
+        "zoom": 1,
+        "muted": false
+      },
+      {
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 700
+        },
+        "visible": true,
+        "zoom": 1,
+        "muted": false
+      }
+    ],
+    "slots": 4,
+    "modal": "<div class=\"backdrop\"><section role=\"dialog\" aria-modal=\"true\" aria-label=\"Settings\" class=\"settings\"><header><h1>Settings</h1><button type=\"button\" aria-label=\"Close settings\" class=\"close\" title=\"Close (Esc)\">×</button></header><div class=\"setting\"><h2>Layout</h2><p>How many game views are open.</p><div role=\"group\" aria-label=\"Layout\" class=\"choices\"><button type=\"button\" class=\"choice\" title=\"One slot\" aria-pressed=\"false\"><span class=\"preview\" style=\"grid-template-columns: repeat(1, 1fr);\"><i></i></span>1 × 1</button><button type=\"button\" class=\"choice\" title=\"Two slots, side by side\" aria-pressed=\"false\"><span class=\"preview\" style=\"grid-template-columns: repeat(2, 1fr);\"><i></i><i></i></span>2 × 1</button><button type=\"button\" class=\"choice active\" title=\"Four slots\" aria-pressed=\"true\"><span class=\"preview\" style=\"grid-template-columns: repeat(2, 1fr);\"><i></i><i></i><i></i><i></i></span>2 × 2</button></div></div></section></div>",
+    "tabs": "◱ Overview\n1 · Huntera - Player1\n2 · Huntera - Player2\n3 · Huntera - Player3\n4 · Huntera - Player4\n● Live",
+    "tiles": [
+      "tile left top",
+      "tile right top",
+      "tile left bottom",
+      "tile right bottom"
+    ],
+    "questions": []
+  },
+  "hotkey closes settings": {
+    "layout": [
+      {
+        "bounds": {
+          "x": 0,
+          "y": 32,
+          "width": 599,
+          "height": 333
+        },
+        "visible": false,
+        "zoom": 0.5,
+        "muted": true
+      },
+      {
+        "bounds": {
+          "x": 0,
+          "y": 32,
+          "width": 1200,
+          "height": 668
+        },
+        "visible": true,
+        "zoom": 1,
+        "muted": false
+      },
+      {
+        "bounds": {
+          "x": 0,
+          "y": 367,
+          "width": 599,
+          "height": 333
+        },
+        "visible": false,
+        "zoom": 0.5,
+        "muted": true
+      },
+      {
+        "bounds": {
+          "x": 601,
+          "y": 367,
+          "width": 599,
+          "height": 333
+        },
+        "visible": false,
+        "zoom": 0.5,
+        "muted": true
+      },
+      {
+        "bounds": {
+          "x": 0,
+          "y": 32,
+          "width": 1600,
+          "height": 868
+        },
+        "visible": false,
+        "zoom": 1,
+        "muted": false
+      },
+      {
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 32
+        },
+        "visible": true,
+        "zoom": 1,
+        "muted": false
+      }
+    ],
+    "slots": 4,
+    "modal": "<div class=\"backdrop\" hidden=\"\"><section role=\"dialog\" aria-modal=\"true\" aria-label=\"Settings\" class=\"settings\"><header><h1>Settings</h1><button type=\"button\" aria-label=\"Close settings\" class=\"close\" title=\"Close (Esc)\">×</button></header><div class=\"setting\"><h2>Layout</h2><p>How many game views are open.</p><div role=\"group\" aria-label=\"Layout\" class=\"choices\"><button type=\"button\" class=\"choice\" title=\"One slot\" aria-pressed=\"false\"><span class=\"preview\" style=\"grid-template-columns: repeat(1, 1fr);\"><i></i></span>1 × 1</button><button type=\"button\" class=\"choice\" title=\"Two slots, side by side\" aria-pressed=\"false\"><span class=\"preview\" style=\"grid-template-columns: repeat(2, 1fr);\"><i></i><i></i></span>2 × 1</button><button type=\"button\" class=\"choice active\" title=\"Four slots\" aria-pressed=\"true\"><span class=\"preview\" style=\"grid-template-columns: repeat(2, 1fr);\"><i></i><i></i><i></i><i></i></span>2 × 2</button></div></div></section></div>",
+    "tabs": "◱ Overview\n1 · Huntera - Player1\n2 · Huntera - Player2\n3 · Huntera - Player3\n4 · Huntera - Player4\n● Live",
+    "tiles": [
+      "tile left top",
+      "tile right top",
+      "tile left bottom",
+      "tile right bottom"
+    ],
+    "questions": []
   },
   "errors": [
     "ResizeObserver loop completed with undelivered notifications."

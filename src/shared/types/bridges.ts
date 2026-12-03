@@ -1,4 +1,5 @@
 import type { Character } from './character';
+import type { AppSettings, Grid } from './settings';
 import type { DropAlert, ReportedDrop, StoredDrop } from './drop';
 
 /** The view in front: the overview, the Live tab, or a slot's index. */
@@ -12,7 +13,10 @@ export interface TileSize {
 export interface OverlayState {
   focusedView: FocusedView;
   slots: { index: number; title: string }[];
+  grid: Grid;
   tile: TileSize;
+  settings: AppSettings;
+  isSettingsOpen: boolean;
   /** A downloaded version, waiting for a restart. */
   updateVersion: string | null;
 }
@@ -45,6 +49,9 @@ export interface OverlayBridge {
   focusSlot: (slotIndex: number) => void;
   showLive: () => void;
   showOverview: () => void;
+  openSettings: () => void;
+  closeSettings: () => void;
+  changeSettings: (change: Partial<AppSettings>) => void;
   installUpdate: () => void;
   onAlert: (listener: (alert: DropAlert) => void) => void;
   onState: (listener: (state: OverlayState) => void) => void;

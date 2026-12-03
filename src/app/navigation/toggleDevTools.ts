@@ -5,5 +5,5 @@ export function toggleDevTools(): void {
 
   if (focusedView === 'overview') overlay?.webContents.toggleDevTools();
   else if (focusedView === 'live') live?.webContents.toggleDevTools();
-  else slots[focusedView].view.webContents.toggleDevTools();
+  else slots[focusedView]?.view.webContents.toggleDevTools();
 }

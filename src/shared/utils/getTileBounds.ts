@@ -1,16 +1,16 @@
 import { LAYOUT } from '../../config/ui';
 import type { TileSize } from '../types';
 
-const { TAB_BAR_HEIGHT_PX, TILE_GAP_PX, OVERVIEW_COLUMNS } = LAYOUT;
+const { TAB_BAR_HEIGHT_PX, TILE_GAP_PX } = LAYOUT;
 
 interface TileBounds extends TileSize {
   x: number;
   y: number;
 }
 
-export function getTileBounds(slotIndex: number, tile: TileSize): TileBounds {
-  const column = slotIndex % OVERVIEW_COLUMNS;
-  const row = Math.floor(slotIndex / OVERVIEW_COLUMNS);
+export function getTileBounds(slotIndex: number, tile: TileSize, columns: number): TileBounds {
+  const column = slotIndex % columns;
+  const row = Math.floor(slotIndex / columns);
 
   return {
     x: column * (tile.width + TILE_GAP_PX),

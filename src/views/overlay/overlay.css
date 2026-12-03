@@ -83,7 +83,7 @@ body.overview #grid {
   align-items: center;
   gap: 12px;
   /* alert centred while there's room, otherwise right after the tabs */
-  grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(0, 1fr);
+  grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(0, 1fr) auto;
   padding: 0 8px;
   background: var(--bg);
   border-bottom: 1px solid var(--border);
@@ -158,4 +158,108 @@ body.live #ticker {
 }
 #bar:has(.update) .hint {
   display: none;
+}
+#bar .update,
+#bar .hint {
+  grid-row: 1;
+}
+#bar #settings-button {
+  grid-column: 4;
+  grid-row: 1;
+  width: 24px;
+  padding: 0;
+  font-size: 15px;
+  line-height: 1;
+}
+
+/* Settings, over the whole app. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 10;
+}
+.backdrop[hidden] {
+  display: none;
+}
+.settings {
+  box-sizing: border-box;
+  width: min(460px, calc(100% - 32px));
+  max-height: calc(100% - 64px);
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6);
+}
+.settings header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px 10px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.settings h1 {
+  margin: 0;
+  font-size: 15px;
+}
+.settings h2 {
+  margin: 0;
+  font-size: 13px;
+}
+.settings p {
+  margin: 2px 0 10px;
+  color: var(--muted);
+}
+.settings .setting {
+  padding: 14px 16px 16px;
+}
+.settings button {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #24283b;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+.settings button:hover,
+.settings button:focus-visible {
+  outline: none;
+  color: var(--text);
+  border-color: var(--accent);
+}
+.settings .close {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  font-size: 16px;
+  line-height: 1;
+}
+.settings .choices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.settings .choice {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 12px 8px 10px;
+}
+.settings .choice.active {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+.settings .preview {
+  display: grid;
+  gap: 3px;
+  width: 64px;
+  height: 40px;
+}
+.settings .preview i {
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.55;
 }

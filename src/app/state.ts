@@ -14,6 +14,7 @@ interface AppState {
   live: WebContentsView | null;
   slots: Slot[];
   focusedView: FocusedView;
+  isSettingsOpen: boolean;
 }
 
 export const appState: AppState = {
@@ -22,4 +23,5 @@ export const appState: AppState = {
   live: null,
   slots: [],
   focusedView: 'overview',
+  isSettingsOpen: false,
 };

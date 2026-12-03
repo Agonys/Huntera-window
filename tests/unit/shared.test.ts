@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { APP } from '../../src/config/app';
+import { DEFAULT_SETTINGS, GRID_LAYOUTS } from '../../src/config/ui';
+import { sanitizeSettings } from '../../src/app/utils';
 import { getTileSize } from '../../src/app/layout/getTileSize';
 import { formatGold, getTileBounds, parseAmount } from '../../src/shared/utils';
 import { formatClock, formatDuration, formatWeight } from '../../src/views/live/utils';
@@ -35,10 +38,28 @@ describe('formatting', () => {
 
 describe('tiles', () => {
   it('splits the window below the tab bar into four', () => {
-    const tile = getTileSize(1600, 900);
+    const tile = getTileSize(1600, 900, GRID_LAYOUTS['2x2']);
 
     expect(tile).toEqual({ width: 799, height: 433 });
-    expect(getTileBounds(0, tile)).toEqual({ x: 0, y: 32, ...tile });
-    expect(getTileBounds(3, tile)).toEqual({ x: 801, y: 467, ...tile });
+    expect(getTileBounds(0, tile, 2)).toEqual({ x: 0, y: 32, ...tile });
+    expect(getTileBounds(3, tile, 2)).toEqual({ x: 801, y: 467, ...tile });
+  });
+});
+
+describe('settings', () => {
+  it('never allows more slots than the game does', () => {
+    for (const { columns, rows } of Object.values(GRID_LAYOUTS)) {
+      expect(columns * rows).toBeLessThanOrEqual(APP.SLOT_COUNT);
+    }
+  });
+
+  it('keeps only valid settings', () => {
+    expect(sanitizeSettings({ layout: '2x1', other: 1 }, DEFAULT_SETTINGS)).toEqual({
+      layout: '2x1',
+    });
+
+    expect(sanitizeSettings({ layout: '3x3' }, DEFAULT_SETTINGS)).toEqual(DEFAULT_SETTINGS);
+    expect(sanitizeSettings({ layout: 'toString' }, DEFAULT_SETTINGS)).toEqual(DEFAULT_SETTINGS);
+    expect(sanitizeSettings(null, DEFAULT_SETTINGS)).toEqual(DEFAULT_SETTINGS);
   });
 });

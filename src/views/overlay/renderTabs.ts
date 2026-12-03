@@ -51,5 +51,8 @@ export function renderTabs({ focusedView, slots }: OverlayState): void {
     onClick: () => window.multiview.showLive(),
   });
 
-  tabs.replaceChildren(overviewTab, createSeparator(), ...slotTabs, createSeparator(), liveTab);
+  const hasOverview = slots.length > 1;
+  const overview = hasOverview ? [overviewTab, createSeparator()] : [];
+
+  tabs.replaceChildren(...overview, ...slotTabs, createSeparator(), liveTab);
 }

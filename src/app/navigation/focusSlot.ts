@@ -9,6 +9,7 @@ export function focusSlot(slotIndex: unknown): void {
   if (!slot) return;
 
   appState.focusedView = slotIndex;
+  appState.isSettingsOpen = false;
   layoutViews();
   slot.view.webContents.focus();
 }

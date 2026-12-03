@@ -4,6 +4,9 @@ import { confirmUpdate } from '../confirmUpdate';
 import { focusSlot } from '../navigation/focusSlot';
 import { showLive } from '../navigation/showLive';
 import { showOverview } from '../navigation/showOverview';
+import { changeSettings } from '../settings/changeSettings';
+import { closeSettings } from '../settings/closeSettings';
+import { openSettings } from '../settings/openSettings';
 import { sendOverlayState } from '../sendOverlayState';
 import { type IconStore, liveUpdates } from '../services';
 import { appState, type Slot } from '../state';
@@ -14,6 +17,10 @@ import { sanitizeCharacter } from './sanitizeCharacter';
 
 function findSlot(sender: WebContents): Slot | undefined {
   return appState.slots.find(({ view }) => view.webContents === sender);
+}
+
+function isOverlay(sender: WebContents): boolean {
+  return sender === appState.overlay?.webContents;
 }
 
 function registerGameHandlers(): void {
@@ -65,8 +72,15 @@ function registerOverlayHandlers(): void {
   ipcMain.on(CHANNELS.SHOW_LIVE, () => showLive());
   ipcMain.on(CHANNELS.SHOW_OVERVIEW, () => showOverview());
 
+  ipcMain.on(CHANNELS.OPEN_SETTINGS, () => openSettings());
+  ipcMain.on(CHANNELS.CLOSE_SETTINGS, () => closeSettings());
+
+  ipcMain.on(CHANNELS.CHANGE_SETTINGS, (event, change: unknown) => {
+    if (isOverlay(event.sender)) void changeSettings(change);
+  });
+
   ipcMain.on(CHANNELS.INSTALL_UPDATE, (event) => {
-    if (event.sender === appState.overlay?.webContents) void confirmUpdate();
+    if (isOverlay(event.sender)) void confirmUpdate();
   });
 }
 

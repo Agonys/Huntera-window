@@ -6,6 +6,8 @@ them, and never sends input to a view you aren't looking at.
 
 - **Overview:** 2×2 grid of live game views, zoomed to 50% so the game keeps its
   desktop layout. Clicking a tile opens it; the click never reaches the game.
+- **Settings** (⚙ in the top right corner): the layout, 1×1, 2×1 or 2×2. It is also how many
+  game views are open; closing one with a character in game asks first.
 - **Focus:** one view fills the window under the tab bar.
 - **Live:** each slot's character (name, vocation, level, progress, HP, mana, stamina, capacity,
   current hunt or Idle, XP/h (`~` = estimated without premium) and time to level; red when dead or disconnected) and a log of everything the characters

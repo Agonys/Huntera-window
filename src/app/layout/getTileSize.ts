@@ -1,14 +1,18 @@
 import { LAYOUT } from '../../config/ui';
-import type { TileSize } from '../../shared/types';
+import type { Grid, TileSize } from '../../shared/types';
 
-const { TAB_BAR_HEIGHT_PX, TILE_GAP_PX, OVERVIEW_COLUMNS, OVERVIEW_ROWS } = LAYOUT;
+const { TAB_BAR_HEIGHT_PX, TILE_GAP_PX } = LAYOUT;
 
-export function getTileSize(appWidth: number, appHeight: number): TileSize {
-  const gapsWidth = TILE_GAP_PX * (OVERVIEW_COLUMNS - 1);
-  const gapsHeight = TILE_GAP_PX * (OVERVIEW_ROWS - 1);
+export function getTileSize(
+  appWidth: number,
+  appHeight: number,
+  { columns, rows }: Grid,
+): TileSize {
+  const gapsWidth = TILE_GAP_PX * (columns - 1);
+  const gapsHeight = TILE_GAP_PX * (rows - 1);
 
   return {
-    width: Math.floor((appWidth - gapsWidth) / OVERVIEW_COLUMNS),
-    height: Math.floor((appHeight - TAB_BAR_HEIGHT_PX - gapsHeight) / OVERVIEW_ROWS),
+    width: Math.floor((appWidth - gapsWidth) / columns),
+    height: Math.floor((appHeight - TAB_BAR_HEIGHT_PX - gapsHeight) / rows),
   };
 }

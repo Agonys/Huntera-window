@@ -1,24 +1,25 @@
-import { LAYOUT } from '../../config/ui';
 import { createNode } from '../../shared/dom';
-import type { OverlayState, TileSize } from '../../shared/types';
+import type { OverlayState } from '../../shared/types';
 import { getTileBounds } from '../../shared/utils';
 import { getElement } from '../utils';
-
-const { OVERVIEW_COLUMNS } = LAYOUT;
 
 const grid = getElement('grid');
 
 // Which corner the label goes to, see overlay.css.
-function getPositionClasses(slotIndex: number): string {
-  const column = slotIndex % OVERVIEW_COLUMNS === 0 ? 'left' : 'right';
-  const row = slotIndex < OVERVIEW_COLUMNS ? 'top' : 'bottom';
+function getPositionClasses(slotIndex: number, columns: number): string {
+  const column = slotIndex % columns === 0 ? 'left' : 'right';
+  const row = slotIndex < columns ? 'top' : 'bottom';
 
   return `${column} ${row}`;
 }
 
-function createTile(slot: OverlayState['slots'][number], tileSize: TileSize): HTMLElement {
+function createTile(slot: OverlayState['slots'][number], state: OverlayState): HTMLElement {
+  const {
+    grid: { columns },
+    tile: tileSize,
+  } = state;
   const slotNumber = slot.index + 1;
-  const { x, y, width, height } = getTileBounds(slot.index, tileSize);
+  const { x, y, width, height } = getTileBounds(slot.index, tileSize, columns);
 
   const label = createNode('div', {
     className: 'label',
@@ -26,7 +27,7 @@ function createTile(slot: OverlayState['slots'][number], tileSize: TileSize): HT
   });
 
   const tile = createNode('div', {
-    className: `tile ${getPositionClasses(slot.index)}`,
+    className: `tile ${getPositionClasses(slot.index, columns)}`,
     title: `Play slot ${slotNumber} (Ctrl+${slotNumber})`,
     children: [label],
   });
@@ -43,6 +44,6 @@ function createTile(slot: OverlayState['slots'][number], tileSize: TileSize): HT
   return tile;
 }
 
-export function renderTiles({ slots, tile }: OverlayState): void {
-  grid.replaceChildren(...slots.map((slot) => createTile(slot, tile)));
+export function renderTiles(state: OverlayState): void {
+  grid.replaceChildren(...state.slots.map((slot) => createTile(slot, state)));
 }

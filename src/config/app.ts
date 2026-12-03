@@ -3,6 +3,7 @@ export const GAME_URL = 'https://huntera.com.br';
 export const APP = {
   /** @see docs/decisions/app/data-folder.md */
   DATA_FOLDER: 'huntera-multiview',
+  SETTINGS_FILE: 'settings.json',
   ICON_DATABASE: 'item-icons.sqlite',
   WINDOW_TITLE: 'Huntera Multiview',
   WINDOW_WIDTH_PX: 1600,

@@ -1,10 +1,17 @@
 export const LAYOUT = {
   TAB_BAR_HEIGHT_PX: 32,
   TILE_GAP_PX: 2,
-  OVERVIEW_COLUMNS: 2,
-  OVERVIEW_ROWS: 2,
-  OVERVIEW_ZOOM: 0.5,
   FULL_ZOOM: 1,
+} as const;
+
+export const GRID_LAYOUTS = {
+  '1x1': { columns: 1, rows: 1 },
+  '2x1': { columns: 2, rows: 1 },
+  '2x2': { columns: 2, rows: 2 },
+} as const;
+
+export const DEFAULT_SETTINGS = {
+  layout: '2x2',
 } as const;
 
 export const APP_COLORS = {

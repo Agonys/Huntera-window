@@ -1,7 +1,7 @@
 // Electron entry of the smoke test: the real app with the game site faked (no network).
 const fs = require('node:fs');
 const path = require('node:path');
-const { app, session, webContents, BaseWindow } = require('electron');
+const { app, session, webContents, BaseWindow, dialog } = require('electron');
 
 const root = path.join(__dirname, '..', '..');
 const { main } = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
@@ -106,6 +106,32 @@ app.whenReady().then(async () => {
     await record('overview by tab', () => layoutNow());
     games()[0].webContents.reload();
     await record('reloaded', async () => ({ zoom: games()[0].webContents.getZoomFactor(), loaded: await run(games()[0].webContents, 'window.__hunteraTweaksLoaded') }), 3000);
+
+    // Settings.
+    let questions = [];
+    let answer = 1;
+    dialog.showMessageBox = async (_window, { message }) => { questions.push(message); return { response: answer }; };
+    const settingsNow = async () => ({ layout: layoutNow(), slots: games().length, modal: await run(overlay, 'document.querySelector(".backdrop").outerHTML'), tabs: await run(overlay, 'document.getElementById("tabs").innerText'), tiles: await run(overlay, '[...document.querySelectorAll(".tile")].map((tile) => tile.className)'), questions: questions.splice(0) });
+    const choose = (index) => run(overlay, `document.querySelectorAll(".choice")[${index}].click()`);
+    await run(games()[0].webContents, 'document.querySelector(".header-character-name") && 1');
+    await run(overlay, 'document.getElementById("settings-button").click()');
+    await record('settings open', settingsNow);
+    await choose(1);
+    await record('layout change cancelled', settingsNow);
+    answer = 0;
+    await choose(1);
+    await record('layout 2x1', settingsNow, 1500);
+    await choose(0);
+    await record('layout 1x1', settingsNow, 1500);
+    await run(overlay, 'document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }))');
+    await record('settings closed', settingsNow);
+    await press(games()[0].webContents, '0');
+    await record('no overview with one slot', () => layoutNow());
+    await run(overlay, 'document.getElementById("settings-button").click()');
+    await choose(2);
+    await record('layout 2x2 again', settingsNow, 4000);
+    await press(overlay, '2');
+    await record('hotkey closes settings', settingsNow);
 
     steps.errors = errors;
     fs.writeFileSync(process.env.SMOKE_OUTPUT, JSON.stringify(steps, null, 2));

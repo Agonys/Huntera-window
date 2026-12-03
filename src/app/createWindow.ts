@@ -2,10 +2,10 @@ import { BaseWindow, Menu } from 'electron';
 import { APP } from '../config/app';
 import { APP_COLORS } from '../config/ui';
 import { layoutViews } from './layout/layoutViews';
+import { syncSlots } from './layout/syncSlots';
 import { sendOverlayState } from './sendOverlayState';
 import { liveUpdates } from './services';
 import { appState } from './state';
-import { createGameView } from './views/createGameView';
 import { createPageView } from './views/createPageView';
 
 export function createWindow(): void {
@@ -20,12 +20,7 @@ export function createWindow(): void {
 
   appState.window = window;
 
-  for (let slotIndex = 0; slotIndex < APP.SLOT_COUNT; slotIndex++) {
-    const slot = createGameView(slotIndex);
-
-    appState.slots.push(slot);
-    window.contentView.addChildView(slot.view);
-  }
+  syncSlots();
 
   appState.live = createPageView({
     page: 'live',

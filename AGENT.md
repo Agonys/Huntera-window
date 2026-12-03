@@ -85,6 +85,8 @@ pnpm check       # all of the above checks
 | `services/LiveUpdates.ts` | Sends to Live only while it's open: all drops on open, then batches; characters within a frame. |
 | `logging/` | `startLogging`: the session log `logs/recent.log`. Console of every page, crashed or hanging pages, uncaught errors. |
 | `services/LogFile.ts`, `services/logger.ts` | The log file, and how the app writes to it. An unclean end is kept as `logs/crash-*.log` on the next start. |
+| `layout/syncSlots.ts` | Opens and closes slots until they fit the layout setting. |
+| `settings/`, `services/SettingsStore.ts` | Opening, closing and changing the app's settings; saved in `settings.json` in the data folder. The window is `SettingsModal` in the overlay. A new setting: `AppSettings`, `DEFAULT_SETTINGS`, `sanitizeSettings`, `SettingsModal`. |
 | `services/Updater.ts`, `confirmUpdate.ts` | Downloads new releases (installed app only); asks before it restarts. |
 | `sendOverlayState.ts` | Sends `{ focused, slots, tile }` to the overlay. |
 
