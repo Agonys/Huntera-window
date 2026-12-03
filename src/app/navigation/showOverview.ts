@@ -13,7 +13,7 @@ export function showOverview(): void {
   }
 
   appState.focusedView = 'overview';
-  appState.isSettingsOpen = false;
+  appState.modal = null;
   layoutViews();
   appState.overlay?.webContents.focus();
 }

@@ -9,7 +9,7 @@ import { getTileSize } from './getTileSize';
 const { TAB_BAR_HEIGHT_PX } = LAYOUT;
 
 export function layoutViews(): void {
-  const { window, live, overlay, slots, focusedView, isSettingsOpen } = appState;
+  const { window, live, overlay, slots, focusedView, modal } = appState;
 
   if (!window || !live || !overlay) return;
 
@@ -45,7 +45,7 @@ export function layoutViews(): void {
     x: 0,
     y: 0,
     width: appWidth,
-    height: isOverview || isSettingsOpen ? appHeight : TAB_BAR_HEIGHT_PX,
+    height: isOverview || modal ? appHeight : TAB_BAR_HEIGHT_PX,
   });
 
   sendOverlayState();

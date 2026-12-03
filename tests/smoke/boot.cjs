@@ -171,6 +171,13 @@ app.whenReady().then(async () => {
     await record('account changed in 1x1', placesNow, 4000);
     Menu.buildFromTemplate = buildMenu;
 
+    // Help.
+    const helpNow = () => run(overlay, '[...document.querySelectorAll(".backdrop")].map(({ hidden }) => hidden)');
+    await run(overlay, 'document.getElementById("help-button").click()');
+    await record('help open', async () => [await helpNow(), await run(overlay, 'document.querySelector(".help").innerText'), layoutNow().at(-1).bounds]);
+    await run(overlay, 'document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }))');
+    await record('help closed', async () => [await helpNow(), layoutNow().at(-1).bounds]);
+
     steps.errors = errors;
     fs.writeFileSync(process.env.SMOKE_OUTPUT, JSON.stringify(steps, null, 2));
     app.exit(0);

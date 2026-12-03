@@ -84,7 +84,7 @@ body.overview #grid {
   align-items: center;
   gap: 12px;
   /* alert centred while there's room, otherwise right after the tabs */
-  grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(0, 1fr) auto;
+  grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(0, 1fr) auto auto;
   padding: 0 8px;
   font-size: 14px;
   background: var(--bg);
@@ -165,8 +165,8 @@ body.live #ticker {
 #bar .hint {
   grid-row: 1;
 }
+#bar #help-button,
 #bar #settings-button {
-  grid-column: 4;
   grid-row: 1;
   width: 30px;
   padding: 0;
@@ -174,7 +174,15 @@ body.live #ticker {
   line-height: 1;
 }
 
-/* Settings, over the whole app. */
+#bar #help-button {
+  grid-column: 4;
+  margin-right: -6px;
+}
+#bar #settings-button {
+  grid-column: 5;
+}
+
+/* Settings and help, over the whole app. */
 .backdrop {
   position: fixed;
   inset: 0;
@@ -186,8 +194,9 @@ body.live #ticker {
 .backdrop[hidden] {
   display: none;
 }
-.settings {
+.modal {
   box-sizing: border-box;
+  color-scheme: dark;
   width: min(460px, calc(100% - 32px));
   max-height: calc(100% - 64px);
   overflow-y: auto;
@@ -196,29 +205,29 @@ body.live #ticker {
   background: var(--bg);
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6);
 }
-.settings header {
+.modal header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 10px 12px 10px 16px;
   border-bottom: 1px solid var(--border);
 }
-.settings h1 {
+.modal h1 {
   margin: 0;
   font-size: 15px;
 }
-.settings h2 {
+.modal h2 {
   margin: 0;
   font-size: 13px;
 }
-.settings p {
+.modal p {
   margin: 2px 0 10px;
   color: var(--muted);
 }
 .settings .setting {
   padding: 14px 16px 16px;
 }
-.settings button {
+.modal button {
   border: 1px solid var(--border);
   border-radius: 6px;
   background: #24283b;
@@ -226,13 +235,13 @@ body.live #ticker {
   font: inherit;
   cursor: pointer;
 }
-.settings button:hover,
-.settings button:focus-visible {
+.modal button:hover,
+.modal button:focus-visible {
   outline: none;
   color: var(--text);
   border-color: var(--accent);
 }
-.settings .close {
+.modal .close {
   width: 26px;
   height: 26px;
   padding: 0;
@@ -295,4 +304,51 @@ body.live #ticker {
 .tile.drop-target {
   border-color: var(--gold);
   background: rgba(224, 175, 104, 0.12);
+}
+
+/* Help. */
+.modal.help {
+  width: min(640px, calc(100% - 32px));
+}
+.help header {
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+}
+.help .help-section {
+  padding: 12px 16px 4px;
+}
+.help .help-section:last-child {
+  padding-bottom: 16px;
+}
+.help h2 {
+  color: var(--gold);
+}
+.help ul {
+  margin: 6px 0;
+  padding-left: 18px;
+}
+.help li {
+  margin: 4px 0;
+}
+.help dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 16px;
+  margin: 8px 0;
+}
+.help dt {
+  display: flex;
+  gap: 4px;
+}
+.help dd {
+  margin: 0;
+}
+.help kbd {
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: #24283b;
+  font: inherit;
+  font-size: 12px;
 }

@@ -4,7 +4,7 @@ import { appState } from '../state';
 
 export function showLive(): void {
   appState.focusedView = 'live';
-  appState.isSettingsOpen = false;
+  appState.modal = null;
   layoutViews();
   appState.live?.webContents.focus();
   liveUpdates.sendEverything();

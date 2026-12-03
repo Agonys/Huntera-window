@@ -8,8 +8,8 @@ import { focusSlot } from '../navigation/focusSlot';
 import { showLive } from '../navigation/showLive';
 import { showOverview } from '../navigation/showOverview';
 import { changeSettings } from '../settings/changeSettings';
-import { closeSettings } from '../settings/closeSettings';
-import { openSettings } from '../settings/openSettings';
+import { closeModal } from '../navigation/closeModal';
+import { openModal } from '../navigation/openModal';
 import { sendOverlayState } from '../sendOverlayState';
 import { type IconStore, liveUpdates } from '../services';
 import { appState, type Slot } from '../state';
@@ -76,8 +76,8 @@ function registerOverlayHandlers(): void {
   ipcMain.on(CHANNELS.SHOW_LIVE, () => showLive());
   ipcMain.on(CHANNELS.SHOW_OVERVIEW, () => showOverview());
 
-  ipcMain.on(CHANNELS.OPEN_SETTINGS, () => openSettings());
-  ipcMain.on(CHANNELS.CLOSE_SETTINGS, () => closeSettings());
+  ipcMain.on(CHANNELS.OPEN_MODAL, (_event, name: unknown) => openModal(name));
+  ipcMain.on(CHANNELS.CLOSE_MODAL, () => closeModal());
 
   ipcMain.on(CHANNELS.CHANGE_SETTINGS, (event, change: unknown) => {
     if (isOverlay(event.sender)) void changeSettings(change);

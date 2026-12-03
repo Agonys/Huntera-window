@@ -1,6 +1,7 @@
 import { GRID_LAYOUTS } from '../../config/ui';
 import { createNode } from '../../shared/dom';
 import type { GridLayout, OverlayState } from '../../shared/types';
+import { Modal } from './Modal';
 
 const ACTIVE_CLASS = 'active';
 
@@ -24,24 +25,17 @@ function createLayoutPreview(layout: GridLayout): HTMLElement {
   return preview;
 }
 
-/** The settings window, over the darkened app. */
 export class SettingsModal {
   private readonly layoutButtons = new Map<GridLayout, HTMLElement>();
-  private readonly closeButton = this.createCloseButton();
-  private readonly backdrop = this.createBackdrop();
 
-  constructor() {
-    document.body.append(this.backdrop);
+  private readonly modal = new Modal({
+    name: 'settings',
+    title: 'Settings',
+    children: [this.createLayoutSetting()],
+  });
 
-    document.addEventListener('keydown', ({ key }) => {
-      if (key === 'Escape' && !this.backdrop.hidden) window.multiview.closeSettings();
-    });
-  }
-
-  render({ isSettingsOpen, settings }: OverlayState): void {
-    const isOpening = isSettingsOpen && this.backdrop.hidden;
-
-    this.backdrop.hidden = !isSettingsOpen;
+  render({ modal, settings }: OverlayState): void {
+    this.modal.render(modal);
 
     for (const [layout, button] of this.layoutButtons) {
       const isActive = layout === settings.layout;
@@ -49,48 +43,6 @@ export class SettingsModal {
       button.classList.toggle(ACTIVE_CLASS, isActive);
       button.setAttribute('aria-pressed', String(isActive));
     }
-
-    if (isOpening) this.closeButton.focus();
-  }
-
-  private createBackdrop(): HTMLElement {
-    const backdrop = createNode('div', {
-      className: 'backdrop',
-      children: [this.createDialog()],
-    });
-
-    backdrop.hidden = true;
-
-    backdrop.addEventListener('click', ({ target }) => {
-      if (target === backdrop) window.multiview.closeSettings();
-    });
-
-    return backdrop;
-  }
-
-  private createDialog(): HTMLElement {
-    const header = createNode('header', {
-      children: [createNode('h1', { text: 'Settings' }), this.closeButton],
-    });
-
-    return createNode('section', {
-      className: 'settings',
-      attributes: { role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Settings' },
-      children: [header, this.createLayoutSetting()],
-    });
-  }
-
-  private createCloseButton(): HTMLElement {
-    const button = createNode('button', {
-      className: 'close',
-      text: '×',
-      title: 'Close (Esc)',
-      attributes: { type: 'button', 'aria-label': 'Close settings' },
-    });
-
-    button.addEventListener('click', () => window.multiview.closeSettings());
-
-    return button;
   }
 
   private createLayoutSetting(): HTMLElement {

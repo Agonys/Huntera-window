@@ -1,5 +1,5 @@
 import type { BaseWindow, WebContentsView } from 'electron';
-import type { Character, FocusedView } from '../shared/types';
+import type { Character, FocusedView, ModalName } from '../shared/types';
 
 export interface Slot {
   /** See docs/decisions/app/accounts-and-places.md */
@@ -17,7 +17,8 @@ interface AppState {
   /** In the order of their places. */
   slots: Slot[];
   focusedView: FocusedView;
-  isSettingsOpen: boolean;
+  /** The window open over the app. */
+  modal: ModalName | null;
 }
 
 export const appState: AppState = {
@@ -26,5 +27,5 @@ export const appState: AppState = {
   live: null,
   slots: [],
   focusedView: 'overview',
-  isSettingsOpen: false,
+  modal: null,
 };

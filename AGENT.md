@@ -76,7 +76,7 @@ pnpm check       # all of the above checks
 | `views/createGameView.ts` | One game `WebContentsView` per slot, partition `persist:slotN`, never throttled. Links to new tabs open in the system browser. |
 | `views/createPageView.ts` | The app's own pages (overlay, Live). |
 | `layout/` | `layoutViews` places every view for the current mode and mutes all but the focused one; `applyZoom`, `getTileSize`. |
-| `navigation/` | `focusSlot`, `showOverview`, `showLive`, `handleHotkey` (`before-input-event` of every view), `toggleDevTools`. |
+| `navigation/` | `focusSlot`, `showOverview`, `showLive`, `openModal`, `closeModal`, `handleHotkey` (`before-input-event` of every view), `toggleDevTools`. |
 | `ipc/registerIpcHandlers.ts` | Every message from the pages. Game messages count only from our own slots, and their values are cleaned by `sanitizeCharacter` / `sanitizeDrop`. |
 | `ipc/readTweaks.ts` | Reads `dist/tweaks.js` fresh on every page load. |
 | `ipc/serveItemIcons.ts` | `item-icon://icon/<id>`, so Chromium keeps one decoded copy per item. |
@@ -86,8 +86,9 @@ pnpm check       # all of the above checks
 | `logging/` | `startLogging`: the session log `logs/recent.log`. Console of every page, crashed or hanging pages, uncaught errors. |
 | `services/LogFile.ts`, `services/logger.ts` | The log file, and how the app writes to it. An unclean end is kept as `logs/crash-*.log` on the next start. |
 | `layout/syncSlots.ts` | Opens, closes and orders slots until they fit the settings. |
+| `config/help.ts` | The text of the help window (`HelpModal` in the overlay). Update it when something a user sees changes. |
 | `accounts/` | Which account (partition) is in which place: `swapPlaces`, `showAccountMenu`, `getAccountStatus`. An account is not a place: `Slot.account` is the partition, the index in `appState.slots` the place. |
-| `settings/`, `services/SettingsStore.ts` | Opening, closing and changing the app's settings; saved in `settings.json` in the data folder. The window is `SettingsModal` in the overlay. A new setting: `AppSettings`, `DEFAULT_SETTINGS`, `sanitizeSettings`, `SettingsModal`. |
+| `settings/`, `services/SettingsStore.ts` | Changing the app's settings; saved in `settings.json` in the data folder. The window is `SettingsModal` in the overlay. A new setting: `AppSettings`, `DEFAULT_SETTINGS`, `sanitizeSettings`, `SettingsModal`. |
 | `services/Updater.ts`, `confirmUpdate.ts` | Downloads new releases (installed app only); asks before it restarts. |
 | `sendOverlayState.ts` | Sends `{ focused, slots, tile }` to the overlay. |
 

@@ -5,6 +5,8 @@ import type { DropAlert, ReportedDrop, StoredDrop } from './drop';
 /** The view in front: the overview, the Live tab, or a slot's index. */
 export type FocusedView = 'overview' | 'live' | number;
 
+export type ModalName = 'settings' | 'help';
+
 export interface TileSize {
   width: number;
   height: number;
@@ -16,7 +18,7 @@ export interface OverlayState {
   grid: Grid;
   tile: TileSize;
   settings: AppSettings;
-  isSettingsOpen: boolean;
+  modal: ModalName | null;
   /** A downloaded version, waiting for a restart. */
   updateVersion: string | null;
 }
@@ -49,8 +51,8 @@ export interface OverlayBridge {
   focusSlot: (slotIndex: number) => void;
   showLive: () => void;
   showOverview: () => void;
-  openSettings: () => void;
-  closeSettings: () => void;
+  openModal: (name: ModalName) => void;
+  closeModal: () => void;
   changeSettings: (change: Partial<AppSettings>) => void;
   swapPlaces: (first: number, second: number) => void;
   showAccountMenu: (place: number) => void;

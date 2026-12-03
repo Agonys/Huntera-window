@@ -1,5 +1,6 @@
 import type { OverlayState } from '../../shared/types';
 import { AlertTicker } from './AlertTicker';
+import { HelpModal } from './HelpModal';
 import { SettingsModal } from './SettingsModal';
 import { renderTabs } from './renderTabs';
 import { getElement } from '../utils';
@@ -17,12 +18,18 @@ function render(state: OverlayState): void {
   renderTabs(state);
   renderUpdateButton(state);
   settingsModal.render(state);
+  helpModal.render(state);
 }
 
 const alertTicker = new AlertTicker();
 const settingsModal = new SettingsModal();
+const helpModal = new HelpModal();
 
-getElement('settings-button').addEventListener('click', () => window.multiview.openSettings());
+getElement('settings-button').addEventListener('click', () =>
+  window.multiview.openModal('settings'),
+);
+
+getElement('help-button').addEventListener('click', () => window.multiview.openModal('help'));
 
 window.multiview.onAlert((alert) => alertTicker.add(alert));
 window.multiview.onState(render);
