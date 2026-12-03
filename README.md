@@ -114,3 +114,7 @@ it sees with `tests/smoke/golden.json`.
 
 Until 2.18.0 the tweaks were a Tampermonkey userscript. That version is kept on the
 `tampermonkey` branch (tag `tampermonkey-final`); it gets no new features.
+
+## License
+
+[MIT](LICENSE). `favicon.svg` is the game's and not covered by it.
