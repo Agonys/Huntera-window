@@ -1,6 +1,7 @@
 import type { Event, Input } from 'electron';
 import { APP } from '../../config/app';
 import { focusSlot } from './focusSlot';
+import { isDevToolsKey } from './isDevToolsKey';
 import { showLive } from './showLive';
 import { showOverview } from './showOverview';
 import { toggleDevTools } from './toggleDevTools';
@@ -19,7 +20,7 @@ function isSlotKey({ key }: Input): boolean {
 function getAction(input: Input): (() => void) | null {
   const { key, control, shift, alt, meta } = input;
 
-  if (key === 'F12' && control && shift) return toggleDevTools;
+  if (isDevToolsKey(input)) return toggleDevTools;
   if (!control || alt || meta || shift) return null;
   if (isOverviewKey(input)) return showOverview;
   if (key === LIVE_KEY) return showLive;

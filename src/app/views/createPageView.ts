@@ -1,6 +1,7 @@
 import { WebContentsView } from 'electron';
 import { handleHotkey } from '../navigation/handleHotkey';
 import { getPreloadFile, getViewFile } from '../paths';
+import { closeDevToolsByHotkey } from './closeDevToolsByHotkey';
 
 interface PageViewOptions {
   page: 'live' | 'overlay';
@@ -19,6 +20,7 @@ export function createPageView({ page, background, onLoad }: PageViewOptions): W
 
   view.setBackgroundColor(background);
   view.webContents.on('before-input-event', handleHotkey);
+  closeDevToolsByHotkey(view.webContents);
   view.webContents.on('did-finish-load', onLoad);
 
   void view.webContents.loadFile(getViewFile(page));

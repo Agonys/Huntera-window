@@ -266,9 +266,12 @@ body.live #ticker {
 }
 
 /* Accounts and places. */
+#bar .slot-tab {
+  display: flex;
+  gap: 2px;
+}
 #bar .account {
   width: 20px;
-  margin-left: -4px;
   padding: 0;
 }
 .tile .account {

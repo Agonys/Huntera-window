@@ -43,7 +43,7 @@ export function renderTabs({ focusedView, slots, settings }: OverlayState): void
 
   const hasHiddenAccounts = slots.length < settings.accounts.length;
 
-  const slotTabs = slots.flatMap(({ index, title }) => {
+  const slotTabs = slots.map(({ index, title }) => {
     const tab = createTab({
       text: `${index + 1} · ${title}`,
       title: `Ctrl+${index + 1} · right-click to change the account`,
@@ -52,7 +52,12 @@ export function renderTabs({ focusedView, slots, settings }: OverlayState): void
       onClick: () => window.multiview.focusSlot(index),
     });
 
-    return hasHiddenAccounts ? [tab, createAccountButton(index)] : [tab];
+    if (!hasHiddenAccounts) return tab;
+
+    return createNode('div', {
+      className: 'slot-tab',
+      children: [tab, createAccountButton(index)],
+    });
   });
 
   const liveTab = createTab({

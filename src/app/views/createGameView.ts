@@ -8,6 +8,7 @@ import { getPreloadFile } from '../paths';
 import { sendOverlayState } from '../sendOverlayState';
 import { liveUpdates } from '../services';
 import type { Slot } from '../state';
+import { closeDevToolsByHotkey } from './closeDevToolsByHotkey';
 
 function createView(account: number): WebContentsView {
   const view = new WebContentsView({
@@ -56,6 +57,7 @@ export function createGameView(account: number): Slot {
   // See docs/decisions/app/zoom-after-navigation.md
   view.webContents.on('did-finish-load', () => applyZoom(slot));
   view.webContents.on('before-input-event', handleHotkey);
+  closeDevToolsByHotkey(view.webContents);
 
   void view.webContents.loadURL(GAME_URL);
 
