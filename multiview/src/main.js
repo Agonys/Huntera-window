@@ -127,7 +127,7 @@ function sendLive(full) {
 }
 
 function applyZoom(i) {
-  const zoom = focused === null ? OVERVIEW_ZOOM : 1;
+  const zoom = focused === i ? 1 : OVERVIEW_ZOOM;
   const wc = slots[i].view.webContents;
   if (wc.getZoomFactor() !== zoom) wc.setZoomFactor(zoom);
 }
@@ -136,27 +136,21 @@ function layout() {
   if (!win) return;
   const { width, height } = win.getContentBounds();
   live.setVisible(focused === 'live');
-  if (focused === null) {
-    const w = Math.floor((width - GAP) / 2);
-    const h = Math.floor((height - BAR - GAP) / 2);
-    slots.forEach(({ view }, i) => {
-      view.setBounds({ x: (i % 2) * (w + GAP), y: BAR + Math.floor(i / 2) * (h + GAP), width: w, height: h });
-      view.setVisible(true);
-      view.webContents.setAudioMuted(true);
-      applyZoom(i);
-    });
-    overlay.setBounds({ x: 0, y: 0, width, height });
-  } else {
-    slots.forEach(({ view }, i) => {
-      const on = i === focused;
-      view.setVisible(on);
-      view.webContents.setAudioMuted(!on);
-      if (on) view.setBounds({ x: 0, y: BAR, width, height: height - BAR });
-      applyZoom(i);
-    });
-    if (focused === 'live') live.setBounds({ x: 0, y: BAR, width, height: height - BAR });
-    overlay.setBounds({ x: 0, y: 0, width, height: BAR });
-  }
+  const w = Math.floor((width - GAP) / 2);
+  const h = Math.floor((height - BAR - GAP) / 2);
+  // Views you can't see keep their overview size and zoom, so a switch between
+  // overview and fullscreen only re-renders one view instead of all four.
+  slots.forEach(({ view }, i) => {
+    const on = i === focused;
+    view.setBounds(on
+      ? { x: 0, y: BAR, width, height: height - BAR }
+      : { x: (i % 2) * (w + GAP), y: BAR + Math.floor(i / 2) * (h + GAP), width: w, height: h });
+    view.setVisible(on || focused === null);
+    view.webContents.setAudioMuted(!on);
+    applyZoom(i);
+  });
+  if (focused === 'live') live.setBounds({ x: 0, y: BAR, width, height: height - BAR });
+  overlay.setBounds({ x: 0, y: 0, width, height: focused === null ? height : BAR });
   sendState();
 }
 
