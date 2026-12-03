@@ -54,7 +54,7 @@ pnpm check       # all of the above checks
 
 | Folder | What |
 |---|---|
-| `src/config/` | Everything to tune: `app.ts` (main process), `ui.ts` (layout, Live), `game.ts` (tweaks), `storageKeys.ts` |
+| `src/config/` | Everything to tune: `app.ts` (main process), `ui.ts` (layout, Live), `logs.ts`, `game.ts` (tweaks), `storageKeys.ts` |
 | `src/shared/` | Used on both sides: IPC channel names, types, `createNode`, small utils |
 | `src/app/` | Electron main process |
 | `src/preload/` | Bridges between the main process and each page |
@@ -81,6 +81,8 @@ pnpm check       # all of the above checks
 | `services/DropStore.ts` | Drop history, in memory. |
 | `services/IconStore.ts` | `item-icons.sqlite` (`node:sqlite`) in the data folder. Delete the file to capture icons again. |
 | `services/LiveUpdates.ts` | Sends to Live only while it's open: all drops on open, then batches; characters within a frame. |
+| `logging/` | `startLogging`: the session log `logs/recent.log`. Console of every page, crashed or hanging pages, uncaught errors. |
+| `services/LogFile.ts`, `services/logger.ts` | The log file, and how the app writes to it. An unclean end is kept as `logs/crash-*.log` on the next start. |
 | `sendOverlayState.ts` | Sends `{ focused, slots, tile }` to the overlay. |
 
 `src/preload/game.ts` runs the tweaks in the page (`webFrame.executeJavaScript`, only on the
@@ -105,7 +107,7 @@ hand-built `innerHTML`): **scan → enhance once (mark it) → sync again**.
 | File | What |
 |---|---|
 | `core/BaseController`, `core/Registry` | A controller has a `name` and `init()`. |
-| `services/logger`, `services/storage` | `[huntera-tm]` console output; guarded localStorage with the `tm-huntera-` prefix. |
+| `services/logger`, `services/storage` | `[huntera-tm]` console output, as text, so it ends up in the session log; guarded localStorage with the `tm-huntera-` prefix. |
 | `services/addStyles` | Adds CSS to our one `<style>`. |
 | `services/domObserver` | One shared MutationObserver on `<body>`: `onChange` (at once, with the records, before paint) and `onChangedFrame` (once per animation frame). **Guard every write a listener makes.** |
 | `services/gameConnection/` | `game.state` (live GameState), `game.onReady`, `game.auctionPrice`, `game.drawItemIcon`, `api` (= `window.huntera`: `gameState`, `socketService`, `ws`, `send`, `onMessage`, `sellAll`, `priceRules`, `testDropAlert`). Found by shape. |
@@ -149,6 +151,7 @@ hand-built `innerHTML`): **scan → enhance once (mark it) → sync again**.
 
 ## Testing
 
+- **What went wrong in a session:** `logs/recent.log` and `logs/crash-*.log`. Private: they can hold character names.
 - **Unit** (`tests/unit/`): logic without Electron, and the pointers to `docs/decisions/`.
 - **Smoke** (`tests/smoke/`): starts the built app under xvfb with its own data folder and a fake game (`fakeGame/`), walks through every feature (`scenario.js`) and compares everything it sees with `golden.json`. A difference is a behaviour change: fix it, or, if it's intended, run `node tests/smoke/run.mjs --update` and review the diff.
 - **Real game, read-only:** the user starts the app with `MULTIVIEW_DEBUG_PORT=9333`; use the DevTools protocol. Or inject a standalone esbuild bundle of the module under test into a browser tab, and remove what it added afterwards.

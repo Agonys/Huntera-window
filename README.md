@@ -48,6 +48,13 @@ Electron downloads its Chromium build on first start (~270 MB, into `node_module
 Dev: `MULTIVIEW_DEBUG_PORT=9333 pnpm start` exposes every view over the DevTools
 protocol (`http://127.0.0.1:9333/json/list`).
 
+## Logs
+
+`logs/recent.log` has everything the app, the tweaks and the pages reported in this session
+(for the pages: warnings and errors). It is cleared on the next start, unless the session
+crashed: then it is kept as `logs/crash-<time>.log` (the last 10). The files stay on your
+computer; read them before you share them.
+
 ## Layout
 
 | Folder | What |

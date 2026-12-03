@@ -1,7 +1,9 @@
 import { contextBridge, ipcRenderer, webFrame } from 'electron';
 import { GAME_URL } from '../config/app';
+import { LOG_PREFIXES } from '../config/logs';
 import { CHANNELS } from '../shared/channels';
 import type { GameBridge } from '../shared/types';
+import { formatLogDetails } from '../shared/utils';
 
 const NAME_POLL_MS = 1000;
 const NAME_SELECTOR = '.header-character-name';
@@ -18,12 +20,12 @@ function runTweaks(): void {
   const source: string = ipcRenderer.sendSync(CHANNELS.TWEAKS_SOURCE);
 
   if (!source) {
-    console.warn('[multiview] tweaks not found: run `pnpm build`');
+    console.warn(`${LOG_PREFIXES.PRELOAD} tweaks not found: run \`pnpm build\``);
     return;
   }
 
   webFrame.executeJavaScript(source).catch((error: unknown) => {
-    console.error('[multiview] tweaks failed', error);
+    console.error(`${LOG_PREFIXES.PRELOAD} tweaks failed`, formatLogDetails([error]));
   });
 }
 
