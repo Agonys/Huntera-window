@@ -3,6 +3,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { app, session, webContents, BaseWindow, Menu, dialog } = require('electron');
 
+const { isExpected } = require('./compare.cjs');
+const { createRecorder } = require('./createRecorder.cjs');
+
 const root = path.join(__dirname, '..', '..');
 const { main } = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 const fakeGame = path.join(__dirname, 'fakeGame');
@@ -10,7 +13,9 @@ const GAME_ORIGIN = 'https://huntera.com.br';
 const SLOTS = 4;
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const golden = process.env.SMOKE_GOLDEN ? JSON.parse(fs.readFileSync(process.env.SMOKE_GOLDEN, 'utf8')) : null;
 const steps = {};
+const { record: recordStep, recordAfter } = createRecorder({ steps, expectedSteps: golden, isExpected });
 const errors = [];
 
 app.whenReady().then(() => {
@@ -46,9 +51,26 @@ const layoutNow = () => views().map((view) => ({
   zoom: view.webContents.getZoomFactor(),
   muted: view.webContents.isAudioMuted(),
 }));
+const questions = [];
 const record = async (name, read, settleMs = 600) => {
-  await wait(settleMs);
-  steps[name] = await read();
+  await recordStep(name, read, settleMs);
+  questions.length = 0;
+};
+const recordUnchanged = async (name, read, settleMs = 600) => {
+  await recordAfter(name, read, settleMs);
+  questions.length = 0;
+};
+const until = async (isReady, maxWaitMs = 15_000) => {
+  const deadline = Date.now() + maxWaitMs;
+  for (;;) {
+    if (await isReady().catch(() => false)) return;
+    if (Date.now() > deadline) throw new Error(`timed out waiting for ${isReady}`);
+    await wait(50);
+  }
+};
+const hasSlots = async (count) => {
+  const tabs = await run(page('overlay'), 'document.getElementById("tabs").innerText');
+  return games().length === count && tabs.match(/Player/g).length === count;
 };
 const press = async (contents, keyCode, modifiers = ['control']) => {
   contents.sendInputEvent({ type: 'keyDown', keyCode, modifiers });
@@ -57,7 +79,7 @@ const press = async (contents, keyCode, modifiers = ['control']) => {
 
 app.whenReady().then(async () => {
   try {
-    await wait(4000);
+    await until(() => hasSlots(SLOTS));
     BaseWindow.getAllWindows()[0].setContentSize(1600, 900);
     const overlay = page('overlay');
     const live = page('live');
@@ -66,7 +88,9 @@ app.whenReady().then(async () => {
     await record('overview', async () => ({ layout: layoutNow(), overlay: await bodyOf(overlay) }));
 
     const scenario = fs.readFileSync(path.join(__dirname, 'scenario.js'), 'utf8');
-    steps.game = await run(games()[0].webContents, `(async () => {${scenario}})()`);
+    const helpers = ['compare.cjs', 'createRecorder.cjs'].map((name) => fs.readFileSync(path.join(__dirname, name), 'utf8')).join('\n');
+    const expectedSteps = JSON.stringify(golden?.game ?? null);
+    steps.game = await run(games()[0].webContents, `(async () => {${helpers}\nconst expectedSteps = ${expectedSteps};\n${scenario}})()`);
 
     await run(overlay, 'document.querySelectorAll(".tile")[1].click()');
     await record('focus by tile', async () => ({ layout: layoutNow(), overlay: await bodyOf(overlay) }));
@@ -104,20 +128,21 @@ app.whenReady().then(async () => {
     await record('resized', () => layoutNow());
     await run(overlay, 'document.querySelector("#tabs button").click()');
     await record('overview by tab', () => layoutNow());
+    const reloaded = new Promise((resolve) => games()[0].webContents.once('did-finish-load', resolve));
     games()[0].webContents.reload();
+    await reloaded;
     await record('reloaded', async () => ({ zoom: games()[0].webContents.getZoomFactor(), loaded: await run(games()[0].webContents, 'window.__hunteraTweaksLoaded') }), 3000);
 
     // Settings.
-    let questions = [];
     let answer = 1;
     dialog.showMessageBox = async (_window, { message }) => { questions.push(message); return { response: answer }; };
-    const settingsNow = async () => ({ layout: layoutNow(), slots: games().length, modal: await run(overlay, 'document.querySelector(".backdrop").outerHTML'), tabs: await run(overlay, 'document.getElementById("tabs").innerText'), tiles: await run(overlay, '[...document.querySelectorAll(".tile")].map((tile) => tile.className)'), questions: questions.splice(0) });
+    const settingsNow = async () => ({ layout: layoutNow(), slots: games().length, modal: await run(overlay, 'document.querySelector(".backdrop").outerHTML'), tabs: await run(overlay, 'document.getElementById("tabs").innerText'), tiles: await run(overlay, '[...document.querySelectorAll(".tile")].map((tile) => tile.className)'), questions: [...questions] });
     const choose = (index) => run(overlay, `document.querySelectorAll(".choice")[${index}].click()`);
     await run(games()[0].webContents, 'document.querySelector(".header-character-name") && 1');
     await run(overlay, 'document.getElementById("settings-button").click()');
     await record('settings open', settingsNow);
     await choose(1);
-    await record('layout change cancelled', settingsNow);
+    await recordUnchanged('layout change cancelled', settingsNow);
     answer = 0;
     await choose(1);
     await record('layout 2x1', settingsNow, 1500);
@@ -126,23 +151,23 @@ app.whenReady().then(async () => {
     await run(overlay, 'document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }))');
     await record('settings closed', settingsNow);
     await press(games()[0].webContents, '0');
-    await record('no overview with one slot', () => layoutNow());
+    await recordUnchanged('no overview with one slot', () => layoutNow());
     await run(overlay, 'document.getElementById("settings-button").click()');
     await choose(2);
     await record('layout 2x2 again', settingsNow, 4000);
     await choose(0);
-    await wait(1000);
+    await until(() => hasSlots(1));
     await choose(1);
     await record('overview again after 1x1', () => run(overlay, 'document.body.className + document.querySelectorAll(".tile").length'), 1500);
     await choose(2);
-    await wait(4000);
-    questions = [];
+    await until(() => hasSlots(SLOTS));
+    questions.length = 0;
     await press(overlay, '2');
     await record('hotkey closes settings', settingsNow);
 
     // Accounts and places.
     const nickOf = (contents) => run(contents, 'document.querySelector(".header-character-name")?.textContent');
-    const placesNow = async () => ({ tiles: await run(overlay, '[...document.querySelectorAll(".tile .label")].map((label) => label.textContent)'), tabs: await run(overlay, 'document.getElementById("tabs").innerText'), views: await Promise.all(games().map(async ({ webContents: contents, getBounds }, index) => [await nickOf(contents), games()[index].getBounds(), games()[index].getVisible()])), questions: questions.splice(0) });
+    const placesNow = async () => ({ tiles: await run(overlay, '[...document.querySelectorAll(".tile .label")].map((label) => label.textContent)'), tabs: await run(overlay, 'document.getElementById("tabs").innerText'), views: await Promise.all(games().map(async ({ webContents: contents, getBounds }, index) => [await nickOf(contents), games()[index].getBounds(), games()[index].getVisible()])), questions: [...questions] });
     let menu = [];
     const buildMenu = Menu.buildFromTemplate;
     Menu.buildFromTemplate = (template) => { menu = template; return { popup() {} }; };
@@ -158,14 +183,14 @@ app.whenReady().then(async () => {
     await record('account menu', menuNow);
     await run(overlay, 'document.getElementById("settings-button").click()');
     await choose(0);
-    await wait(1500);
-    questions = [];
+    await until(() => hasSlots(1));
+    questions.length = 0;
     await run(overlay, 'document.querySelector(".close").click()');
     await run(overlay, 'document.querySelector("#bar .account").click()');
     await record('account menu in 1x1', async () => [menuNow(), await placesNow()]);
     answer = 1;
     menu[1].click();
-    await record('account change cancelled', placesNow);
+    await recordUnchanged('account change cancelled', placesNow);
     answer = 0;
     menu[1].click();
     await record('account changed in 1x1', placesNow, 4000);
@@ -178,6 +203,8 @@ app.whenReady().then(async () => {
     await run(overlay, 'document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }))');
     await record('help closed', async () => [await helpNow(), layoutNow().at(-1).bounds]);
 
+    // Late errors.
+    await wait(500);
     steps.errors = errors;
     fs.writeFileSync(process.env.SMOKE_OUTPUT, JSON.stringify(steps, null, 2));
     app.exit(0);

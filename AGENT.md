@@ -159,7 +159,7 @@ hand-built `innerHTML`): **scan → enhance once (mark it) → sync again**.
 
 - **What went wrong in a session:** `logs/recent.log` and `logs/crash-*.log`. Private: they can hold character names.
 - **Unit** (`tests/unit/`): logic without Electron, and the pointers to `docs/decisions/`.
-- **Smoke** (`tests/smoke/`): starts the built app under xvfb with its own data folder and a fake game (`fakeGame/`), walks through every feature (`scenario.js`) and compares everything it sees with `golden.json`. A difference is a behaviour change: fix it, or, if it's intended, run `node tests/smoke/run.mjs --update` and review the diff.
+- **Smoke** (`tests/smoke/`): starts the built app under xvfb with its own data folder and a fake game (`fakeGame/`), walks through every feature (`scenario.js`) and compares everything it sees with `golden.json`. `createRecorder.cjs` goes on as soon as a step shows the expected result and gives a wrong one 5 s; a step after which nothing may change uses `recordUnchanged` (it always waits), and `read` must not change anything. A difference is a behaviour change: fix it, or, if it's intended, run `node tests/smoke/run.mjs --update` and review the diff.
 - **Real game, read-only:** the user starts the app with `MULTIVIEW_DEBUG_PORT=9333`; use the DevTools protocol. Or inject a standalone esbuild bundle of the module under test into a browser tab, and remove what it added afterwards.
 
 ## Releasing

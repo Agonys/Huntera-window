@@ -4,10 +4,9 @@ const steps = {};
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const find = (selector) => document.querySelector(selector);
 const html = (selector) => find(selector).outerHTML;
-const record = async (name, read, settleMs = 150) => {
-  await wait(settleMs);
-  steps[name] = read();
-};
+const recorder = createRecorder({ steps, expectedSteps, isExpected });
+const record = (name, read, settleMs = 150) => recorder.record(name, read, settleMs);
+const recordUnchanged = (name, read, settleMs = 150) => recorder.recordAfter(name, read, settleMs);
 const mouse = (target, type, init = {}) => target.dispatchEvent(new MouseEvent(type, { bubbles: true, cancelable: true, ...init }));
 const pointer = (target, type, init = {}) => target.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, ...init }));
 const type = (input, value) => {
@@ -36,7 +35,7 @@ for (const selector of ['[data-pack="0"]', '[data-pack="1"]', '[data-equip="head
   mouse(find(selector), 'mousedown', { button: 1 });
   mouse(find(selector), 'auxclick', { button: 1, clientX: 50, clientY: 60 });
 }
-await record('dispatch', () => ({ calls: fake.calls.splice(0), toasts: [...document.body.children].filter((e) => e.style.zIndex === '999999').map((e) => e.textContent) }), 50);
+await recordUnchanged('dispatch', () => ({ calls: fake.calls.splice(0), toasts: [...document.body.children].filter((e) => e.style.zIndex === '999999').map((e) => e.textContent) }), 50);
 
 // Trade window.
 find('#nav-store').addEventListener('click', () => { find('.trade-window').hidden = false; });
@@ -100,7 +99,7 @@ find('.twitch-window').hidden = false;
 await record('twitch opened by itself', () => find('.twitch-window').hidden);
 pointer(find('#nav-twitch'), 'pointerdown');
 find('.twitch-window').hidden = false;
-await record('twitch opened by a click', () => find('.twitch-window').hidden);
+await recordUnchanged('twitch opened by a click', () => find('.twitch-window').hidden);
 
 // Adventures scroll.
 const adventures = find('.adventure-window');
@@ -168,13 +167,14 @@ fake.emit({ type: 'creature-say', kind: 'spell', id: 7, itemId: 7643 });
 fake.emit({ type: 'experience-gain', playerId: 7, value: 500 });
 await record('drop alerts', () => html('.tm-drop-stack'), 800);
 for (let i = 0; i < 4; i++) window.huntera.testDropAlert();
-await record('drop alert limit', () => find('.tm-drop-stack').children.length);
+await recordUnchanged('drop alert limit', () => find('.tm-drop-stack').children.length);
 find('.tm-drop-dismiss').click();
 await record('drop alert dismissed', () => find('.tm-drop-stack').children.length, 500);
+// From here on the golem's death is too long ago to be a drop's source (DEATH_WINDOW_MS).
+await wait(1600);
 enabled.click();
 fake.emit({ type: 'loot-drop', item: { ...fake.items.sword, uid: 93 } });
-await record('drop alerts off', () => [find('.tm-drop-stack').children.length, html('.tm-alert')]);
+await recordUnchanged('drop alerts off', () => [find('.tm-drop-stack').children.length, html('.tm-alert')]);
 
-await wait(800);
-steps.storage = Object.fromEntries(Object.keys(localStorage).sort().map((key) => [key, localStorage.getItem(key)]));
+await record('storage', () => Object.fromEntries(Object.keys(localStorage).sort().map((key) => [key, localStorage.getItem(key)])), 800);
 return steps;
