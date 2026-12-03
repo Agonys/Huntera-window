@@ -5,6 +5,8 @@ https://huntera.com.br, a browser MMORPG (Angular client, binary WebSocket proto
 up to 4 game views in one window and runs UI tweaks (`src/game/`) inside each of them.
 TypeScript, bundled by esbuild.
 
+If there is a `MEMORY.md` in this folder, read it too: local notes (release status), not in git.
+
 ## Rules
 
 - **Versioning** (`package.json` → `version`, one number for everything). Bump it on every change:
@@ -13,7 +15,7 @@ TypeScript, bundled by esbuild.
   - **major** (`3.x → 4.0.0`): big restructures only.
 - Display aid only: never send input to a view the user isn't looking at, no automation (the game prohibits it: one click of the user is at most one game action), and never more than 4 slots (the game's per-person limit).
 - Keep the data folder (`huntera-multiview`) and the package name: changing either logs out every slot. Keep the `tm-huntera-*` storage keys too, or settings are lost.
-- Don't build or start the app while the user plays in it. Test in a copy or a git worktree.
+- Don't build or start the app while the user plays in it. Test in a git worktree (see "Git worktrees").
 - The user's game views are live. Don't reload them, and don't leave game settings changed (dispatch routes, analyzer values, …). If a test changes something, restore it.
 - Don't hard-code chunk names or minified identifiers. The game redeploys with new hashes, so look things up by shape.
 - Keep this file and `docs/decisions/` up to date when you add, move or change files.
@@ -31,6 +33,20 @@ ESLint and Prettier check most of it (`pnpm lint`, `pnpm format`). Beyond that:
 - Numbers to tune go to `src/config/`, with the unit in the name (`POLL_MS`, `ICON_SIZE_PX`).
 - CSS of the tweaks lives in `Name.styles.ts`, a function that takes class names and selectors as arguments.
 - Comments only when really necessary. A reason gets its own file in `docs/decisions/app/` or `docs/decisions/tweaks/` ([index](docs/decisions/README.md)). The code points to it: `/** @see docs/decisions/tweaks/name.md */` on a declaration, `// See docs/decisions/tweaks/name.md` inside a function. Plain paths, so the editor can open them. Then run `pnpm decisions` to update the index; a unit test checks pointers and index.
+
+## Git workflow
+
+- Work on a branch (`feat/…`, `fix/…`, `docs/…`), never directly on `main` unless the user says so.
+- Run the formatters first, then `pnpm check`, and commit only when it passes. One commit per change, with the version in the subject: `feat: help window (4.6.0)`.
+- Commit on the branch when the change is done. Merge and push **only when the user asks**; "merge" alone doesn't mean push. Merge with `git merge --ff-only`.
+- The user edits files too. Check `git status` first, never overwrite or revert their changes, and don't commit them unless they ask.
+- Leave untracked files that aren't yours out of commits (`git add` by name).
+
+## Git worktrees
+
+Give a worktree its own packages: `git worktree add --detach <folder>`, then `pnpm install --frozen-lockfile` in it (`CI=true` if there's no terminal). Electron downloads itself on first use.
+
+**Never link the main `node_modules` into a worktree and run pnpm there** (even `pnpm exec`). pnpm then reinstalls through the link and replaces the real packages, and Electron's binary disappears from under the running app. If it happened: remove the link, run `CI=true pnpm install --frozen-lockfile` in the main folder, then `node install.js` in `node_modules/electron`, and ask the user to restart the app.
 
 ## Commands
 
@@ -56,14 +72,14 @@ pnpm check       # all of the above checks
 
 | Folder | What |
 |---|---|
-| `src/config/` | Everything to tune: `app.ts` (main process), `ui.ts` (layout, Live), `logs.ts`, `game.ts` (tweaks), `storageKeys.ts` |
+| `src/config/` | Everything to tune: `app.ts` (main process), `ui.ts` (layout, Live, default settings), `help.ts` (text of the help window), `logs.ts`, `updates.ts`, `game.ts` (tweaks), `storageKeys.ts` |
 | `src/shared/` | Used on both sides: IPC channel names, types, `createNode`, small utils |
 | `src/app/` | Electron main process |
 | `src/preload/` | Bridges between the main process and each page |
 | `src/views/` | The app's own pages: `live/` and `overlay/` |
 | `src/game/` | The tweaks, bundled into `dist/tweaks.js` |
 | `docs/decisions/` | Why some of the code is the way it is, one decision per file |
-| `scripts/` | Generates the index of the decisions |
+| `scripts/` | The index of the decisions, and the release |
 | `tests/unit/`, `tests/smoke/` | See "Testing" |
 
 ## App (`src/app/`)
@@ -71,11 +87,12 @@ pnpm check       # all of the above checks
 | File | What it does |
 |---|---|
 | `main.ts`, `configureApp.ts`, `startApp.ts` | Entry: data folder, debug port, single-instance lock, then window, views and IPC. |
-| `state.ts` | What the window shows: slots, focused slot, overlay and Live views. |
+| `state.ts` | What the window shows: slots in the order of their places, the view in front, the open modal, overlay and Live views. |
 | `createWindow.ts` | The one `BaseWindow`. |
-| `views/createGameView.ts` | One game `WebContentsView` per slot, partition `persist:slotN`, never throttled. Links to new tabs open in the system browser. |
+| `views/createGameView.ts` | One game `WebContentsView` per account, partition `persist:slotN`, never throttled. Links to new tabs open in the system browser. |
 | `views/createPageView.ts` | The app's own pages (overlay, Live). |
-| `layout/` | `layoutViews` places every view for the current mode and mutes all but the focused one; `applyZoom`, `getTileSize`. |
+| `views/closeDevToolsByHotkey.ts` | Ctrl+Shift+F12 while DevTools have the keyboard. |
+| `layout/` | `layoutViews` places every view for the current mode and mutes all but the focused one; `applyZoom`, `getTileSize`, `getGrid`, `getOpenAccounts`. |
 | `navigation/` | `focusSlot`, `showOverview`, `showLive`, `openModal`, `closeModal`, `handleHotkey` (`before-input-event` of every view), `toggleDevTools`. |
 | `ipc/registerIpcHandlers.ts` | Every message from the pages. Game messages count only from our own slots, and their values are cleaned by `sanitizeCharacter` / `sanitizeDrop`. |
 | `ipc/readTweaks.ts` | Reads `dist/tweaks.js` fresh on every page load. |
@@ -86,17 +103,16 @@ pnpm check       # all of the above checks
 | `logging/` | `startLogging`: the session log `logs/recent.log`. Console of every page, crashed or hanging pages, uncaught errors. |
 | `services/LogFile.ts`, `services/logger.ts` | The log file, and how the app writes to it. An unclean end is kept as `logs/crash-*.log` on the next start. |
 | `layout/syncSlots.ts` | Opens, closes and orders slots until they fit the settings. |
-| `config/help.ts` | The text of the help window (`HelpModal` in the overlay). Update it when something a user sees changes. |
 | `accounts/` | Which account (partition) is in which place: `swapPlaces`, `showAccountMenu`, `getAccountStatus`. An account is not a place: `Slot.account` is the partition, the index in `appState.slots` the place. |
-| `settings/`, `services/SettingsStore.ts` | Changing the app's settings; saved in `settings.json` in the data folder. The window is `SettingsModal` in the overlay. A new setting: `AppSettings`, `DEFAULT_SETTINGS`, `sanitizeSettings`, `SettingsModal`. |
+| `settings/`, `services/SettingsStore.ts` | Changing the app's settings; saved in `settings.json` in the data folder. `applySettings` asks before it closes a character in game. The window is `SettingsModal` in the overlay. A new setting: `AppSettings`, `DEFAULT_SETTINGS`, `sanitizeSettings`, `SettingsModal`. |
 | `services/Updater.ts`, `confirmUpdate.ts` | Downloads new releases (installed app only); asks before it restarts. |
-| `sendOverlayState.ts` | Sends `{ focused, slots, tile }` to the overlay. |
+| `sendOverlayState.ts` | Sends the `OverlayState` to the overlay. |
 
 `src/preload/game.ts` runs the tweaks in the page (`webFrame.executeJavaScript`, only on the
 game's origin), reports the nickname, and exposes `window.hunteraMultiview`.
 
 `src/views/overlay/`: in overview one transparent hit area per tile with its label, plus the
-tab bar and its valuable drops (`AlertTicker`). `src/views/live/`: character cards
+tab bar and its valuable drops (`AlertTicker`). `makeSwappable` drags tiles, `createAccountButton` (▾), `addAccountMenu` (right-click) and `openAccountMenuOnClick` open the account menu. `Modal` is the base of `SettingsModal` and `HelpModal`; a new modal also needs its name in `ModalName` and `openModal`. While one is open the overlay covers the whole app. `src/views/live/`: character cards
 (`CharacterList` → `CharacterCard` → `VitalBar`), drop log (`DropLog` → `DropRow`, `DropFilters`)
 and `GoldPanel`.
 
@@ -159,8 +175,11 @@ hand-built `innerHTML`): **scan → enhance once (mark it) → sync again**.
 
 - **What went wrong in a session:** `logs/recent.log` and `logs/crash-*.log`. Private: they can hold character names.
 - **Unit** (`tests/unit/`): logic without Electron, and the pointers to `docs/decisions/`.
-- **Smoke** (`tests/smoke/`): starts the built app under xvfb with its own data folder and a fake game (`fakeGame/`), walks through every feature (`scenario.js`) and compares everything it sees with `golden.json`. `createRecorder.cjs` goes on as soon as a step shows the expected result and gives a wrong one 5 s; a step after which nothing may change uses `recordUnchanged` (it always waits), and `read` must not change anything. A difference is a behaviour change: fix it, or, if it's intended, run `node tests/smoke/run.mjs --update` and review the diff.
-- **Real game, read-only:** the user starts the app with `MULTIVIEW_DEBUG_PORT=9333`; use the DevTools protocol. Or inject a standalone esbuild bundle of the module under test into a browser tab, and remove what it added afterwards.
+- **Smoke** (`tests/smoke/`): starts the built app under xvfb with its own data folder and a fake game (`fakeGame/`), walks through every feature (`scenario.js`) and compares everything it sees with `golden.json`. `createRecorder.cjs` goes on as soon as a step shows the expected result and gives a wrong one 5 s; a step after which nothing may change uses `recordUnchanged` (it always waits), and `read` must not change anything. A difference is a behaviour change: fix it, or update `golden.json` if it's intended. It can't test the real game: `fakeGame/` is our copy and doesn't change with it.
+  - **Updating `golden.json`:** look at every difference first. `node tests/smoke/run.mjs --update` rewrites the whole file, also where only the attribute order differs, so keep the old file and take over only the new steps and the values the change was meant to change (a small script that merges the JSON; write it back with 2 spaces, unescaped characters and a final newline). Then the test must pass. Never accept a difference you can't explain.
+  - **New steps** go at the end or where they fit; wait for a state with `until`, not a fixed time. Anything that depends on a real time window (like a drop's source) needs an explicit wait.
+  - **One run at a time:** several at once fail to start (probably `xvfb-run` picking the same display). It takes about 22 s, `--update` about a minute.
+- **Real game, read-only:** the user starts the app with `MULTIVIEW_DEBUG_PORT=9333`; use the DevTools protocol. It's the only way to see that the game itself changed. Or inject a standalone esbuild bundle of the module under test into a browser tab, and remove what it added afterwards.
 
 ## Releasing
 
@@ -173,4 +192,5 @@ hand-built `innerHTML`): **scan → enhance once (mark it) → sync again**.
 1. `src/game/controllers/MyFeature/MyFeatureController.ts`: a class extending `BaseController`.
 2. Export it from `controllers/index.ts` and add it to `registry.loadAll` in `src/game/main.ts`.
 3. Add it to the smoke test (fake game + scenario), and unit-test its logic.
-4. Bump the **minor** version, run `pnpm check`, and add a row to the controllers table above.
+4. If a user notices it, add it to `src/config/help.ts` and README.
+5. Bump the **minor** version, run `pnpm check`, and add a row to the controllers table above.

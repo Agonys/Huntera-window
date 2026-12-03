@@ -4,8 +4,7 @@ Desktop app (Electron) for huntera.com.br: up to 4 accounts in one window, with 
 built into every game view. It's a display aid: it shows the views and switches between
 them, and never sends input to a view you aren't looking at.
 
-- **Overview:** 2×2 grid of live game views, zoomed to 50% so the game keeps its
-  desktop layout. Clicking a tile opens it; the click never reaches the game.
+- **Overview:** grid of the live game views, zoomed out so the game keeps its desktop layout. Clicking a tile opens it; the click never reaches the game.
 - **Settings** (⚙ in the top right corner): the layout, 1×1, 2×1 or 2×2. It is also how many
   game views are open; closing one with a character in game asks first.
 - **Help** (? next to it): hotkeys and everything worth knowing while playing (`src/config/help.ts`).
@@ -23,12 +22,12 @@ them, and never sends input to a view you aren't looking at.
   Item icons are captured once per item into `item-icons.sqlite`, in the data folder.
   Beside the log: total gold of all characters (current + unsold loot of the running hunt), with profit, waste
   and balance per character. `~` = counted by the tweaks (no premium); otherwise from the Hunt Analyzer.
-- **Tab bar** (always visible): Overview, the four slots, Live. In focus mode its centre shows
+- **Tab bar** (always visible): Overview (not with 1×1), the open slots, Live, help and settings. In focus mode its centre shows
   valuable drops of any slot (`item - price - character`), by each slot's own drop alert settings.
 - **Hotkeys** (in any view): `Ctrl+1…4` open a slot, `Ctrl+5` Live, `Ctrl+0` / ``Ctrl+` `` back to the
-  overview, `Ctrl+Shift+F12` DevTools of the view in front.
-- **Separate logins:** each slot has its own persistent storage partition
-  (`persist:slot1…4`), so cookies (`tw_session`) and localStorage are per slot, like four
+  overview, `Ctrl+Shift+F12` DevTools of the view in front (again to close them).
+- **Separate logins:** each account has its own persistent storage partition
+  (`persist:slot1…4`), so cookies (`tw_session`) and localStorage are per account, like four
   browser profiles. Data lives in `~/.config/huntera-multiview/Partitions/slotN`.
 - Slots are labelled `Huntera - <nickname>` (just `Huntera` until a character is in game); in overview the label sits in the tile's corner nearest the middle of the window.
 - Hidden slots keep running (`backgroundThrottling: false`) at their overview size and zoom, so
@@ -36,7 +35,7 @@ them, and never sends input to a view you aren't looking at.
   sound; everything is muted in the overview.
 - Links that open a new tab (Twitch, Discord…) go to your system browser.
 - **Huntera Tweaks built in:** every game view runs the tweaks in `src/game/` (what each does: [AGENT.md](AGENT.md)).
-  Settings are per slot (each has its own localStorage).
+  Settings are per account (each has its own localStorage).
 
 ## Run
 
