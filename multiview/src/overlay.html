@@ -18,9 +18,14 @@
   .tile { position: absolute; box-sizing: border-box; cursor: pointer;
     border: 2px solid transparent; transition: border-color .12s, background .12s; }
   .tile:hover { border-color: var(--accent); background: rgba(122, 162, 247, .06); }
-  .tile .label { position: absolute; right: 8px; top: 8px; padding: 4px 10px; border-radius: 6px;
+  .tile .label { position: absolute; padding: 4px 10px; border-radius: 6px;
     background: var(--panel); border: 1px solid var(--border); max-width: calc(100% - 40px);
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* In the corner nearest the middle of the window. */
+  .tile.left .label { right: 8px; }
+  .tile.right .label { left: 8px; }
+  .tile.top .label { bottom: 8px; }
+  .tile.bottom .label { top: 8px; }
   .tile .label b { color: var(--gold); margin-right: 6px; }
   .tile:hover .label { border-color: var(--accent); }
 

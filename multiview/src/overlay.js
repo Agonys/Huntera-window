@@ -14,7 +14,7 @@ function render({ focused, slots, tile }) {
   document.body.className = focused === null ? 'overview' : focused === 'live' ? 'live' : 'focus';
 
   grid.replaceChildren(...slots.map((s) => {
-    const t = el('div', 'tile');
+    const t = el('div', `tile ${s.index % 2 ? 'right' : 'left'} ${s.index < 2 ? 'top' : 'bottom'}`);
     Object.assign(t.style, {
       left: `${(s.index % 2) * (tile.w + tile.gap)}px`,
       top: `${tile.top + Math.floor(s.index / 2) * (tile.h + tile.gap)}px`,
