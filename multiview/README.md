@@ -11,8 +11,7 @@ switches between them, and never sends input to a view you aren't looking at.
   drop: item, value (price-highlight colours), monster, who, when. Filters: character, item/monster search,
   minimum unit value (toggle). "Merge same items" shows one row per item and character. The last 1000 drops are kept: new ones
   collect in a 300-entry buffer, and when it fills they join the history and the oldest
-  beyond 1000 go at once. Every drop is appended to `drops.log` (tab-separated:
-  time, character, count, item id, item name, unit value, colour, monster); the history is restored from it on start.
+  beyond 1000 go at once. The history is kept in memory only and starts empty.
   Item icons are captured once per item into `item-icons.sqlite`.
   Beside the log: total gold of all characters (current + unsold loot of the running hunt), with profit, waste
   and balance per character. `~` = counted by the tweaks (no premium); otherwise from the Hunt Analyzer.
@@ -57,7 +56,7 @@ protocol (`http://127.0.0.1:9333/json/list`).
 | `src/overlay-preload.js` | The overlay's only bridge: `window.multiview.focusSlot(i)`, `.overview()`, `.live()`, `.onState(fn)`. |
 | `src/game-preload.js` | Game views' preload: on `DOMContentLoaded` (like `@run-at document-idle`), only on `https://huntera.com.br`, asks main for the userscript text (`userscript-source`, sync IPC; main reads `../dist/huntera.user.js` fresh and answers only its own slots) and runs it in the page with `webFrame.executeJavaScript`. Also sends the nickname (`.header-character-name`) to main (`character-name`) when it changes. Exposes `window.hunteraMultiview`, which the userscript's `multiview-feed.js` uses to report character data, drops and icons. |
 | `src/live.html`, `src/live.js`, `src/live-preload.js` | Live tab. Main sends `live` messages only while it's open: the full history on open, then batches of new drops (at most every 250 ms). Character data goes separately (`live-characters`), within a frame. Icons load from `item-icon://icon/<id>`, so Chromium keeps one decoded copy per item. |
-| `src/drop-store.js` | Drop history (1000 + 300 buffer), `drops.log` append and restore. |
+| `src/drop-store.js` | Drop history (1000 + 300 buffer), in memory only. |
 | `src/icon-store.js` | `item-icons.sqlite` (built-in `node:sqlite`): item id → PNG blob. Delete the file to capture icons again. |
 
 ## Not yet

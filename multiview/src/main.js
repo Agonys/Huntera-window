@@ -21,7 +21,6 @@ const BAR = 32; // tab bar height (px)
 const GAP = 2; // gap between overview tiles (px)
 const OVERVIEW_ZOOM = 0.5;
 const BG = '#1a1b26';
-const DROPS_LOG = path.join(__dirname, '..', 'drops.log');
 const ICONS_DB = path.join(__dirname, '..', 'item-icons.sqlite');
 const LIVE_PUSH_MS = 250; // Live tab updates are sent at most this often
 const LIVE_CHARACTERS_MS = 16; // character data goes sooner (one frame, to join slots changing together)
@@ -219,8 +218,8 @@ if (!firstInstance) app.quit();
 app.on('second-instance', () => { if (win) { win.restore(); win.focus(); } });
 
 app.whenReady().then(() => {
-  if (!firstInstance) return; // quitting: don't touch the log or the icon database
-  drops = createDropStore(DROPS_LOG);
+  if (!firstInstance) return; // quitting: don't touch the icon database
+  drops = createDropStore();
   icons = createIconStore(ICONS_DB);
   protocol.handle('item-icon', (req) => {
     const png = icons.get(Number(new URL(req.url).pathname.slice(1)));
