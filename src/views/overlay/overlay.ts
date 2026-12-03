@@ -2,6 +2,7 @@ import type { OverlayState } from '../../shared/types';
 import { AlertTicker } from './AlertTicker';
 import { renderTabs } from './renderTabs';
 import { renderTiles } from './renderTiles';
+import { renderUpdateButton } from './renderUpdateButton';
 
 function getModeClass(focusedView: OverlayState['focusedView']): string {
   return typeof focusedView === 'number' ? 'focus' : focusedView;
@@ -12,6 +13,7 @@ function render(state: OverlayState): void {
 
   renderTiles(state);
   renderTabs(state);
+  renderUpdateButton(state);
 }
 
 const alertTicker = new AlertTicker();

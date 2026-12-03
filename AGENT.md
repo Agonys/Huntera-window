@@ -43,6 +43,8 @@ pnpm typecheck / pnpm lint / pnpm format
 pnpm test:unit   # vitest, no Electron
 pnpm test:smoke  # the whole app against a fake game (needs xvfb-run and a build)
 pnpm decisions   # update docs/decisions/README.md
+pnpm run dist    # the Windows installer, into release/ (works on Linux)
+pnpm release     # check, build and publish the version as a GitHub release
 pnpm check       # all of the above checks
 ```
 
@@ -83,6 +85,7 @@ pnpm check       # all of the above checks
 | `services/LiveUpdates.ts` | Sends to Live only while it's open: all drops on open, then batches; characters within a frame. |
 | `logging/` | `startLogging`: the session log `logs/recent.log`. Console of every page, crashed or hanging pages, uncaught errors. |
 | `services/LogFile.ts`, `services/logger.ts` | The log file, and how the app writes to it. An unclean end is kept as `logs/crash-*.log` on the next start. |
+| `services/Updater.ts`, `confirmUpdate.ts` | Downloads new releases (installed app only); asks before it restarts. |
 | `sendOverlayState.ts` | Sends `{ focused, slots, tile }` to the overlay. |
 
 `src/preload/game.ts` runs the tweaks in the page (`webFrame.executeJavaScript`, only on the
@@ -155,6 +158,12 @@ hand-built `innerHTML`): **scan → enhance once (mark it) → sync again**.
 - **Unit** (`tests/unit/`): logic without Electron, and the pointers to `docs/decisions/`.
 - **Smoke** (`tests/smoke/`): starts the built app under xvfb with its own data folder and a fake game (`fakeGame/`), walks through every feature (`scenario.js`) and compares everything it sees with `golden.json`. A difference is a behaviour change: fix it, or, if it's intended, run `node tests/smoke/run.mjs --update` and review the diff.
 - **Real game, read-only:** the user starts the app with `MULTIVIEW_DEBUG_PORT=9333`; use the DevTools protocol. Or inject a standalone esbuild bundle of the module under test into a browser tab, and remove what it added afterwards.
+
+## Releasing
+
+- `electron-builder.config.mjs` has the installer, `build/` its icon and `installer.nsh` (skips a check that fails in Wine).
+- By hand: `pnpm release` on a clean, pushed `main`. `--dry-run` does everything but publish. Or on GitHub: Actions → Build → Run workflow; without "Publish" it only builds. Every installed app updates to a published release, so publish only when the user asks.
+- Anything the app needs at runtime is bundled into `dist/`; `node_modules` isn't packed.
 
 ## Adding a feature
 

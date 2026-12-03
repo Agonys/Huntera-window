@@ -1,6 +1,6 @@
 {
   "name": "huntera-multiview",
-  "version": "4.1.0",
+  "version": "4.2.0",
   "private": true,
   "description": "Desktop app for huntera.com.br: up to 4 accounts in one window, with UI tweaks built in.",
   "main": "dist/app/main.js",
@@ -17,13 +17,17 @@
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
     "decisions": "node scripts/writeDecisionIndex.mts",
-    "check": "pnpm typecheck && pnpm lint && pnpm test"
+    "check": "pnpm typecheck && pnpm lint && pnpm test",
+    "dist": "pnpm build && electron-builder --config electron-builder.config.mjs --win --publish never",
+    "release": "node scripts/release.mts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@stylistic/eslint-plugin": "^6.0.1",
     "@types/node": "^24.19.4",
     "electron": "^45.5.0",
+    "electron-builder": "~26.18.0",
+    "electron-updater": "~6.8.11",
     "esbuild": "^0.28.2",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.9",
@@ -32,5 +36,6 @@
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.74.0",
     "vitest": "^5.1.2"
-  }
+  },
+  "author": "Agonys"
 }

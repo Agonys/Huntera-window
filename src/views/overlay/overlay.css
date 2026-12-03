@@ -149,3 +149,13 @@ body.live #ticker {
   font-size: 12px;
   white-space: nowrap;
 }
+
+#bar .update {
+  grid-column: 3;
+  justify-self: end;
+  color: var(--gold);
+  border-color: var(--gold);
+}
+#bar:has(.update) .hint {
+  display: none;
+}

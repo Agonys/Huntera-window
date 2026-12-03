@@ -13,6 +13,8 @@ export interface OverlayState {
   focusedView: FocusedView;
   slots: { index: number; title: string }[];
   tile: TileSize;
+  /** A downloaded version, waiting for a restart. */
+  updateVersion: string | null;
 }
 
 export interface LiveUpdate {
@@ -43,6 +45,7 @@ export interface OverlayBridge {
   focusSlot: (slotIndex: number) => void;
   showLive: () => void;
   showOverview: () => void;
+  installUpdate: () => void;
   onAlert: (listener: (alert: DropAlert) => void) => void;
   onState: (listener: (state: OverlayState) => void) => void;
 }

@@ -18,6 +18,7 @@ export const logger = {
   },
 
   close: () => logFile?.close(),
+  debug: () => undefined,
 
   info: (...details: unknown[]) => write('info', APP_SOURCE, details),
   warn: (...details: unknown[]) => write('warning', APP_SOURCE, details),

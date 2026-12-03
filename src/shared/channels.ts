@@ -8,6 +8,7 @@ export const CHANNELS = {
   FOCUS_SLOT: 'focus-slot',
   SHOW_LIVE: 'live',
   SHOW_OVERVIEW: 'overview',
+  INSTALL_UPDATE: 'install-update',
   OVERLAY_STATE: 'state',
   OVERLAY_ALERT: 'alert',
   LIVE_UPDATE: 'live',

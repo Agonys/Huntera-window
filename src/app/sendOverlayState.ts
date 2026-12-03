@@ -1,6 +1,7 @@
 import { CHANNELS } from '../shared/channels';
 import type { OverlayState } from '../shared/types';
 import { getTileSize } from './layout/getTileSize';
+import { updater } from './services';
 import { appState } from './state';
 
 const GAME_NAME = 'Huntera';
@@ -19,6 +20,7 @@ export function sendOverlayState(): void {
       title: name ? `${GAME_NAME} - ${name}` : GAME_NAME,
     })),
     tile: getTileSize(width, height),
+    updateVersion: updater.readyVersion,
   };
 
   overlay.webContents.send(CHANNELS.OVERLAY_STATE, state);

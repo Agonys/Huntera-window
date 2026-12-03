@@ -7,7 +7,7 @@ import typescript from 'typescript-eslint';
 const BLOCKS = ['block-like', 'multiline-expression', 'multiline-const', 'multiline-let'];
 
 export default typescript.config(
-  { ignores: ['dist', 'node_modules', 'tests/smoke'] },
+  { ignores: ['dist', 'release', 'node_modules', 'tests/smoke'] },
   eslint.configs.recommended,
   ...typescript.configs.recommended,
   prettier,

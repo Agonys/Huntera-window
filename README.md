@@ -48,6 +48,20 @@ Electron downloads its Chromium build on first start (~270 MB, into `node_module
 Dev: `MULTIVIEW_DEBUG_PORT=9333 pnpm start` exposes every view over the DevTools
 protocol (`http://127.0.0.1:9333/json/list`).
 
+## Windows installer
+
+```sh
+pnpm run dist                     # release/Huntera-Multiview-Setup-<version>.exe, on Linux too
+pnpm release                      # checks, builds and publishes it as a GitHub release
+node scripts/release.mts --dry-run  # the same without publishing
+```
+
+Or on GitHub: Actions → Build → Run workflow. The installed app updates itself from the
+releases: it downloads in the background and installs when you click Restart or close it.
+The installer isn't signed, so Windows warns about it.
+
+This is an unofficial tool, not made by or connected to Huntera.
+
 ## Logs
 
 `logs/recent.log` has everything the app, the tweaks and the pages reported in this session

@@ -1,5 +1,6 @@
 import { ipcMain, type WebContents } from 'electron';
 import { CHANNELS } from '../../shared/channels';
+import { confirmUpdate } from '../confirmUpdate';
 import { focusSlot } from '../navigation/focusSlot';
 import { showLive } from '../navigation/showLive';
 import { showOverview } from '../navigation/showOverview';
@@ -63,6 +64,10 @@ function registerOverlayHandlers(): void {
   ipcMain.on(CHANNELS.FOCUS_SLOT, (_event, slotIndex: unknown) => focusSlot(slotIndex));
   ipcMain.on(CHANNELS.SHOW_LIVE, () => showLive());
   ipcMain.on(CHANNELS.SHOW_OVERVIEW, () => showOverview());
+
+  ipcMain.on(CHANNELS.INSTALL_UPDATE, (event) => {
+    if (event.sender === appState.overlay?.webContents) void confirmUpdate();
+  });
 }
 
 export function registerIpcHandlers(iconStore: IconStore): void {

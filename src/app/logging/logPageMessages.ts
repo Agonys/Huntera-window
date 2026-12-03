@@ -15,7 +15,11 @@ function isOurs(message: string): boolean {
  * @see docs/decisions/app/session-log.md
  */
 export function logPageMessages(contents: WebContents): void {
-  contents.on('console-message', ({ level, message, sourceId, lineNumber }) => {
+  contents.on('console-message', ({ level, message, sourceId, lineNumber, frame }) => {
+    const isEmbedded = frame !== contents.mainFrame;
+
+    if (isEmbedded) return;
+
     const isProblem = level === 'warning' || level === 'error';
 
     if (isOurs(message)) {

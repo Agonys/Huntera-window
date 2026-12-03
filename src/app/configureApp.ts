@@ -2,6 +2,8 @@ import path from 'node:path';
 import { app } from 'electron';
 import { APP } from '../config/app';
 
+const DEBUG_SWITCHES = ['remote-debugging-port', 'remote-debugging-pipe'];
+
 function pinDataFolder(): void {
   // See docs/decisions/app/data-folder.md
   if (app.commandLine.hasSwitch('user-data-dir')) return;
@@ -9,7 +11,13 @@ function pinDataFolder(): void {
   app.setPath('userData', path.join(app.getPath('appData'), APP.DATA_FOLDER));
 }
 
-function enableDebugPort(): void {
+function configureDebugging(): void {
+  // See docs/decisions/app/packaged-app.md
+  if (app.isPackaged) {
+    DEBUG_SWITCHES.forEach((name) => app.commandLine.removeSwitch(name));
+    return;
+  }
+
   const debugPort = process.env.MULTIVIEW_DEBUG_PORT;
 
   if (debugPort) app.commandLine.appendSwitch('remote-debugging-port', debugPort);
@@ -17,5 +25,5 @@ function enableDebugPort(): void {
 
 export function configureApp(): void {
   pinDataFolder();
-  enableDebugPort();
+  configureDebugging();
 }

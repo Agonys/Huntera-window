@@ -1,3 +1,5 @@
 # esbuild works without its install script.
 allowBuilds:
   esbuild: false
+  # Only for Squirrel installers, which we do not build.
+  electron-winstaller: false

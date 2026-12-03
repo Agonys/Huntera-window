@@ -6,6 +6,7 @@ const bridge: OverlayBridge = {
   focusSlot: (slotIndex) => ipcRenderer.send(CHANNELS.FOCUS_SLOT, slotIndex),
   showLive: () => ipcRenderer.send(CHANNELS.SHOW_LIVE),
   showOverview: () => ipcRenderer.send(CHANNELS.SHOW_OVERVIEW),
+  installUpdate: () => ipcRenderer.send(CHANNELS.INSTALL_UPDATE),
   onAlert: (listener) => {
     ipcRenderer.on(CHANNELS.OVERLAY_ALERT, (_event, alert) => listener(alert));
   },
