@@ -1,0 +1,51 @@
+import { contextBridge, ipcRenderer, webFrame } from 'electron';
+import { GAME_URL } from '../config/app';
+import { CHANNELS } from '../shared/channels';
+import type { GameBridge } from '../shared/types';
+
+const NAME_POLL_MS = 1000;
+const NAME_SELECTOR = '.header-character-name';
+
+// See docs/decisions.md#display-aid-only
+const bridge: GameBridge = {
+  character: (character) => ipcRenderer.send(CHANNELS.CHARACTER, character),
+  drop: (drop) => ipcRenderer.send(CHANNELS.DROP, drop),
+  needsIcon: (itemId) => ipcRenderer.invoke(CHANNELS.NEEDS_ICON, itemId),
+  icon: (itemId, dataUrl) => ipcRenderer.send(CHANNELS.ICON, itemId, dataUrl),
+};
+
+function runTweaks(): void {
+  const source: string = ipcRenderer.sendSync(CHANNELS.TWEAKS_SOURCE);
+
+  if (!source) {
+    console.warn('[multiview] tweaks not found: run `pnpm build`');
+    return;
+  }
+
+  webFrame.executeJavaScript(source).catch((error: unknown) => {
+    console.error('[multiview] tweaks failed', error);
+  });
+}
+
+function reportCharacterName(): void {
+  let lastName = '';
+
+  setInterval(() => {
+    const name = document.querySelector(NAME_SELECTOR)?.textContent.trim() ?? '';
+
+    if (name === lastName) return;
+
+    lastName = name;
+    ipcRenderer.send(CHANNELS.CHARACTER_NAME, name);
+  }, NAME_POLL_MS);
+}
+
+function onPageReady(): void {
+  runTweaks();
+  reportCharacterName();
+}
+
+if (location.origin === GAME_URL) {
+  contextBridge.exposeInMainWorld('hunteraMultiview', bridge);
+  window.addEventListener('DOMContentLoaded', onPageReady, { once: true });
+}

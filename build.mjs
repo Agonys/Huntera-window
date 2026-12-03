@@ -1,40 +1,53 @@
-// Bundles src/game/main.js (+ everything it imports) into dist/tweaks.js, the
-// script src/preload/game.js runs in every game view.
+// Builds everything the app runs into dist/ (dist/tweaks.js is what runs in the game pages).
 //
 //   pnpm build   once
-//   pnpm dev     rebuild on every change in src/game/ (then reload the view)
+//   pnpm dev     rebuild on every change (reload the view for tweaks; restart for the rest)
 import * as esbuild from 'esbuild';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 
-const root = dirname(fileURLToPath(import.meta.url));
-const outfile = join(root, 'dist', 'tweaks.js');
-
-const options = {
-  entryPoints: [join(root, 'src', 'game', 'main.js')],
-  outfile,
+const shared = {
   bundle: true,
-  format: 'iife',
-  target: 'chrome120',
   charset: 'utf8',
   legalComments: 'none',
-  logLevel: 'info',
-  plugins: [
-    {
-      name: 'report',
-      setup(build) {
-        build.onEnd((result) => {
-          if (!result.errors.length) console.log(`[${new Date().toLocaleTimeString()}] built ${outfile}`);
-        });
-      },
-    },
-  ],
+  logLevel: 'warning',
+  outdir: 'dist',
+  outbase: 'src',
 };
 
+const VIEWS = ['live', 'overlay'];
+const PRELOADS = ['game', 'live', 'overlay'];
+
+const targets = [
+  {
+    ...shared,
+    entryPoints: ['src/app/main.ts', ...PRELOADS.map((name) => `src/preload/${name}.ts`)],
+    platform: 'node',
+    format: 'cjs',
+    target: 'node24',
+    external: ['electron'],
+  },
+  {
+    ...shared,
+    entryPoints: VIEWS.flatMap((name) =>
+      ['ts', 'html', 'css'].map((type) => `src/views/${name}/${name}.${type}`),
+    ),
+    format: 'iife',
+    target: 'chrome120',
+    loader: { '.html': 'copy', '.css': 'copy' },
+  },
+  {
+    ...shared,
+    entryPoints: [{ in: 'src/game/main.js', out: 'tweaks' }],
+    format: 'iife',
+    target: 'chrome120',
+  },
+];
+
 if (process.argv.includes('--watch')) {
-  const ctx = await esbuild.context(options);
-  await ctx.watch();
-  console.log('watching src/game/ for changes…');
+  const contexts = await Promise.all(targets.map((target) => esbuild.context(target)));
+
+  await Promise.all(contexts.map((context) => context.watch()));
+  console.log('watching src/ for changes…');
 } else {
-  await esbuild.build(options);
+  await Promise.all(targets.map((target) => esbuild.build(target)));
+  console.log('built dist/');
 }

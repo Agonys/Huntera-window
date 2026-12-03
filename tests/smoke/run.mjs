@@ -39,10 +39,21 @@ if (process.argv.includes('--update')) {
   process.exit(0);
 }
 
+// Attribute order and empty classes don't matter.
+const tidyTag = (tag) => {
+  const [, name, attributes] = tag.match(/^<([\w-]+)([^]*?)>$/);
+  const list = [...attributes.matchAll(/([\w-]+)="([^"]*)"/g)]
+    .map(([, key, value]) => [key, key === 'class' ? value.trim() : value])
+    .filter(([key, value]) => key !== 'class' || value)
+    .map(([key, value]) => ` ${key}="${value}"`);
+  return `<${name}${list.sort().join('')}>`;
+};
+const tidy = (value) => (typeof value === 'string' ? value.replace(/<[\w-]+(?:\s+[\w-]+="[^"]*")+>/g, tidyTag) : value);
+
 const golden = JSON.parse(readFileSync(goldenFile, 'utf8'));
 const flatten = (value, prefix = '', out = {}) => {
   if (value && typeof value === 'object') for (const [key, child] of Object.entries(value)) flatten(child, `${prefix}/${key}`, out);
-  else out[prefix] = value;
+  else out[prefix] = tidy(value);
   return out;
 };
 const before = flatten(golden);

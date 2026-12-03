@@ -1,0 +1,151 @@
+:root {
+  --bg: #1a1b26;
+  --panel: rgba(36, 40, 59, 0.92);
+  --border: #3b4261;
+  --text: #c0caf5;
+  --muted: #9aa5ce;
+  --accent: #7aa2f7;
+  --gold: #e0af68;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  font:
+    13px/1.3 system-ui,
+    sans-serif;
+  color: var(--text);
+  user-select: none;
+}
+
+/* Overview: one transparent cell per tile, catching clicks. */
+#grid {
+  position: fixed;
+  inset: 0;
+  display: none;
+}
+body.overview #grid {
+  display: block;
+}
+.tile {
+  position: absolute;
+  box-sizing: border-box;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition:
+    border-color 0.12s,
+    background 0.12s;
+}
+.tile:hover {
+  border-color: var(--accent);
+  background: rgba(122, 162, 247, 0.06);
+}
+.tile .label {
+  position: absolute;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  max-width: calc(100% - 40px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* In the corner nearest the middle of the window. */
+.tile.left .label {
+  right: 8px;
+}
+.tile.right .label {
+  left: 8px;
+}
+.tile.top .label {
+  bottom: 8px;
+}
+.tile.bottom .label {
+  top: 8px;
+}
+.tile .label b {
+  color: var(--gold);
+  margin-right: 6px;
+}
+.tile:hover .label {
+  border-color: var(--accent);
+}
+
+/* Tab bar, in every mode. */
+#bar {
+  position: relative;
+  display: grid;
+  height: 32px;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 12px;
+  /* alert centred while there's room, otherwise right after the tabs */
+  grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(0, 1fr);
+  padding: 0 8px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+#tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#ticker {
+  grid-column: 2;
+  padding: 1px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--price);
+  background: color-mix(in srgb, var(--price) 14%, transparent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#ticker b {
+  color: var(--price);
+  text-transform: capitalize;
+}
+#ticker[hidden],
+body.overview #ticker,
+body.live #ticker {
+  display: none;
+}
+#bar button {
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: #24283b;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#bar button:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+#bar button.active {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+#bar .sep {
+  width: 1px;
+  height: 18px;
+  background: var(--border);
+  margin: 0 4px;
+}
+#bar .hint {
+  grid-column: 3;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #565f89;
+  font-size: 12px;
+  white-space: nowrap;
+}

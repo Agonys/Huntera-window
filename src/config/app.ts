@@ -1,0 +1,33 @@
+export const GAME_URL = 'https://huntera.com.br';
+
+export const APP = {
+  // See docs/decisions.md#data-folder
+  DATA_FOLDER: 'huntera-multiview',
+  ICON_DATABASE: 'item-icons.sqlite',
+  WINDOW_TITLE: 'Huntera Multiview',
+  WINDOW_WIDTH_PX: 1600,
+  WINDOW_HEIGHT_PX: 900,
+  // See docs/decisions.md#four-slots
+  SLOT_COUNT: 4,
+} as const;
+
+export const DROP_STORE = {
+  MAX_DROPS: 1000,
+  BUFFER_SIZE: 300,
+} as const;
+
+export const ICON_STORE = {
+  MAX_ICON_BYTES: 64 * 1024,
+} as const;
+
+export const LIVE_UPDATES = {
+  DROPS_INTERVAL_MS: 250,
+  CHARACTERS_INTERVAL_MS: 16,
+} as const;
+
+export const MESSAGE_LIMITS = {
+  NAME_LENGTH: 64,
+  ITEM_NAME_LENGTH: 128,
+  MIN_ALERT_MS: 500,
+  MAX_ALERT_MS: 60_000,
+} as const;

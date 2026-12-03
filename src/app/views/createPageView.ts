@@ -1,0 +1,27 @@
+import { WebContentsView } from 'electron';
+import { handleHotkey } from '../navigation/handleHotkey';
+import { getPreloadFile, getViewFile } from '../paths';
+
+interface PageViewOptions {
+  page: 'live' | 'overlay';
+  background: string;
+  onLoad: () => void;
+}
+
+export function createPageView({ page, background, onLoad }: PageViewOptions): WebContentsView {
+  const view = new WebContentsView({
+    webPreferences: {
+      preload: getPreloadFile(page),
+      contextIsolation: true,
+      sandbox: true,
+    },
+  });
+
+  view.setBackgroundColor(background);
+  view.webContents.on('before-input-event', handleHotkey);
+  view.webContents.on('did-finish-load', onLoad);
+
+  void view.webContents.loadFile(getViewFile(page));
+
+  return view;
+}

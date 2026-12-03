@@ -1,0 +1,22 @@
+import { app } from 'electron';
+import { configureApp } from './configureApp';
+import { registerItemIconScheme } from './ipc/serveItemIcons';
+import { startApp } from './startApp';
+import { appState } from './state';
+
+configureApp();
+registerItemIconScheme();
+
+// See docs/decisions.md#single-instance
+if (app.requestSingleInstanceLock()) {
+  void app.whenReady().then(startApp);
+} else {
+  app.quit();
+}
+
+app.on('second-instance', () => {
+  appState.window?.restore();
+  appState.window?.focus();
+});
+
+app.on('window-all-closed', () => app.quit());

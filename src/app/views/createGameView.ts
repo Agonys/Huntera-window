@@ -1,0 +1,61 @@
+import { shell, WebContentsView } from 'electron';
+import { GAME_URL } from '../../config/app';
+import { APP_COLORS } from '../../config/ui';
+import { applyZoom } from '../layout/applyZoom';
+import { handleHotkey } from '../navigation/handleHotkey';
+import { getPreloadFile } from '../paths';
+import { sendOverlayState } from '../sendOverlayState';
+import { liveUpdates } from '../services';
+import type { Slot } from '../state';
+
+function createView(slotIndex: number): WebContentsView {
+  const view = new WebContentsView({
+    webPreferences: {
+      partition: `persist:slot${slotIndex + 1}`,
+      preload: getPreloadFile('game'),
+      backgroundThrottling: false,
+      contextIsolation: true,
+      sandbox: true,
+    },
+  });
+
+  view.setBackgroundColor(APP_COLORS.BACKGROUND);
+
+  return view;
+}
+
+function openLinksInBrowser({ webContents }: WebContentsView): void {
+  webContents.setWindowOpenHandler(({ url }) => {
+    if (/^https?:/.test(url)) void shell.openExternal(url);
+
+    return { action: 'deny' };
+  });
+}
+
+export function createGameView(slotIndex: number): Slot {
+  const view = createView(slotIndex);
+
+  const slot: Slot = {
+    view,
+    name: '',
+    character: null,
+  };
+
+  openLinksInBrowser(view);
+
+  view.webContents.on('did-navigate', () => {
+    slot.name = '';
+    slot.character = null;
+
+    sendOverlayState();
+    liveUpdates.scheduleUpdate();
+  });
+
+  // See docs/decisions.md#zoom-after-navigation
+  view.webContents.on('did-finish-load', () => applyZoom(slotIndex));
+  view.webContents.on('before-input-event', handleHotkey);
+
+  void view.webContents.loadURL(GAME_URL);
+
+  return slot;
+}

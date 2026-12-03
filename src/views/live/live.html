@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src item-icon:">
+<title>Live</title>
+<link rel="stylesheet" href="live.css">
+</head>
+<body>
+  <section id="characters" aria-label="Characters"></section>
+  <div id="filters">
+    <div id="names"></div>
+    <input id="search" type="search" placeholder="Search item or monster" aria-label="Search item or monster">
+    <button id="min-on" title="Show only items worth at least this much each">Min value</button>
+    <input id="min" size="7" aria-label="Minimum value in gp (1000, 10k, 1kk)" title="gp each: 1000, 10k, 1kk">
+    <button id="merge" title="One row per item and character">Merge same items</button>
+    <span id="total"></span>
+  </div>
+  <div id="main">
+  <section id="log" aria-label="Drops">
+    <div class="row head"><span></span><span>Item</span><span>Value</span><span>Dropped from</span><span>Character</span><span>When</span></div>
+    <div id="rows"></div>
+    <div id="none">No drops yet.</div>
+  </section>
+  <aside id="gold" aria-label="Gold"></aside>
+  </div>
+  <script src="live.js"></script>
+</body>
+</html>

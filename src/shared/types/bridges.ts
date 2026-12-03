@@ -1,0 +1,48 @@
+import type { Character } from './character';
+import type { DropAlert, ReportedDrop, StoredDrop } from './drop';
+
+/** The view in front: the overview, the Live tab, or a slot's index. */
+export type FocusedView = 'overview' | 'live' | number;
+
+export interface TileSize {
+  width: number;
+  height: number;
+}
+
+export interface OverlayState {
+  focusedView: FocusedView;
+  slots: { index: number; title: string }[];
+  tile: TileSize;
+}
+
+export interface LiveUpdate {
+  /** The whole history instead of what is new. */
+  full: boolean;
+  drops: StoredDrop[];
+  oldestDropId: number;
+  newIconIds: number[];
+  characters: (Character | null)[];
+}
+
+/** `window.hunteraMultiview` in the game views. */
+export interface GameBridge {
+  character: (character: Character | null) => void;
+  drop: (drop: ReportedDrop) => void;
+  needsIcon: (itemId: number) => Promise<boolean>;
+  icon: (itemId: number, dataUrl: string) => void;
+}
+
+/** `window.live` in the Live tab. */
+export interface LiveBridge {
+  onUpdate: (listener: (update: LiveUpdate) => void) => void;
+  onCharacters: (listener: (characters: (Character | null)[]) => void) => void;
+}
+
+/** `window.multiview` in the overlay. */
+export interface OverlayBridge {
+  focusSlot: (slotIndex: number) => void;
+  showLive: () => void;
+  showOverview: () => void;
+  onAlert: (listener: (alert: DropAlert) => void) => void;
+  onState: (listener: (state: OverlayState) => void) => void;
+}

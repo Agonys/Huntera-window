@@ -3,16 +3,33 @@
   "version": "3.0.0",
   "private": true,
   "description": "Desktop app for huntera.com.br: up to 4 accounts in one window, with UI tweaks built in.",
-  "main": "src/app/main.js",
+  "main": "dist/app/main.js",
   "type": "commonjs",
   "scripts": {
     "start": "pnpm build && electron .",
     "start:only": "electron .",
     "build": "node build.mjs",
-    "dev": "node build.mjs --watch"
+    "dev": "node build.mjs --watch",
+    "test": "pnpm test:unit && pnpm build && pnpm test:smoke",
+    "test:unit": "vitest run",
+    "test:smoke": "node tests/smoke/run.mjs",
+    "typecheck": "tsc",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "check": "pnpm typecheck && pnpm lint && pnpm test"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@stylistic/eslint-plugin": "^6.0.1",
+    "@types/node": "^24.19.4",
     "electron": "^45.5.0",
-    "esbuild": "^0.28.2"
+    "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.1",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
   }
 }
