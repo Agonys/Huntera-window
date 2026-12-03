@@ -8,7 +8,7 @@ export function getPageName(contents: WebContents): string {
   if (contents === live?.webContents) return 'live';
   if (contents === overlay?.webContents) return 'overlay';
 
-  const slotIndex = slots.findIndex(({ view }) => view.webContents === contents);
+  const slot = slots.find(({ view }) => view.webContents === contents);
 
-  return slotIndex === -1 ? 'page' : `slot ${slotIndex + 1}`;
+  return slot ? `slot ${slot.account + 1}` : 'page';
 }

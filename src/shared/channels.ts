@@ -11,6 +11,8 @@ export const CHANNELS = {
   OPEN_SETTINGS: 'open-settings',
   CLOSE_SETTINGS: 'close-settings',
   CHANGE_SETTINGS: 'change-settings',
+  SWAP_PLACES: 'swap-places',
+  SHOW_ACCOUNT_MENU: 'show-account-menu',
   INSTALL_UPDATE: 'install-update',
   OVERLAY_STATE: 'state',
   OVERLAY_ALERT: 'alert',

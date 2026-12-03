@@ -1,5 +1,8 @@
 import { ipcMain, type WebContents } from 'electron';
 import { CHANNELS } from '../../shared/channels';
+import { rememberName } from '../accounts/rememberName';
+import { showAccountMenu } from '../accounts/showAccountMenu';
+import { swapPlaces } from '../accounts/swapPlaces';
 import { confirmUpdate } from '../confirmUpdate';
 import { focusSlot } from '../navigation/focusSlot';
 import { showLive } from '../navigation/showLive';
@@ -34,6 +37,7 @@ function registerGameHandlers(): void {
     if (!slot || typeof name !== 'string') return;
 
     slot.name = toName(name);
+    rememberName(slot.account, slot.name);
     sendOverlayState();
   });
 
@@ -77,6 +81,14 @@ function registerOverlayHandlers(): void {
 
   ipcMain.on(CHANNELS.CHANGE_SETTINGS, (event, change: unknown) => {
     if (isOverlay(event.sender)) void changeSettings(change);
+  });
+
+  ipcMain.on(CHANNELS.SWAP_PLACES, (event, first: unknown, second: unknown) => {
+    if (isOverlay(event.sender)) void swapPlaces(first, second);
+  });
+
+  ipcMain.on(CHANNELS.SHOW_ACCOUNT_MENU, (event, place: unknown) => {
+    if (isOverlay(event.sender)) void showAccountMenu(place);
   });
 
   ipcMain.on(CHANNELS.INSTALL_UPDATE, (event) => {

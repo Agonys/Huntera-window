@@ -1,7 +1,7 @@
 // Electron entry of the smoke test: the real app with the game site faked (no network).
 const fs = require('node:fs');
 const path = require('node:path');
-const { app, session, webContents, BaseWindow, dialog } = require('electron');
+const { app, session, webContents, BaseWindow, Menu, dialog } = require('electron');
 
 const root = path.join(__dirname, '..', '..');
 const { main } = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
@@ -139,6 +139,37 @@ app.whenReady().then(async () => {
     questions = [];
     await press(overlay, '2');
     await record('hotkey closes settings', settingsNow);
+
+    // Accounts and places.
+    const nickOf = (contents) => run(contents, 'document.querySelector(".header-character-name")?.textContent');
+    const placesNow = async () => ({ tiles: await run(overlay, '[...document.querySelectorAll(".tile .label")].map((label) => label.textContent)'), tabs: await run(overlay, 'document.getElementById("tabs").innerText'), views: await Promise.all(games().map(async ({ webContents: contents, getBounds }, index) => [await nickOf(contents), games()[index].getBounds(), games()[index].getVisible()])), questions: questions.splice(0) });
+    let menu = [];
+    const buildMenu = Menu.buildFromTemplate;
+    Menu.buildFromTemplate = (template) => { menu = template; return { popup() {} }; };
+    const menuNow = () => menu.map(({ label, checked }) => [label, checked]);
+    await press(games()[1].webContents, '0');
+    await run(overlay, `{
+      const [first, , third] = document.querySelectorAll('.tile');
+      const dataTransfer = new DataTransfer();
+      for (const [tile, type] of [[first, 'dragstart'], [third, 'dragover'], [third, 'drop'], [first, 'dragend']]) tile.dispatchEvent(new DragEvent(type, { bubbles: true, cancelable: true, dataTransfer }));
+    }`);
+    await record('tiles swapped by dragging', placesNow);
+    await run(overlay, 'document.querySelectorAll(".tile .account")[1].click()');
+    await record('account menu', menuNow);
+    await run(overlay, 'document.getElementById("settings-button").click()');
+    await choose(0);
+    await wait(1500);
+    questions = [];
+    await run(overlay, 'document.querySelector(".close").click()');
+    await run(overlay, 'document.querySelector("#bar .account").click()');
+    await record('account menu in 1x1', async () => [menuNow(), await placesNow()]);
+    answer = 1;
+    menu[1].click();
+    await record('account change cancelled', placesNow);
+    answer = 0;
+    menu[1].click();
+    await record('account changed in 1x1', placesNow, 4000);
+    Menu.buildFromTemplate = buildMenu;
 
     steps.errors = errors;
     fs.writeFileSync(process.env.SMOKE_OUTPUT, JSON.stringify(steps, null, 2));

@@ -8,6 +8,10 @@ them, and never sends input to a view you aren't looking at.
   desktop layout. Clicking a tile opens it; the click never reaches the game.
 - **Settings** (⚙ in the top right corner): the layout, 1×1, 2×1 or 2×2. It is also how many
   game views are open; closing one with a character in game asks first.
+- **Accounts and places:** drag a tile onto another one in the overview to swap them, without a
+  reload. ▾ on a tile (or right-click on a tile or tab) picks which account this place shows; the
+  menu says which accounts are in game, logged in or not logged in. With 1×1 and 2×1 the ▾ is on
+  the tabs too.
 - **Focus:** one view fills the window under the tab bar.
 - **Live:** each slot's character (name, vocation, level, progress, HP, mana, stamina, capacity,
   current hunt or Idle, XP/h (`~` = estimated without premium) and time to level; red when dead or disconnected) and a log of everything the characters

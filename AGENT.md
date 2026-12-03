@@ -85,7 +85,8 @@ pnpm check       # all of the above checks
 | `services/LiveUpdates.ts` | Sends to Live only while it's open: all drops on open, then batches; characters within a frame. |
 | `logging/` | `startLogging`: the session log `logs/recent.log`. Console of every page, crashed or hanging pages, uncaught errors. |
 | `services/LogFile.ts`, `services/logger.ts` | The log file, and how the app writes to it. An unclean end is kept as `logs/crash-*.log` on the next start. |
-| `layout/syncSlots.ts` | Opens and closes slots until they fit the layout setting. |
+| `layout/syncSlots.ts` | Opens, closes and orders slots until they fit the settings. |
+| `accounts/` | Which account (partition) is in which place: `swapPlaces`, `showAccountMenu`, `getAccountStatus`. An account is not a place: `Slot.account` is the partition, the index in `appState.slots` the place. |
 | `settings/`, `services/SettingsStore.ts` | Opening, closing and changing the app's settings; saved in `settings.json` in the data folder. The window is `SettingsModal` in the overlay. A new setting: `AppSettings`, `DEFAULT_SETTINGS`, `sanitizeSettings`, `SettingsModal`. |
 | `services/Updater.ts`, `confirmUpdate.ts` | Downloads new releases (installed app only); asks before it restarts. |
 | `sendOverlayState.ts` | Sends `{ focused, slots, tile }` to the overlay. |

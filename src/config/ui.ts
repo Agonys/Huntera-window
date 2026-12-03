@@ -1,3 +1,5 @@
+import type { AppSettings } from '../shared/types';
+
 export const LAYOUT = {
   TAB_BAR_HEIGHT_PX: 32,
   TILE_GAP_PX: 2,
@@ -10,9 +12,11 @@ export const GRID_LAYOUTS = {
   '2x2': { columns: 2, rows: 2 },
 } as const;
 
-export const DEFAULT_SETTINGS = {
+export const DEFAULT_SETTINGS: AppSettings = {
   layout: '2x2',
-} as const;
+  accounts: [0, 1, 2, 3],
+  accountNames: ['', '', '', ''],
+};
 
 export const APP_COLORS = {
   BACKGROUND: '#1a1b26',

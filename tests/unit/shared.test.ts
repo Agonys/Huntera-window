@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { APP } from '../../src/config/app';
 import { DEFAULT_SETTINGS, GRID_LAYOUTS } from '../../src/config/ui';
 import { sanitizeSettings } from '../../src/app/utils';
+import { getOpenAccounts } from '../../src/app/layout/getOpenAccounts';
 import { getTileSize } from '../../src/app/layout/getTileSize';
 import { formatGold, getTileBounds, parseAmount } from '../../src/shared/utils';
 import { formatClock, formatDuration, formatWeight } from '../../src/views/live/utils';
@@ -55,11 +56,29 @@ describe('settings', () => {
 
   it('keeps only valid settings', () => {
     expect(sanitizeSettings({ layout: '2x1', other: 1 }, DEFAULT_SETTINGS)).toEqual({
+      ...DEFAULT_SETTINGS,
       layout: '2x1',
     });
 
     expect(sanitizeSettings({ layout: '3x3' }, DEFAULT_SETTINGS)).toEqual(DEFAULT_SETTINGS);
     expect(sanitizeSettings({ layout: 'toString' }, DEFAULT_SETTINGS)).toEqual(DEFAULT_SETTINGS);
     expect(sanitizeSettings(null, DEFAULT_SETTINGS)).toEqual(DEFAULT_SETTINGS);
+  });
+
+  it('keeps every account exactly once', () => {
+    const getAccounts = (accounts: unknown): number[] =>
+      sanitizeSettings({ accounts }, DEFAULT_SETTINGS).accounts;
+
+    expect(getAccounts([3, 1, 0, 2])).toEqual([3, 1, 0, 2]);
+    expect(getAccounts([0, 0, 1, 2])).toEqual([0, 1, 2, 3]);
+    expect(getAccounts([0, 1])).toEqual([0, 1, 2, 3]);
+    expect(getAccounts([0, 1, 2, 3, 4])).toEqual([0, 1, 2, 3]);
+  });
+
+  it('opens the accounts of the first places', () => {
+    const accounts = [2, 0, 1, 3];
+
+    expect(getOpenAccounts({ ...DEFAULT_SETTINGS, accounts, layout: '1x1' })).toEqual([2]);
+    expect(getOpenAccounts({ ...DEFAULT_SETTINGS, accounts, layout: '2x1' })).toEqual([2, 0]);
   });
 });

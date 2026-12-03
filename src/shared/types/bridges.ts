@@ -52,6 +52,8 @@ export interface OverlayBridge {
   openSettings: () => void;
   closeSettings: () => void;
   changeSettings: (change: Partial<AppSettings>) => void;
+  swapPlaces: (first: number, second: number) => void;
+  showAccountMenu: (place: number) => void;
   installUpdate: () => void;
   onAlert: (listener: (alert: DropAlert) => void) => void;
   onState: (listener: (state: OverlayState) => void) => void;

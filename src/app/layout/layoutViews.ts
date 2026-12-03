@@ -30,14 +30,15 @@ export function layoutViews(): void {
   if (isLive) live.setBounds(focusedBounds);
 
   // See docs/decisions/app/hidden-views-keep-their-overview-size.md
-  slots.forEach(({ view }, slotIndex) => {
+  slots.forEach((slot, slotIndex) => {
+    const { view } = slot;
     const isFocused = slotIndex === focusedView;
 
     view.setBounds(isFocused ? focusedBounds : getTileBounds(slotIndex, tile, grid.columns));
     view.setVisible(isFocused || isOverview);
     view.webContents.setAudioMuted(!isFocused);
 
-    applyZoom(slotIndex);
+    applyZoom(slot);
   });
 
   overlay.setBounds({

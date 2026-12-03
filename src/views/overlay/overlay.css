@@ -263,3 +263,31 @@ body.live #ticker {
   background: currentColor;
   opacity: 0.55;
 }
+
+/* Accounts and places. */
+#bar .account {
+  width: 20px;
+  margin-left: -4px;
+  padding: 0;
+}
+.tile .account {
+  margin: -2px -4px -2px 6px;
+  padding: 2px 6px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+.tile .account:hover {
+  color: var(--text);
+  background: var(--border);
+}
+.tile.dragged {
+  background: rgba(0, 0, 0, 0.45);
+}
+.tile.drop-target {
+  border-color: var(--gold);
+  background: rgba(224, 175, 104, 0.12);
+}

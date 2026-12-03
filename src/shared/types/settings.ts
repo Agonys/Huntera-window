@@ -5,6 +5,10 @@ export type GridLayout = keyof typeof GRID_LAYOUTS;
 
 export interface AppSettings {
   layout: GridLayout;
+  /** Which account is in which place: every account once. */
+  accounts: number[];
+  /** The last character name of each account; empty when unknown. */
+  accountNames: string[];
 }
 
 export interface Grid {

@@ -1,9 +1,17 @@
 import { createNode } from '../../shared/dom';
 import type { OverlayState } from '../../shared/types';
 import { getTileBounds } from '../../shared/utils';
+import { addAccountMenu } from './addAccountMenu';
+import { createAccountButton } from './createAccountButton';
+import { isDragging, makeSwappable } from './makeSwappable';
 import { getElement } from '../utils';
 
 const grid = getElement('grid');
+let latestState: OverlayState | null = null;
+
+function renderLatest(): void {
+  if (latestState) renderTiles(latestState);
+}
 
 // Which corner the label goes to, see overlay.css.
 function getPositionClasses(slotIndex: number, columns: number): string {
@@ -23,12 +31,16 @@ function createTile(slot: OverlayState['slots'][number], state: OverlayState): H
 
   const label = createNode('div', {
     className: 'label',
-    children: [createNode('b', { text: String(slotNumber) }), slot.title],
+    children: [
+      createNode('b', { text: String(slotNumber) }),
+      slot.title,
+      createAccountButton(slot.index),
+    ],
   });
 
   const tile = createNode('div', {
     className: `tile ${getPositionClasses(slot.index, columns)}`,
-    title: `Play slot ${slotNumber} (Ctrl+${slotNumber})`,
+    title: `Play slot ${slotNumber} (Ctrl+${slotNumber}) · drag to swap places`,
     children: [label],
   });
 
@@ -41,9 +53,17 @@ function createTile(slot: OverlayState['slots'][number], state: OverlayState): H
 
   tile.addEventListener('click', () => window.multiview.focusSlot(slot.index));
 
+  addAccountMenu(tile, slot.index);
+  makeSwappable(tile, slot.index, renderLatest);
+
   return tile;
 }
 
 export function renderTiles(state: OverlayState): void {
+  latestState = state;
+
+  // See docs/decisions/app/accounts-and-places.md
+  if (isDragging()) return;
+
   grid.replaceChildren(...state.slots.map((slot) => createTile(slot, state)));
 }

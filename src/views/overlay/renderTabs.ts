@@ -1,17 +1,21 @@
 import { createNode } from '../../shared/dom';
 import type { OverlayState } from '../../shared/types';
+import { addAccountMenu } from './addAccountMenu';
+import { createAccountButton } from './createAccountButton';
 import { getElement } from '../utils';
 
 interface TabOptions {
   text: string;
   title: string;
   isActive: boolean;
+  /** Slots only: for the account menu. */
+  place?: number;
   onClick: () => void;
 }
 
 const tabs = getElement('tabs');
 
-function createTab({ text, title, isActive, onClick }: TabOptions): HTMLElement {
+function createTab({ text, title, isActive, place, onClick }: TabOptions): HTMLElement {
   const tab = createNode('button', {
     className: isActive ? 'active' : '',
     text,
@@ -20,6 +24,8 @@ function createTab({ text, title, isActive, onClick }: TabOptions): HTMLElement 
 
   tab.addEventListener('click', onClick);
 
+  if (place !== undefined) addAccountMenu(tab, place);
+
   return tab;
 }
 
@@ -27,7 +33,7 @@ function createSeparator(): HTMLElement {
   return createNode('span', { className: 'sep' });
 }
 
-export function renderTabs({ focusedView, slots }: OverlayState): void {
+export function renderTabs({ focusedView, slots, settings }: OverlayState): void {
   const overviewTab = createTab({
     text: '◱ Overview',
     title: 'Back to the overview (Ctrl+0)',
@@ -35,14 +41,19 @@ export function renderTabs({ focusedView, slots }: OverlayState): void {
     onClick: () => window.multiview.showOverview(),
   });
 
-  const slotTabs = slots.map(({ index, title }) =>
-    createTab({
+  const hasHiddenAccounts = slots.length < settings.accounts.length;
+
+  const slotTabs = slots.flatMap(({ index, title }) => {
+    const tab = createTab({
       text: `${index + 1} · ${title}`,
-      title: `Ctrl+${index + 1}`,
+      title: `Ctrl+${index + 1} · right-click to change the account`,
+      place: index,
       isActive: focusedView === index,
       onClick: () => window.multiview.focusSlot(index),
-    }),
-  );
+    });
+
+    return hasHiddenAccounts ? [tab, createAccountButton(index)] : [tab];
+  });
 
   const liveTab = createTab({
     text: '● Live',
