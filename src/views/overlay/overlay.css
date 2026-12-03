@@ -79,13 +79,14 @@ body.overview #grid {
 #bar {
   position: relative;
   display: grid;
-  height: 32px;
+  height: 40px;
   box-sizing: border-box;
   align-items: center;
   gap: 12px;
   /* alert centred while there's room, otherwise right after the tabs */
   grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(0, 1fr) auto;
   padding: 0 8px;
+  font-size: 14px;
   background: var(--bg);
   border-bottom: 1px solid var(--border);
 }
@@ -96,7 +97,7 @@ body.overview #grid {
 }
 #ticker {
   grid-column: 2;
-  padding: 1px 12px;
+  padding: 4px 12px;
   border-radius: 4px;
   border: 1px solid var(--price);
   background: color-mix(in srgb, var(--price) 14%, transparent);
@@ -114,8 +115,8 @@ body.live #ticker {
   display: none;
 }
 #bar button {
-  height: 24px;
-  padding: 0 10px;
+  height: 30px;
+  padding: 0 12px;
   border-radius: 4px;
   border: 1px solid var(--border);
   background: #24283b;
@@ -137,7 +138,7 @@ body.live #ticker {
 }
 #bar .sep {
   width: 1px;
-  height: 18px;
+  height: 22px;
   background: var(--border);
   margin: 0 4px;
 }
@@ -147,7 +148,7 @@ body.live #ticker {
   overflow: hidden;
   text-overflow: ellipsis;
   color: #565f89;
-  font-size: 12px;
+  font-size: 13px;
   white-space: nowrap;
 }
 
@@ -167,9 +168,9 @@ body.live #ticker {
 #bar #settings-button {
   grid-column: 4;
   grid-row: 1;
-  width: 24px;
+  width: 30px;
   padding: 0;
-  font-size: 15px;
+  font-size: 18px;
   line-height: 1;
 }
 
@@ -271,7 +272,7 @@ body.live #ticker {
   gap: 2px;
 }
 #bar .account {
-  width: 20px;
+  width: 24px;
   padding: 0;
 }
 .tile .account {
