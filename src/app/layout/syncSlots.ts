@@ -28,13 +28,15 @@ function closeSlots(slotCount: number): void {
   }
 }
 
-function fixFocusedView(slotCount: number): void {
+function fixFocusedView(slotCount: number, wasSingle: boolean): void {
   const { focusedView } = appState;
   const isSingle = slotCount === 1;
-  const isClosed = typeof focusedView === 'number' && focusedView >= slotCount;
+  const isSlot = typeof focusedView === 'number';
+  const isClosed = isSlot && focusedView >= slotCount;
+  const hasOverviewAgain = isSlot && wasSingle;
 
   if (isSingle && focusedView !== 'live') appState.focusedView = FIRST_SLOT;
-  else if (isClosed) appState.focusedView = 'overview';
+  else if (isClosed || hasOverviewAgain) appState.focusedView = 'overview';
 }
 
 /**
@@ -44,10 +46,11 @@ function fixFocusedView(slotCount: number): void {
  */
 export function syncSlots(): void {
   const slotCount = getSlotCount(settings.values.layout);
+  const wasSingle = appState.slots.length === 1;
 
   closeSlots(slotCount);
   openSlots(slotCount);
-  fixFocusedView(slotCount);
+  fixFocusedView(slotCount, wasSingle);
 
   layoutViews();
   liveUpdates.scheduleUpdate();

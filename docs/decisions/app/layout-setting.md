@@ -8,3 +8,5 @@ With one slot there is no overview: it would show the same view, only without th
 
 The settings window is part of the overlay, the only page above the game views. While it is open
 the overlay covers the whole app, so nothing reaches the game.
+
+Leaving 1×1 for a bigger layout goes back to the overview (Live stays open).

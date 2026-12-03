@@ -130,6 +130,13 @@ app.whenReady().then(async () => {
     await run(overlay, 'document.getElementById("settings-button").click()');
     await choose(2);
     await record('layout 2x2 again', settingsNow, 4000);
+    await choose(0);
+    await wait(1000);
+    await choose(1);
+    await record('overview again after 1x1', () => run(overlay, 'document.body.className + document.querySelectorAll(".tile").length'), 1500);
+    await choose(2);
+    await wait(4000);
+    questions = [];
     await press(overlay, '2');
     await record('hotkey closes settings', settingsNow);
 
