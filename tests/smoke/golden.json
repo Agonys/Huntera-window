@@ -73,13 +73,8 @@
   "game": {
     "api": [
       "auctionPrice",
-      "gameState",
-      "onMessage",
       "priceRules",
-      "send",
-      "socketService",
-      "testDropAlert",
-      "ws"
+      "testDropAlert"
     ],
     "rules": [
       "#nav-store .nav-chase { display: none !important; }",

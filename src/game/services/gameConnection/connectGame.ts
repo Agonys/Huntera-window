@@ -17,27 +17,6 @@ function searchGameCode(): void {
   void findItemIcon();
 }
 
-function exposeApi(gameState: GameState): void {
-  const { socket } = gameState;
-
-  Object.assign(api, {
-    gameState,
-    socketService: socket,
-    send: (message: unknown) => socket.send(message),
-    onMessage: (listener: Parameters<typeof socket.messages$.subscribe>[0]) => {
-      const subscription = socket.messages$.subscribe(listener);
-
-      return () => subscription.unsubscribe();
-    },
-  });
-
-  Object.defineProperty(api, 'ws', {
-    configurable: true,
-    enumerable: true,
-    get: () => socket.socket ?? null,
-  });
-}
-
 function notifyReady(gameState: GameState): void {
   for (const listener of game.readyListeners.splice(0)) {
     try {
@@ -54,7 +33,6 @@ function handleInstance(gameState: GameState): void {
   game.state = gameState;
 
   searchGameCode();
-  exposeApi(gameState);
   notifyReady(gameState);
 }
 

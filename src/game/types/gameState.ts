@@ -63,17 +63,11 @@ export interface ReportItem {
   value: number;
 }
 
-export interface Subscription {
-  unsubscribe: () => void;
-}
-
 export interface GameSocket {
-  socket?: WebSocket | null;
-  send: (message: unknown) => void;
   status?: () => string;
   playerName?: () => string | null;
   messages$: {
-    subscribe: (listener: (message: GameMessage | undefined) => void) => Subscription;
+    subscribe: (listener: (message: GameMessage | undefined) => void) => unknown;
   };
 }
 

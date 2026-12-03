@@ -113,7 +113,7 @@ hand-built `innerHTML`): **scan → enhance once (mark it) → sync again**.
 | `services/logger`, `services/storage` | `[huntera-tm]` console output, as text, so it ends up in the session log; guarded localStorage with the `tm-huntera-` prefix. |
 | `services/addStyles` | Adds CSS to our one `<style>`. |
 | `services/domObserver` | One shared MutationObserver on `<body>`: `onChange` (at once, with the records, before paint) and `onChangedFrame` (once per animation frame). **Guard every write a listener makes.** |
-| `services/gameConnection/` | `game.state` (live GameState), `game.onReady`, `game.auctionPrice`, `game.drawItemIcon`, `api` (= `window.huntera`: `gameState`, `socketService`, `ws`, `send`, `onMessage`, `priceRules`, `testDropAlert`). Found by shape. |
+| `services/gameConnection/` | `game.state` (live GameState), `game.onReady`, `game.auctionPrice`, `game.drawItemIcon`, `api` (= `window.huntera`: `auctionPrice`, `priceRules`, `testDropAlert`). Found by shape. |
 | `services/priceRules` | `priceState` (rules, alert settings, window), shared by price highlights and drop alerts. |
 | `services/lootDrops` | `onDrop(item, count, 'looted' \| 'session')` for every hunt drop. |
 | `services/DropSource` | Which monster a drop came from. |
@@ -143,12 +143,12 @@ hand-built `innerHTML`): **scan → enhance once (mark it) → sync again**.
 | `TradeWindowSize` | Bigger trade window. | CSS only, not `!important`, so the phone layout still wins. |
 | `MultiviewFeed` | Reports characters, drops and item icons to the Live tab. | `CharacterReader` reads, `CharacterReporter` sends on change, `IconReporter` sends each icon once. |
 
-## Useful game internals (GameState = `huntera.gameState`)
+## Useful game internals (GameState = `game.state`)
 
 - Signals (call them to read): `inventory()` → `{slots, satchel, equipment, gold}`, `shop()`, `npcSellPrices()` (Map itemId → gp), `analyzerValues()` (Map itemId → `{mode: 'npc'|'auction'|'custom', value?}`; unset means npc), `quickSellItemIds()`, `dispatchRoutes()`, `autoLootDisabledItemIds()`, `huntReport()`, `marketItems()`.
 - Loot messages (on `gs.socket.messages$`): `loot-drop {item}`, `loot-add {item}` / `loot-remove {uid}` / `loot-update {slots}` (Session Loot, signal `gs.loot()`), `hunt-analyzer-update` (session totals of items you took).
 - Methods: `configureQuickSellItem(id, enabled, dest)`, `setAnalyzerValue(id, mode, value)`.
-- `gs.socket.send({type, …})` takes plain objects and handles the binary encoding. Server messages are handled in `GameState.dispatch(msg)`.
+- Server messages are handled in `GameState.dispatch(msg)`.
 - To find how something works, fetch the loaded chunks and grep them in the page: `fetch(url).then(r => r.text())` over `performance.getEntriesByType('resource')`.
 
 ## Testing
