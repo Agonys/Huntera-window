@@ -7,7 +7,6 @@ export { HuntReportColumnsController } from './HuntReportColumns/HuntReportColum
 export { HuntReportItemTilesController } from './HuntReportItemTiles/HuntReportItemTilesController';
 export { MultiviewFeedController } from './MultiviewFeed/MultiviewFeedController';
 export { PriceHighlightsController } from './PriceHighlights/PriceHighlightsController';
-export { ShopSellAllController } from './ShopSellAll/ShopSellAllController';
 export { TopBarController } from './TopBar/TopBarController';
 export { TradeWindowSizeController } from './TradeWindowSize/TradeWindowSizeController';
 export { TwitchBlockerController } from './TwitchBlocker/TwitchBlockerController';

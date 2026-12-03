@@ -8,10 +8,6 @@ export interface GameItem {
   count: number;
   name: string;
   weight?: number;
-  sellLocked?: boolean;
-  bound?: boolean;
-  imbuements?: unknown;
-  tier?: number;
 }
 
 export interface Inventory {
@@ -19,10 +15,6 @@ export interface Inventory {
   slots?: (GameItem | null)[];
   satchel?: (GameItem | null)[];
   equipment?: Record<string, GameItem | null>;
-}
-
-export interface Shop {
-  offers: { itemId: number; sellPrice: number | null }[];
 }
 
 export interface AnalyzerValue {
@@ -91,7 +83,6 @@ export type DispatchRoute = 'sell' | 'depot' | 'guild';
 export interface GameState {
   socket: GameSocket;
   inventory?: () => Inventory | null;
-  shop?: () => Shop | null;
   loot?: () => (GameItem | null)[];
   huntReport?: () => { report?: { loot?: ReportItem[]; supplies?: ReportItem[] } } | null;
   analyzerValues?: () => Map<number, AnalyzerValue>;
@@ -114,5 +105,4 @@ export interface GameState {
   inRaid?: () => boolean;
   death?: () => unknown;
   configureQuickSellItem: (itemId: number, enabled: boolean, route?: DispatchRoute) => void;
-  sellShopItem: (itemId: number, amount: number) => void;
 }

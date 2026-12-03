@@ -11,7 +11,7 @@ TypeScript, bundled by esbuild.
   - **minor** (`4.0.0 → 4.1.0`): a new feature.
   - **patch** (`4.0.0 → 4.0.1`): a tweak or fix to an existing feature.
   - **major** (`3.x → 4.0.0`): big restructures only.
-- Display aid only: never send input to a view the user isn't looking at, no automation, and never more than 4 slots (the game's per-person limit).
+- Display aid only: never send input to a view the user isn't looking at, no automation (the game prohibits it: one click of the user is at most one game action), and never more than 4 slots (the game's per-person limit).
 - Keep the data folder (`huntera-multiview`) and the package name: changing either logs out every slot. Keep the `tm-huntera-*` storage keys too, or settings are lost.
 - Don't build or start the app while the user plays in it. Test in a copy or a git worktree.
 - The user's game views are live. Don't reload them, and don't leave game settings changed (dispatch routes, analyzer values, …). If a test changes something, restore it.
@@ -113,7 +113,7 @@ hand-built `innerHTML`): **scan → enhance once (mark it) → sync again**.
 | `services/logger`, `services/storage` | `[huntera-tm]` console output, as text, so it ends up in the session log; guarded localStorage with the `tm-huntera-` prefix. |
 | `services/addStyles` | Adds CSS to our one `<style>`. |
 | `services/domObserver` | One shared MutationObserver on `<body>`: `onChange` (at once, with the records, before paint) and `onChangedFrame` (once per animation frame). **Guard every write a listener makes.** |
-| `services/gameConnection/` | `game.state` (live GameState), `game.onReady`, `game.auctionPrice`, `game.drawItemIcon`, `api` (= `window.huntera`: `gameState`, `socketService`, `ws`, `send`, `onMessage`, `sellAll`, `priceRules`, `testDropAlert`). Found by shape. |
+| `services/gameConnection/` | `game.state` (live GameState), `game.onReady`, `game.auctionPrice`, `game.drawItemIcon`, `api` (= `window.huntera`: `gameState`, `socketService`, `ws`, `send`, `onMessage`, `priceRules`, `testDropAlert`). Found by shape. |
 | `services/priceRules` | `priceState` (rules, alert settings, window), shared by price highlights and drop alerts. |
 | `services/lootDrops` | `onDrop(item, count, 'looted' \| 'session')` for every hunt drop. |
 | `services/DropSource` | Which monster a drop came from. |
@@ -132,7 +132,6 @@ hand-built `innerHTML`): **scan → enhance once (mark it) → sync again**.
 |---|---|---|
 | `CollapsibleWindows` | Collapse button (▁/▢) on Chat, Hunt Analyzer, Session Loot and Twitch; double-clicking the header too. | `.tm-collapsed` hides everything but the header. Saved. |
 | `DispatchMiddleClick` | Middle-clicking an inventory item toggles Dispatch between Sell and Don't dispatch. | `configureQuickSellItem`, with a toast. |
-| `ShopSellAll` | "Sell all (N gp)" in the City Shop, also `huntera.sellAll()`. | Backpack items the shop buys, without locked, bound, imbued and tiered ones. Asks first. |
 | `TwitchBlocker` | The Twitch player doesn't open by itself. | Closes the window unless you just clicked a Twitch button. |
 | `AdventuresScroll` | Adventures keeps each list's scroll position. | Saved per view; restored a few times after an open. |
 | `TopBar` | "NPC Shop" and "Auction" buttons; logo, coins, Discord, Twitch and Float hidden (Options → Tweaks). | Relabels `#nav-store` and clones it; `TradeTabOpener` picks the tab. |
@@ -148,7 +147,7 @@ hand-built `innerHTML`): **scan → enhance once (mark it) → sync again**.
 
 - Signals (call them to read): `inventory()` → `{slots, satchel, equipment, gold}`, `shop()`, `npcSellPrices()` (Map itemId → gp), `analyzerValues()` (Map itemId → `{mode: 'npc'|'auction'|'custom', value?}`; unset means npc), `quickSellItemIds()`, `dispatchRoutes()`, `autoLootDisabledItemIds()`, `huntReport()`, `marketItems()`.
 - Loot messages (on `gs.socket.messages$`): `loot-drop {item}`, `loot-add {item}` / `loot-remove {uid}` / `loot-update {slots}` (Session Loot, signal `gs.loot()`), `hunt-analyzer-update` (session totals of items you took).
-- Methods: `configureQuickSellItem(id, enabled, dest)`, `sellShopItem(id, amount)`, `setAnalyzerValue(id, mode, value)`.
+- Methods: `configureQuickSellItem(id, enabled, dest)`, `setAnalyzerValue(id, mode, value)`.
 - `gs.socket.send({type, …})` takes plain objects and handles the binary encoding. Server messages are handled in `GameState.dispatch(msg)`.
 - To find how something works, fetch the loaded chunks and grep them in the page: `fetch(url).then(r => r.text())` over `performance.getEntriesByType('resource')`.
 

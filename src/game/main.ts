@@ -9,7 +9,6 @@ import {
   HuntReportItemTilesController,
   MultiviewFeedController,
   PriceHighlightsController,
-  ShopSellAllController,
   TopBarController,
   TradeWindowSizeController,
   TwitchBlockerController,
@@ -27,7 +26,6 @@ function start(): void {
   registry.loadAll([
     new CollapsibleWindowsController(),
     new DispatchMiddleClickController(),
-    new ShopSellAllController(),
     new TwitchBlockerController(),
     new AdventuresScrollController(),
     new TopBarController(),

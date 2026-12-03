@@ -33,7 +33,6 @@ export class GameState {
   }
   dispatch() {}
   configureQuickSellItem(...args) { calls.push(['configureQuickSellItem', ...args]); }
-  sellShopItem(...args) { calls.push(['sellShopItem', ...args]); }
   inventory() { return { gold: state.gold, slots: [items.sword, items.potion, null, items.helmet], satchel: [items.gem], equipment: { head: items.amulet } }; }
   shop() { return { offers: [{ itemId: 100, sellPrice: 4000 }, { itemId: 266, sellPrice: 5 }, { itemId: 300, sellPrice: 290 }, { itemId: 999, sellPrice: null }] }; }
   npcSellPrices() { return new Map([[100, 4000], [200, 250], [266, 5], [300, 290]]); }

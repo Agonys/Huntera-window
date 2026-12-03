@@ -10,7 +10,6 @@ export interface HunteraApi {
   send?: (message: unknown) => void;
   onMessage?: (listener: (message: GameMessage | undefined) => void) => () => void;
   auctionPrice?: (itemId: number) => number | undefined;
-  sellAll?: (options?: { confirmFirst?: boolean }) => Promise<void>;
   priceRules?: PriceRule[];
   testDropAlert?: () => void;
 }

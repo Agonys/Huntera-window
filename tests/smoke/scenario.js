@@ -38,12 +38,6 @@ for (const selector of ['[data-pack="0"]', '[data-pack="1"]', '[data-equip="head
 }
 await record('dispatch', () => ({ calls: fake.calls.splice(0), toasts: [...document.body.children].filter((e) => e.style.zIndex === '999999').map((e) => e.textContent) }), 50);
 
-// Sell all.
-await window.huntera.sellAll({ confirmFirst: false });
-await record('sell all', () => fake.calls.splice(0));
-find('.shop-window .tab.active').classList.remove('active');
-await record('sell all hidden off the Sell tab', () => html('.shop-window'));
-
 // Trade window.
 find('#nav-store').addEventListener('click', () => { find('.trade-window').hidden = false; });
 for (const tab of document.querySelectorAll('.trade-tab')) {
