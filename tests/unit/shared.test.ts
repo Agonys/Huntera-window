@@ -41,9 +41,9 @@ describe('tiles', () => {
   it('splits the window below the tab bar into four', () => {
     const tile = getTileSize(1600, 900, GRID_LAYOUTS['2x2']);
 
-    expect(tile).toEqual({ width: 799, height: 433 });
-    expect(getTileBounds(0, tile, 2)).toEqual({ x: 0, y: 32, ...tile });
-    expect(getTileBounds(3, tile, 2)).toEqual({ x: 801, y: 467, ...tile });
+    expect(tile).toEqual({ width: 798, height: 428 });
+    expect(getTileBounds(0, tile, 2)).toEqual({ x: 0, y: 40, ...tile });
+    expect(getTileBounds(3, tile, 2)).toEqual({ x: 802, y: 472, ...tile });
   });
 });
 

@@ -4,9 +4,9 @@
       {
         "bounds": {
           "x": 0,
-          "y": 32,
-          "width": 799,
-          "height": 433
+          "y": 40,
+          "width": 798,
+          "height": 428
         },
         "visible": true,
         "zoom": 0.5,
@@ -14,10 +14,10 @@
       },
       {
         "bounds": {
-          "x": 801,
-          "y": 32,
-          "width": 799,
-          "height": 433
+          "x": 802,
+          "y": 40,
+          "width": 798,
+          "height": 428
         },
         "visible": true,
         "zoom": 0.5,
@@ -26,9 +26,9 @@
       {
         "bounds": {
           "x": 0,
-          "y": 467,
-          "width": 799,
-          "height": 433
+          "y": 472,
+          "width": 798,
+          "height": 428
         },
         "visible": true,
         "zoom": 0.5,
@@ -36,10 +36,10 @@
       },
       {
         "bounds": {
-          "x": 801,
-          "y": 467,
-          "width": 799,
-          "height": 433
+          "x": 802,
+          "y": 472,
+          "width": 798,
+          "height": 428
         },
         "visible": true,
         "zoom": 0.5,
@@ -68,7 +68,7 @@
         "muted": false
       }
     ],
-    "overlay": "<body class=\"overview\">\n  <div id=\"grid\"><div class=\"tile left top\" title=\"Play slot 1 (Ctrl+1) · drag to swap places\" draggable=\"true\" style=\"left: 0px; top: 32px; width: 799px; height: 433px;\"><div class=\"label\" title=\"Change the account · drag to swap places\"><b>1</b>Huntera - Player1<button type=\"button\" aria-label=\"Change the account of slot 1\" class=\"account\" title=\"Change the account\">▾</button></div></div><div class=\"tile right top\" title=\"Play slot 2 (Ctrl+2) · drag to swap places\" draggable=\"true\" style=\"left: 801px; top: 32px; width: 799px; height: 433px;\"><div class=\"label\" title=\"Change the account · drag to swap places\"><b>2</b>Huntera - Player2<button type=\"button\" aria-label=\"Change the account of slot 2\" class=\"account\" title=\"Change the account\">▾</button></div></div><div class=\"tile left bottom\" title=\"Play slot 3 (Ctrl+3) · drag to swap places\" draggable=\"true\" style=\"left: 0px; top: 467px; width: 799px; height: 433px;\"><div class=\"label\" title=\"Change the account · drag to swap places\"><b>3</b>Huntera - Player3<button type=\"button\" aria-label=\"Change the account of slot 3\" class=\"account\" title=\"Change the account\">▾</button></div></div><div class=\"tile right bottom\" title=\"Play slot 4 (Ctrl+4) · drag to swap places\" draggable=\"true\" style=\"left: 801px; top: 467px; width: 799px; height: 433px;\"><div class=\"label\" title=\"Change the account · drag to swap places\"><b>4</b>Huntera - Player4<button type=\"button\" aria-label=\"Change the account of slot 4\" class=\"account\" title=\"Change the account\">▾</button></div></div></div>\n  <div id=\"bar\">\n    <div id=\"tabs\"><button class=\"active\" title=\"Back to the overview (Ctrl+0)\">◱ Overview</button><span class=\"sep\"></span><button title=\"Ctrl+1 · right-click to change the account\">1 · Huntera - Player1</button><button title=\"Ctrl+2 · right-click to change the account\">2 · Huntera - Player2</button><button title=\"Ctrl+3 · right-click to change the account\">3 · Huntera - Player3</button><button title=\"Ctrl+4 · right-click to change the account\">4 · Huntera - Player4</button><span class=\"sep\"></span><button title=\"Characters and drops of all slots (Ctrl+5)\">● Live</button></div>\n    <div id=\"ticker\" aria-live=\"polite\" hidden=\"\"></div>\n    <span class=\"hint\">Ctrl+1…4 slot · Ctrl+5 live · Ctrl+0 overview</span>\n    <button id=\"settings-button\" type=\"button\" title=\"Settings\" aria-label=\"Settings\">⚙</button>\n  </div>\n  <script src=\"overlay.js\"></script><div class=\"backdrop\" hidden=\"\"><section role=\"dialog\" aria-modal=\"true\" aria-label=\"Settings\" class=\"settings\"><header><h1>Settings</h1><button type=\"button\" aria-label=\"Close settings\" class=\"close\" title=\"Close (Esc)\">×</button></header><div class=\"setting\"><h2>Layout</h2><p>How many game views are open.</p><div role=\"group\" aria-label=\"Layout\" class=\"choices\"><button type=\"button\" class=\"choice\" title=\"One slot\" aria-pressed=\"false\"><span class=\"preview\" style=\"grid-template-columns: repeat(1, 1fr);\"><i></i></span>1 × 1</button><button type=\"button\" class=\"choice\" title=\"Two slots, side by side\" aria-pressed=\"false\"><span class=\"preview\" style=\"grid-template-columns: repeat(2, 1fr);\"><i></i><i></i></span>2 × 1</button><button type=\"button\" class=\"choice active\" title=\"Four slots\" aria-pressed=\"true\"><span class=\"preview\" style=\"grid-template-columns: repeat(2, 1fr);\"><i></i><i></i><i></i><i></i></span>2 × 2</button></div></div></section></div>\n\n\n</body>"
+    "overlay": "<body class=\"overview\">\n  <div id=\"grid\"><div class=\"tile left top\" title=\"Play slot 1 (Ctrl+1) · drag to swap places\" draggable=\"true\" style=\"left: 0px; top: 40px; width: 798px; height: 428px;\"><div class=\"label\" title=\"Change the account · drag to swap places\"><b>1</b>Huntera - Player1<button type=\"button\" aria-label=\"Change the account of slot 1\" class=\"account\" title=\"Change the account\">▾</button></div></div><div class=\"tile right top\" title=\"Play slot 2 (Ctrl+2) · drag to swap places\" draggable=\"true\" style=\"left: 802px; top: 40px; width: 798px; height: 428px;\"><div class=\"label\" title=\"Change the account · drag to swap places\"><b>2</b>Huntera - Player2<button type=\"button\" aria-label=\"Change the account of slot 2\" class=\"account\" title=\"Change the account\">▾</button></div></div><div class=\"tile left bottom\" title=\"Play slot 3 (Ctrl+3) · drag to swap places\" draggable=\"true\" style=\"left: 0px; top: 472px; width: 798px; height: 428px;\"><div class=\"label\" title=\"Change the account · drag to swap places\"><b>3</b>Huntera - Player3<button type=\"button\" aria-label=\"Change the account of slot 3\" class=\"account\" title=\"Change the account\">▾</button></div></div><div class=\"tile right bottom\" title=\"Play slot 4 (Ctrl+4) · drag to swap places\" draggable=\"true\" style=\"left: 802px; top: 472px; width: 798px; height: 428px;\"><div class=\"label\" title=\"Change the account · drag to swap places\"><b>4</b>Huntera - Player4<button type=\"button\" aria-label=\"Change the account of slot 4\" class=\"account\" title=\"Change the account\">▾</button></div></div></div>\n  <div id=\"bar\">\n    <div id=\"tabs\"><button class=\"active\" title=\"Back to the overview (Ctrl+0)\">◱ Overview</button><span class=\"sep\"></span><button title=\"Ctrl+1 · right-click to change the account\">1 · Huntera - Player1</button><button title=\"Ctrl+2 · right-click to change the account\">2 · Huntera - Player2</button><button title=\"Ctrl+3 · right-click to change the account\">3 · Huntera - Player3</button><button title=\"Ctrl+4 · right-click to change the account\">4 · Huntera - Player4</button><span class=\"sep\"></span><button title=\"Characters and drops of all slots (Ctrl+5)\">● Live</button></div>\n    <div id=\"ticker\" aria-live=\"polite\" hidden=\"\"></div>\n    <span class=\"hint\">Ctrl+1…4 slot · Ctrl+5 live · Ctrl+0 overview</span>\n    <button id=\"settings-button\" type=\"button\" title=\"Settings\" aria-label=\"Settings\">⚙</button>\n  </div>\n  <script src=\"overlay.js\"></script><div class=\"backdrop\" hidden=\"\"><section role=\"dialog\" aria-modal=\"true\" aria-label=\"Settings\" class=\"settings\"><header><h1>Settings</h1><button type=\"button\" aria-label=\"Close settings\" class=\"close\" title=\"Close (Esc)\">×</button></header><div class=\"setting\"><h2>Layout</h2><p>How many game views are open.</p><div role=\"group\" aria-label=\"Layout\" class=\"choices\"><button type=\"button\" class=\"choice\" title=\"One slot\" aria-pressed=\"false\"><span class=\"preview\" style=\"grid-template-columns: repeat(1, 1fr);\"><i></i></span>1 × 1</button><button type=\"button\" class=\"choice\" title=\"Two slots, side by side\" aria-pressed=\"false\"><span class=\"preview\" style=\"grid-template-columns: repeat(2, 1fr);\"><i></i><i></i></span>2 × 1</button><button type=\"button\" class=\"choice active\" title=\"Four slots\" aria-pressed=\"true\"><span class=\"preview\" style=\"grid-template-columns: repeat(2, 1fr);\"><i></i><i></i><i></i><i></i></span>2 × 2</button></div></div></section></div>\n\n\n</body>"
   },
   "game": {
     "api": [
@@ -317,9 +317,9 @@
       {
         "bounds": {
           "x": 0,
-          "y": 32,
-          "width": 799,
-          "height": 433
+          "y": 40,
+          "width": 798,
+          "height": 428
         },
         "visible": false,
         "zoom": 0.5,
@@ -328,9 +328,9 @@
       {
         "bounds": {
           "x": 0,
-          "y": 32,
+          "y": 40,
           "width": 1600,
-          "height": 868
+          "height": 860
         },
         "visible": true,
         "zoom": 1,
@@ -339,9 +339,9 @@
       {
         "bounds": {
           "x": 0,
-          "y": 467,
-          "width": 799,
-          "height": 433
+          "y": 472,
+          "width": 798,
+          "height": 428
         },
         "visible": false,
         "zoom": 0.5,
@@ -349,10 +349,10 @@
       },
       {
         "bounds": {
-          "x": 801,
-          "y": 467,
-          "width": 799,
-          "height": 433
+          "x": 802,
+          "y": 472,
+          "width": 798,
+          "height": 428
         },
         "visible": false,
         "zoom": 0.5,
@@ -374,14 +374,14 @@
           "x": 0,
           "y": 0,
           "width": 1600,
-          "height": 32
+          "height": 40
         },
         "visible": true,
         "zoom": 1,
         "muted": false
       }
     ],
-    "overlay": "<body class=\"focus\">\n  <div id=\"grid\"><div class=\"tile left top\" title=\"Play slot 1 (Ctrl+1) · drag to swap places\" draggable=\"true\" style=\"left: 0px; top: 32px; width: 799px; height: 433px;\"><div class=\"label\" title=\"Change the account · drag to swap places\"><b>1</b>Huntera - Player1<button type=\"button\" aria-label=\"Change the account of slot 1\" class=\"account\" title=\"Change the account\">▾</button></div></div><div class=\"tile right top\" title=\"Play slot 2 (Ctrl+2) · drag to swap places\" draggable=\"true\" style=\"left: 801px; top: 32px; width: 799px; height: 433px;\"><div class=\"label\" title=\"Change the account · drag to swap places\"><b>2</b>Huntera - Player2<button type=\"button\" aria-label=\"Change the account of slot 2\" class=\"account\" title=\"Change the account\">▾</button></div></div><div class=\"tile left bottom\" title=\"Play slot 3 (Ctrl+3) · drag to swap places\" draggable=\"true\" style=\"left: 0px; top: 467px; width: 799px; height: 433px;\"><div class=\"label\" title=\"Change the account · drag to swap places\"><b>3</b>Huntera - Player3<button type=\"button\" aria-label=\"Change the account of slot 3\" class=\"account\" title=\"Change the account\">▾</button></div></div><div class=\"tile right bottom\" title=\"Play slot 4 (Ctrl+4) · drag to swap places\" draggable=\"true\" style=\"left: 801px; top: 467px; width: 799px; height: 433px;\"><div class=\"label\" title=\"Change the account · drag to swap places\"><b>4</b>Huntera - Player4<button type=\"button\" aria-label=\"Change the account of slot 4\" class=\"account\" title=\"Change the account\">▾</button></div></div></div>\n  <div id=\"bar\">\n    <div id=\"tabs\"><button title=\"Back to the overview (Ctrl+0)\">◱ Overview</button><span class=\"sep\"></span><button title=\"Ctrl+1 · right-click to change the account\">1 · Huntera - Player1</button><button class=\"active\" title=\"Ctrl+2 · right-click to change the account\">2 · Huntera - Player2</button><button title=\"Ctrl+3 · right-click to change the account\">3 · Huntera - Player3</button><button title=\"Ctrl+4 · right-click to change the account\">4 · Huntera - Player4</button><span class=\"sep\"></span><button title=\"Characters and drops of all slots (Ctrl+5)\">● Live</button></div>\n    <div id=\"ticker\" aria-live=\"polite\" style=\"--price: #9ece6a;\"><b>fire sword</b> - 4,000 gp - Player1</div>\n    <span class=\"hint\">Ctrl+1…4 slot · Ctrl+5 live · Ctrl+0 overview</span>\n    <button id=\"settings-button\" type=\"button\" title=\"Settings\" aria-label=\"Settings\">⚙</button>\n  </div>\n  <script src=\"overlay.js\"></script><div class=\"backdrop\" hidden=\"\"><section role=\"dialog\" aria-modal=\"true\" aria-label=\"Settings\" class=\"settings\"><header><h1>Settings</h1><button type=\"button\" aria-label=\"Close settings\" class=\"close\" title=\"Close (Esc)\">×</button></header><div class=\"setting\"><h2>Layout</h2><p>How many game views are open.</p><div role=\"group\" aria-label=\"Layout\" class=\"choices\"><button type=\"button\" class=\"choice\" title=\"One slot\" aria-pressed=\"false\"><span class=\"preview\" style=\"grid-template-columns: repeat(1, 1fr);\"><i></i></span>1 × 1</button><button type=\"button\" class=\"choice\" title=\"Two slots, side by side\" aria-pressed=\"false\"><span class=\"preview\" style=\"grid-template-columns: repeat(2, 1fr);\"><i></i><i></i></span>2 × 1</button><button type=\"button\" class=\"choice active\" title=\"Four slots\" aria-pressed=\"true\"><span class=\"preview\" style=\"grid-template-columns: repeat(2, 1fr);\"><i></i><i></i><i></i><i></i></span>2 × 2</button></div></div></section></div>\n\n\n</body>"
+    "overlay": "<body class=\"focus\">\n  <div id=\"grid\"><div class=\"tile left top\" title=\"Play slot 1 (Ctrl+1) · drag to swap places\" draggable=\"true\" style=\"left: 0px; top: 40px; width: 798px; height: 428px;\"><div class=\"label\" title=\"Change the account · drag to swap places\"><b>1</b>Huntera - Player1<button type=\"button\" aria-label=\"Change the account of slot 1\" class=\"account\" title=\"Change the account\">▾</button></div></div><div class=\"tile right top\" title=\"Play slot 2 (Ctrl+2) · drag to swap places\" draggable=\"true\" style=\"left: 802px; top: 40px; width: 798px; height: 428px;\"><div class=\"label\" title=\"Change the account · drag to swap places\"><b>2</b>Huntera - Player2<button type=\"button\" aria-label=\"Change the account of slot 2\" class=\"account\" title=\"Change the account\">▾</button></div></div><div class=\"tile left bottom\" title=\"Play slot 3 (Ctrl+3) · drag to swap places\" draggable=\"true\" style=\"left: 0px; top: 472px; width: 798px; height: 428px;\"><div class=\"label\" title=\"Change the account · drag to swap places\"><b>3</b>Huntera - Player3<button type=\"button\" aria-label=\"Change the account of slot 3\" class=\"account\" title=\"Change the account\">▾</button></div></div><div class=\"tile right bottom\" title=\"Play slot 4 (Ctrl+4) · drag to swap places\" draggable=\"true\" style=\"left: 802px; top: 472px; width: 798px; height: 428px;\"><div class=\"label\" title=\"Change the account · drag to swap places\"><b>4</b>Huntera - Player4<button type=\"button\" aria-label=\"Change the account of slot 4\" class=\"account\" title=\"Change the account\">▾</button></div></div></div>\n  <div id=\"bar\">\n    <div id=\"tabs\"><button title=\"Back to the overview (Ctrl+0)\">◱ Overview</button><span class=\"sep\"></span><button title=\"Ctrl+1 · right-click to change the account\">1 · Huntera - Player1</button><button class=\"active\" title=\"Ctrl+2 · right-click to change the account\">2 · Huntera - Player2</button><button title=\"Ctrl+3 · right-click to change the account\">3 · Huntera - Player3</button><button title=\"Ctrl+4 · right-click to change the account\">4 · Huntera - Player4</button><span class=\"sep\"></span><button title=\"Characters and drops of all slots (Ctrl+5)\">● Live</button></div>\n    <div id=\"ticker\" aria-live=\"polite\" style=\"--price: #9ece6a;\"><b>fire sword</b> - 4,000 gp - Player1</div>\n    <span class=\"hint\">Ctrl+1…4 slot · Ctrl+5 live · Ctrl+0 overview</span>\n    <button id=\"settings-button\" type=\"button\" title=\"Settings\" aria-label=\"Settings\">⚙</button>\n  </div>\n  <script src=\"overlay.js\"></script><div class=\"backdrop\" hidden=\"\"><section role=\"dialog\" aria-modal=\"true\" aria-label=\"Settings\" class=\"settings\"><header><h1>Settings</h1><button type=\"button\" aria-label=\"Close settings\" class=\"close\" title=\"Close (Esc)\">×</button></header><div class=\"setting\"><h2>Layout</h2><p>How many game views are open.</p><div role=\"group\" aria-label=\"Layout\" class=\"choices\"><button type=\"button\" class=\"choice\" title=\"One slot\" aria-pressed=\"false\"><span class=\"preview\" style=\"grid-template-columns: repeat(1, 1fr);\"><i></i></span>1 × 1</button><button type=\"button\" class=\"choice\" title=\"Two slots, side by side\" aria-pressed=\"false\"><span class=\"preview\" style=\"grid-template-columns: repeat(2, 1fr);\"><i></i><i></i></span>2 × 1</button><button type=\"button\" class=\"choice active\" title=\"Four slots\" aria-pressed=\"true\"><span class=\"preview\" style=\"grid-template-columns: repeat(2, 1fr);\"><i></i><i></i><i></i><i></i></span>2 × 2</button></div></div></section></div>\n\n\n</body>"
   },
   "alert in the tab bar": "<div id=\"ticker\" aria-live=\"polite\" style=\"--price: #9ece6a;\"><b>fire sword</b> - 4,000 gp - Player1</div>",
   "live by hotkey": {
@@ -389,9 +389,9 @@
       {
         "bounds": {
           "x": 0,
-          "y": 32,
-          "width": 799,
-          "height": 433
+          "y": 40,
+          "width": 798,
+          "height": 428
         },
         "visible": false,
         "zoom": 0.5,
@@ -399,32 +399,10 @@
       },
       {
         "bounds": {
-          "x": 801,
-          "y": 32,
-          "width": 799,
-          "height": 433
-        },
-        "visible": false,
-        "zoom": 0.5,
-        "muted": true
-      },
-      {
-        "bounds": {
-          "x": 0,
-          "y": 467,
-          "width": 799,
-          "height": 433
-        },
-        "visible": false,
-        "zoom": 0.5,
-        "muted": true
-      },
-      {
-        "bounds": {
-          "x": 801,
-          "y": 467,
-          "width": 799,
-          "height": 433
+          "x": 802,
+          "y": 40,
+          "width": 798,
+          "height": 428
         },
         "visible": false,
         "zoom": 0.5,
@@ -433,9 +411,31 @@
       {
         "bounds": {
           "x": 0,
-          "y": 32,
+          "y": 472,
+          "width": 798,
+          "height": 428
+        },
+        "visible": false,
+        "zoom": 0.5,
+        "muted": true
+      },
+      {
+        "bounds": {
+          "x": 802,
+          "y": 472,
+          "width": 798,
+          "height": 428
+        },
+        "visible": false,
+        "zoom": 0.5,
+        "muted": true
+      },
+      {
+        "bounds": {
+          "x": 0,
+          "y": 40,
           "width": 1600,
-          "height": 868
+          "height": 860
         },
         "visible": true,
         "zoom": 1,
@@ -446,7 +446,7 @@
           "x": 0,
           "y": 0,
           "width": 1600,
-          "height": 32
+          "height": 40
         },
         "visible": true,
         "zoom": 1,
@@ -513,9 +513,9 @@
     {
       "bounds": {
         "x": 0,
-        "y": 32,
-        "width": 799,
-        "height": 433
+        "y": 40,
+        "width": 798,
+        "height": 428
       },
       "visible": true,
       "zoom": 0.5,
@@ -523,32 +523,10 @@
     },
     {
       "bounds": {
-        "x": 801,
-        "y": 32,
-        "width": 799,
-        "height": 433
-      },
-      "visible": true,
-      "zoom": 0.5,
-      "muted": true
-    },
-    {
-      "bounds": {
-        "x": 0,
-        "y": 467,
-        "width": 799,
-        "height": 433
-      },
-      "visible": true,
-      "zoom": 0.5,
-      "muted": true
-    },
-    {
-      "bounds": {
-        "x": 801,
-        "y": 467,
-        "width": 799,
-        "height": 433
+        "x": 802,
+        "y": 40,
+        "width": 798,
+        "height": 428
       },
       "visible": true,
       "zoom": 0.5,
@@ -557,9 +535,31 @@
     {
       "bounds": {
         "x": 0,
-        "y": 32,
+        "y": 472,
+        "width": 798,
+        "height": 428
+      },
+      "visible": true,
+      "zoom": 0.5,
+      "muted": true
+    },
+    {
+      "bounds": {
+        "x": 802,
+        "y": 472,
+        "width": 798,
+        "height": 428
+      },
+      "visible": true,
+      "zoom": 0.5,
+      "muted": true
+    },
+    {
+      "bounds": {
+        "x": 0,
+        "y": 40,
         "width": 1600,
-        "height": 868
+        "height": 860
       },
       "visible": false,
       "zoom": 1,
@@ -581,9 +581,9 @@
     {
       "bounds": {
         "x": 0,
-        "y": 32,
-        "width": 799,
-        "height": 433
+        "y": 40,
+        "width": 798,
+        "height": 428
       },
       "visible": false,
       "zoom": 0.5,
@@ -591,10 +591,10 @@
     },
     {
       "bounds": {
-        "x": 801,
-        "y": 32,
-        "width": 799,
-        "height": 433
+        "x": 802,
+        "y": 40,
+        "width": 798,
+        "height": 428
       },
       "visible": false,
       "zoom": 0.5,
@@ -603,9 +603,9 @@
     {
       "bounds": {
         "x": 0,
-        "y": 32,
+        "y": 40,
         "width": 1600,
-        "height": 868
+        "height": 860
       },
       "visible": true,
       "zoom": 1,
@@ -613,10 +613,10 @@
     },
     {
       "bounds": {
-        "x": 801,
-        "y": 467,
-        "width": 799,
-        "height": 433
+        "x": 802,
+        "y": 472,
+        "width": 798,
+        "height": 428
       },
       "visible": false,
       "zoom": 0.5,
@@ -625,9 +625,9 @@
     {
       "bounds": {
         "x": 0,
-        "y": 32,
+        "y": 40,
         "width": 1600,
-        "height": 868
+        "height": 860
       },
       "visible": false,
       "zoom": 1,
@@ -638,7 +638,7 @@
         "x": 0,
         "y": 0,
         "width": 1600,
-        "height": 32
+        "height": 40
       },
       "visible": true,
       "zoom": 1,
@@ -649,9 +649,9 @@
     {
       "bounds": {
         "x": 0,
-        "y": 32,
-        "width": 599,
-        "height": 333
+        "y": 40,
+        "width": 598,
+        "height": 328
       },
       "visible": false,
       "zoom": 0.5,
@@ -659,10 +659,10 @@
     },
     {
       "bounds": {
-        "x": 601,
-        "y": 32,
-        "width": 599,
-        "height": 333
+        "x": 602,
+        "y": 40,
+        "width": 598,
+        "height": 328
       },
       "visible": false,
       "zoom": 0.5,
@@ -671,9 +671,9 @@
     {
       "bounds": {
         "x": 0,
-        "y": 32,
+        "y": 40,
         "width": 1200,
-        "height": 668
+        "height": 660
       },
       "visible": true,
       "zoom": 1,
@@ -681,10 +681,10 @@
     },
     {
       "bounds": {
-        "x": 601,
-        "y": 367,
-        "width": 599,
-        "height": 333
+        "x": 602,
+        "y": 372,
+        "width": 598,
+        "height": 328
       },
       "visible": false,
       "zoom": 0.5,
@@ -693,9 +693,9 @@
     {
       "bounds": {
         "x": 0,
-        "y": 32,
+        "y": 40,
         "width": 1600,
-        "height": 868
+        "height": 860
       },
       "visible": false,
       "zoom": 1,
@@ -706,7 +706,7 @@
         "x": 0,
         "y": 0,
         "width": 1200,
-        "height": 32
+        "height": 40
       },
       "visible": true,
       "zoom": 1,
@@ -717,9 +717,9 @@
     {
       "bounds": {
         "x": 0,
-        "y": 32,
-        "width": 599,
-        "height": 333
+        "y": 40,
+        "width": 598,
+        "height": 328
       },
       "visible": true,
       "zoom": 0.5,
@@ -727,32 +727,10 @@
     },
     {
       "bounds": {
-        "x": 601,
-        "y": 32,
-        "width": 599,
-        "height": 333
-      },
-      "visible": true,
-      "zoom": 0.5,
-      "muted": true
-    },
-    {
-      "bounds": {
-        "x": 0,
-        "y": 367,
-        "width": 599,
-        "height": 333
-      },
-      "visible": true,
-      "zoom": 0.5,
-      "muted": true
-    },
-    {
-      "bounds": {
-        "x": 601,
-        "y": 367,
-        "width": 599,
-        "height": 333
+        "x": 602,
+        "y": 40,
+        "width": 598,
+        "height": 328
       },
       "visible": true,
       "zoom": 0.5,
@@ -761,9 +739,31 @@
     {
       "bounds": {
         "x": 0,
-        "y": 32,
+        "y": 372,
+        "width": 598,
+        "height": 328
+      },
+      "visible": true,
+      "zoom": 0.5,
+      "muted": true
+    },
+    {
+      "bounds": {
+        "x": 602,
+        "y": 372,
+        "width": 598,
+        "height": 328
+      },
+      "visible": true,
+      "zoom": 0.5,
+      "muted": true
+    },
+    {
+      "bounds": {
+        "x": 0,
+        "y": 40,
         "width": 1600,
-        "height": 868
+        "height": 860
       },
       "visible": false,
       "zoom": 1,
@@ -790,9 +790,9 @@
       {
         "bounds": {
           "x": 0,
-          "y": 32,
-          "width": 599,
-          "height": 333
+          "y": 40,
+          "width": 598,
+          "height": 328
         },
         "visible": true,
         "zoom": 0.5,
@@ -800,32 +800,10 @@
       },
       {
         "bounds": {
-          "x": 601,
-          "y": 32,
-          "width": 599,
-          "height": 333
-        },
-        "visible": true,
-        "zoom": 0.5,
-        "muted": true
-      },
-      {
-        "bounds": {
-          "x": 0,
-          "y": 367,
-          "width": 599,
-          "height": 333
-        },
-        "visible": true,
-        "zoom": 0.5,
-        "muted": true
-      },
-      {
-        "bounds": {
-          "x": 601,
-          "y": 367,
-          "width": 599,
-          "height": 333
+          "x": 602,
+          "y": 40,
+          "width": 598,
+          "height": 328
         },
         "visible": true,
         "zoom": 0.5,
@@ -834,9 +812,31 @@
       {
         "bounds": {
           "x": 0,
-          "y": 32,
+          "y": 372,
+          "width": 598,
+          "height": 328
+        },
+        "visible": true,
+        "zoom": 0.5,
+        "muted": true
+      },
+      {
+        "bounds": {
+          "x": 602,
+          "y": 372,
+          "width": 598,
+          "height": 328
+        },
+        "visible": true,
+        "zoom": 0.5,
+        "muted": true
+      },
+      {
+        "bounds": {
+          "x": 0,
+          "y": 40,
           "width": 1600,
-          "height": 868
+          "height": 860
         },
         "visible": false,
         "zoom": 1,
@@ -870,9 +870,9 @@
       {
         "bounds": {
           "x": 0,
-          "y": 32,
-          "width": 599,
-          "height": 333
+          "y": 40,
+          "width": 598,
+          "height": 328
         },
         "visible": true,
         "zoom": 0.5,
@@ -880,32 +880,10 @@
       },
       {
         "bounds": {
-          "x": 601,
-          "y": 32,
-          "width": 599,
-          "height": 333
-        },
-        "visible": true,
-        "zoom": 0.5,
-        "muted": true
-      },
-      {
-        "bounds": {
-          "x": 0,
-          "y": 367,
-          "width": 599,
-          "height": 333
-        },
-        "visible": true,
-        "zoom": 0.5,
-        "muted": true
-      },
-      {
-        "bounds": {
-          "x": 601,
-          "y": 367,
-          "width": 599,
-          "height": 333
+          "x": 602,
+          "y": 40,
+          "width": 598,
+          "height": 328
         },
         "visible": true,
         "zoom": 0.5,
@@ -914,9 +892,31 @@
       {
         "bounds": {
           "x": 0,
-          "y": 32,
+          "y": 372,
+          "width": 598,
+          "height": 328
+        },
+        "visible": true,
+        "zoom": 0.5,
+        "muted": true
+      },
+      {
+        "bounds": {
+          "x": 602,
+          "y": 372,
+          "width": 598,
+          "height": 328
+        },
+        "visible": true,
+        "zoom": 0.5,
+        "muted": true
+      },
+      {
+        "bounds": {
+          "x": 0,
+          "y": 40,
           "width": 1600,
-          "height": 868
+          "height": 860
         },
         "visible": false,
         "zoom": 1,
@@ -952,9 +952,9 @@
       {
         "bounds": {
           "x": 0,
-          "y": 32,
-          "width": 599,
-          "height": 668
+          "y": 40,
+          "width": 598,
+          "height": 660
         },
         "visible": true,
         "zoom": 0.5,
@@ -962,10 +962,10 @@
       },
       {
         "bounds": {
-          "x": 601,
-          "y": 32,
-          "width": 599,
-          "height": 668
+          "x": 602,
+          "y": 40,
+          "width": 598,
+          "height": 660
         },
         "visible": true,
         "zoom": 0.5,
@@ -974,9 +974,9 @@
       {
         "bounds": {
           "x": 0,
-          "y": 32,
+          "y": 40,
           "width": 1600,
-          "height": 868
+          "height": 860
         },
         "visible": false,
         "zoom": 1,
@@ -1010,9 +1010,9 @@
       {
         "bounds": {
           "x": 0,
-          "y": 32,
+          "y": 40,
           "width": 1200,
-          "height": 668
+          "height": 660
         },
         "visible": true,
         "zoom": 1,
@@ -1021,9 +1021,9 @@
       {
         "bounds": {
           "x": 0,
-          "y": 32,
+          "y": 40,
           "width": 1600,
-          "height": 868
+          "height": 860
         },
         "visible": false,
         "zoom": 1,
@@ -1056,9 +1056,9 @@
       {
         "bounds": {
           "x": 0,
-          "y": 32,
+          "y": 40,
           "width": 1200,
-          "height": 668
+          "height": 660
         },
         "visible": true,
         "zoom": 1,
@@ -1067,9 +1067,9 @@
       {
         "bounds": {
           "x": 0,
-          "y": 32,
+          "y": 40,
           "width": 1600,
-          "height": 868
+          "height": 860
         },
         "visible": false,
         "zoom": 1,
@@ -1080,7 +1080,7 @@
           "x": 0,
           "y": 0,
           "width": 1200,
-          "height": 32
+          "height": 40
         },
         "visible": true,
         "zoom": 1,
@@ -1099,9 +1099,9 @@
     {
       "bounds": {
         "x": 0,
-        "y": 32,
+        "y": 40,
         "width": 1200,
-        "height": 668
+        "height": 660
       },
       "visible": true,
       "zoom": 1,
@@ -1110,9 +1110,9 @@
     {
       "bounds": {
         "x": 0,
-        "y": 32,
+        "y": 40,
         "width": 1600,
-        "height": 868
+        "height": 860
       },
       "visible": false,
       "zoom": 1,
@@ -1123,7 +1123,7 @@
         "x": 0,
         "y": 0,
         "width": 1200,
-        "height": 32
+        "height": 40
       },
       "visible": true,
       "zoom": 1,
@@ -1135,9 +1135,9 @@
       {
         "bounds": {
           "x": 0,
-          "y": 32,
-          "width": 599,
-          "height": 333
+          "y": 40,
+          "width": 598,
+          "height": 328
         },
         "visible": true,
         "zoom": 0.5,
@@ -1145,32 +1145,10 @@
       },
       {
         "bounds": {
-          "x": 601,
-          "y": 32,
-          "width": 599,
-          "height": 333
-        },
-        "visible": true,
-        "zoom": 0.5,
-        "muted": true
-      },
-      {
-        "bounds": {
-          "x": 0,
-          "y": 367,
-          "width": 599,
-          "height": 333
-        },
-        "visible": true,
-        "zoom": 0.5,
-        "muted": true
-      },
-      {
-        "bounds": {
-          "x": 601,
-          "y": 367,
-          "width": 599,
-          "height": 333
+          "x": 602,
+          "y": 40,
+          "width": 598,
+          "height": 328
         },
         "visible": true,
         "zoom": 0.5,
@@ -1179,9 +1157,31 @@
       {
         "bounds": {
           "x": 0,
-          "y": 32,
+          "y": 372,
+          "width": 598,
+          "height": 328
+        },
+        "visible": true,
+        "zoom": 0.5,
+        "muted": true
+      },
+      {
+        "bounds": {
+          "x": 602,
+          "y": 372,
+          "width": 598,
+          "height": 328
+        },
+        "visible": true,
+        "zoom": 0.5,
+        "muted": true
+      },
+      {
+        "bounds": {
+          "x": 0,
+          "y": 40,
           "width": 1600,
-          "height": 868
+          "height": 860
         },
         "visible": false,
         "zoom": 1,
@@ -1215,9 +1215,9 @@
       {
         "bounds": {
           "x": 0,
-          "y": 32,
-          "width": 599,
-          "height": 333
+          "y": 40,
+          "width": 598,
+          "height": 328
         },
         "visible": false,
         "zoom": 0.5,
@@ -1226,9 +1226,9 @@
       {
         "bounds": {
           "x": 0,
-          "y": 32,
+          "y": 40,
           "width": 1200,
-          "height": 668
+          "height": 660
         },
         "visible": true,
         "zoom": 1,
@@ -1237,9 +1237,9 @@
       {
         "bounds": {
           "x": 0,
-          "y": 367,
-          "width": 599,
-          "height": 333
+          "y": 372,
+          "width": 598,
+          "height": 328
         },
         "visible": false,
         "zoom": 0.5,
@@ -1247,10 +1247,10 @@
       },
       {
         "bounds": {
-          "x": 601,
-          "y": 367,
-          "width": 599,
-          "height": 333
+          "x": 602,
+          "y": 372,
+          "width": 598,
+          "height": 328
         },
         "visible": false,
         "zoom": 0.5,
@@ -1259,9 +1259,9 @@
       {
         "bounds": {
           "x": 0,
-          "y": 32,
+          "y": 40,
           "width": 1600,
-          "height": 868
+          "height": 860
         },
         "visible": false,
         "zoom": 1,
@@ -1272,7 +1272,7 @@
           "x": 0,
           "y": 0,
           "width": 1200,
-          "height": 32
+          "height": 40
         },
         "visible": true,
         "zoom": 1,
@@ -1307,19 +1307,19 @@
         "Player1",
         {
           "x": 0,
-          "y": 367,
-          "width": 599,
-          "height": 333
+          "y": 372,
+          "width": 598,
+          "height": 328
         },
         true
       ],
       [
         "Player2",
         {
-          "x": 601,
-          "y": 32,
-          "width": 599,
-          "height": 333
+          "x": 602,
+          "y": 40,
+          "width": 598,
+          "height": 328
         },
         true
       ],
@@ -1327,19 +1327,19 @@
         "Player3",
         {
           "x": 0,
-          "y": 32,
-          "width": 599,
-          "height": 333
+          "y": 40,
+          "width": 598,
+          "height": 328
         },
         true
       ],
       [
         "Player4",
         {
-          "x": 601,
-          "y": 367,
-          "width": 599,
-          "height": 333
+          "x": 602,
+          "y": 372,
+          "width": 598,
+          "height": 328
         },
         true
       ]
@@ -1393,9 +1393,9 @@
           "Player3",
           {
             "x": 0,
-            "y": 32,
+            "y": 40,
             "width": 1200,
-            "height": 668
+            "height": 660
           },
           true
         ]
@@ -1413,9 +1413,9 @@
         "Player3",
         {
           "x": 0,
-          "y": 32,
+          "y": 40,
           "width": 1200,
-          "height": 668
+          "height": 660
         },
         true
       ]
@@ -1434,9 +1434,9 @@
         "Player2",
         {
           "x": 0,
-          "y": 32,
+          "y": 40,
           "width": 1200,
-          "height": 668
+          "height": 660
         },
         true
       ]

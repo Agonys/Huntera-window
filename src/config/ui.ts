@@ -1,8 +1,8 @@
 import type { AppSettings } from '../shared/types';
 
 export const LAYOUT = {
-  TAB_BAR_HEIGHT_PX: 32,
-  TILE_GAP_PX: 2,
+  TAB_BAR_HEIGHT_PX: 40,
+  TILE_GAP_PX: 4,
   FULL_ZOOM: 1,
 } as const;
 
