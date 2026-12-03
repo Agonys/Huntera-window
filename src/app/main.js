@@ -21,11 +21,16 @@ const BAR = 32; // tab bar height (px)
 const GAP = 2; // gap between overview tiles (px)
 const OVERVIEW_ZOOM = 0.5;
 const BG = '#1a1b26';
-const ICONS_DB = path.join(__dirname, '..', 'item-icons.sqlite');
 const LIVE_PUSH_MS = 250; // Live tab updates are sent at most this often
 const LIVE_CHARACTERS_MS = 16; // character data goes sooner (one frame, to join slots changing together)
-// The Huntera Tweaks userscript, built by `pnpm build` in the project root.
-const USERSCRIPT = path.join(__dirname, '..', '..', 'dist', 'huntera.user.js');
+const PRELOAD = path.join(__dirname, '..', 'preload');
+const VIEWS = path.join(__dirname, '..', 'views');
+// The tweaks that run in the game views, built by `pnpm build`.
+const TWEAKS = path.join(__dirname, '..', '..', 'dist', 'tweaks.js');
+
+// The data folder holds the logins of all slots: keep it (and the package name,
+// which Chromium uses for the cookie encryption key) the same, whatever the app is called.
+if (!app.commandLine.hasSwitch('user-data-dir')) app.setPath('userData', path.join(app.getPath('appData'), 'huntera-multiview'));
 
 let win;
 let overlay;
@@ -39,7 +44,7 @@ function createSlot(i) {
   const view = new WebContentsView({
     webPreferences: {
       partition: `persist:slot${i + 1}`,
-      preload: path.join(__dirname, 'game-preload.js'), // injects the userscript
+      preload: path.join(PRELOAD, 'game.js'), // runs the tweaks
       backgroundThrottling: false, // views you aren't looking at keep running
       contextIsolation: true,
       sandbox: true,
@@ -54,7 +59,7 @@ function createSlot(i) {
     if (/^https?:/.test(url)) shell.openExternal(url);
     return { action: 'deny' };
   });
-  // New page = not in game yet; game-preload reports the nickname again.
+  // New page = not in game yet; preload/game.js reports the nickname again.
   wc.on('did-navigate', () => { slot.name = ''; slot.character = null; sendState(); pushLive(); });
   wc.on('did-finish-load', () => applyZoom(i)); // a navigation resets the zoom
   wc.on('before-input-event', onHotkey);
@@ -66,7 +71,7 @@ function createSlot(i) {
 function createOverlay() {
   const view = new WebContentsView({
     webPreferences: {
-      preload: path.join(__dirname, 'overlay-preload.js'),
+      preload: path.join(PRELOAD, 'overlay.js'),
       contextIsolation: true,
       sandbox: true,
     },
@@ -74,18 +79,18 @@ function createOverlay() {
   view.setBackgroundColor('#00000000'); // transparent: the tiles show through
   view.webContents.on('before-input-event', onHotkey);
   view.webContents.on('did-finish-load', sendState);
-  view.webContents.loadFile(path.join(__dirname, 'overlay.html'));
+  view.webContents.loadFile(path.join(VIEWS, 'overlay.html'));
   return view;
 }
 
 function createLive() {
   const view = new WebContentsView({
-    webPreferences: { preload: path.join(__dirname, 'live-preload.js'), contextIsolation: true, sandbox: true },
+    webPreferences: { preload: path.join(PRELOAD, 'live.js'), contextIsolation: true, sandbox: true },
   });
   view.setBackgroundColor(BG);
   view.webContents.on('before-input-event', onHotkey);
   view.webContents.on('did-finish-load', () => pushLive(true));
-  view.webContents.loadFile(path.join(__dirname, 'live.html'));
+  view.webContents.loadFile(path.join(VIEWS, 'live.html'));
   return view;
 }
 
@@ -220,7 +225,7 @@ app.on('second-instance', () => { if (win) { win.restore(); win.focus(); } });
 app.whenReady().then(() => {
   if (!firstInstance) return; // quitting: don't touch the icon database
   drops = createDropStore();
-  icons = createIconStore(ICONS_DB);
+  icons = createIconStore(path.join(app.getPath('userData'), 'item-icons.sqlite'));
   protocol.handle('item-icon', (req) => {
     const png = icons.get(Number(new URL(req.url).pathname.slice(1)));
     return png
@@ -239,10 +244,10 @@ app.whenReady().then(() => {
   win.contentView.addChildView(overlay); // added last: on top
   win.on('resize', layout);
   win.on('closed', () => { win = null; });
-  // Game views ask for the userscript on every page load (read fresh: rebuild + reload updates it).
-  ipcMain.on('userscript-source', (e) => {
+  // Game views ask for the tweaks on every page load (read fresh: rebuild + reload updates it).
+  ipcMain.on('tweaks-source', (e) => {
     const isSlot = slots.some((s) => s.view.webContents === e.sender);
-    try { e.returnValue = isSlot ? fs.readFileSync(USERSCRIPT, 'utf8') : ''; } catch { e.returnValue = ''; }
+    try { e.returnValue = isSlot ? fs.readFileSync(TWEAKS, 'utf8') : ''; } catch { e.returnValue = ''; }
   });
   ipcMain.on('character-name', (e, name) => {
     const slot = slots.find((s) => s.view.webContents === e.sender);

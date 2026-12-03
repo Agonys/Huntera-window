@@ -1,4 +1,4 @@
-// Entry point: hooks the game and starts every controller.
+// Entry point of the tweaks (run in every game view): hooks the game and starts every controller.
 // Disable a feature by commenting out its entry in CONTROLLERS.
 import { log, warn } from './core/log.js';
 import { connectGame } from './core/game.js';
@@ -37,7 +37,7 @@ const CONTROLLERS = {
   priceHighlights,     // Inventory: colour slot borders by item value (rules window from the ◈ button)
   dropAlerts,          // banner at the top when a hunt drops an item worth >= the alert threshold
   tradeWindowSize,     // bigger trade window (Store / Npc / Valuables / Auction / RMT)
-  multiviewFeed,       // inside the Multiview app only: reports character stats, drops and icons to its Live tab
+  multiviewFeed,       // reports character stats, drops and icons to the Live tab
 };
 
 // Guard against the script being injected twice into the same page.

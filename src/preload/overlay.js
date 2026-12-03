@@ -1,4 +1,4 @@
-// Bridge for the overlay page only (game views get no preload).
+// Bridge for the overlay page only.
 const { contextBridge, ipcRenderer } = require('electron');
 
 contextBridge.exposeInMainWorld('multiview', {

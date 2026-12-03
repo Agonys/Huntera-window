@@ -126,7 +126,7 @@ function start() {
       tab.setAttribute('role', 'tab');
       tab.setAttribute('aria-controls', PANEL_ID);
       tab.setAttribute('aria-selected', 'false');
-      tab.title = 'Huntera tweaks (userscript)';
+      tab.title = 'Huntera tweaks';
       tab.addEventListener('click', () => open(win));
       // Any game tab: leave ours first (capture: before Angular re-renders).
       tabs.addEventListener('click', (e) => {

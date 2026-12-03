@@ -1,8 +1,7 @@
-// Feeds the Multiview app's Live tab: character stats, drops and item icons.
-// Does nothing outside Multiview (no `window.hunteraMultiview` bridge there).
+// Feeds the Live tab: character stats, drops and item icons.
 // One-way: it only reports what the game shows, nothing comes back that acts.
 //
-// Bridge (multiview/src/game-preload.js):
+// Bridge (src/preload/game.js):
 //   character(data | null)   see readCharacter
 //   drop({character, itemId, name, count, at, value, color, alertMs, monster})
 //     value = unit gp or null, color = its price-highlight rule's colour or null,
@@ -32,7 +31,6 @@ const STAT_MESSAGES = new Set(['player-vitals', 'player-stats', 'player-inventor
 
 export function multiviewFeed() {
   const bridge = window.hunteraMultiview;
-  if (!bridge) return;
 
   game.onReady((gs) => {
     let last = '';

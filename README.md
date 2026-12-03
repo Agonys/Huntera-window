@@ -1,33 +1,67 @@
-# Huntera Tweaks
+# Huntera Multiview
 
-Tampermonkey userscript for huntera.com.br. Source is regular ES modules in `src/`, bundled by esbuild into a single userscript.
+Desktop app (Electron) for huntera.com.br: up to 4 accounts in one window, with UI tweaks
+built into every game view. It's a display aid: it shows the views and switches between
+them, and never sends input to a view you aren't looking at.
 
-## Setup
+- **Overview:** 2×2 grid of live game views, zoomed to 50% so the game keeps its
+  desktop layout. Clicking a tile opens it; the click never reaches the game.
+- **Focus:** one view fills the window under the tab bar.
+- **Live:** each slot's character (name, vocation, level, progress, HP, mana, stamina, capacity,
+  current hunt or Idle, XP/h (`~` = estimated without premium) and time to level; red when dead or disconnected) and a log of everything the characters
+  drop: item, value (price-highlight colours), monster, who, when. Filters: character, item/monster search,
+  minimum unit value (toggle). "Merge same items" shows one row per item and character. The last 1000 drops are kept: new ones
+  collect in a 300-entry buffer, and when it fills they join the history and the oldest
+  beyond 1000 go at once. The history is kept in memory only and starts empty.
+  Item icons are captured once per item into `item-icons.sqlite`, in the data folder.
+  Beside the log: total gold of all characters (current + unsold loot of the running hunt), with profit, waste
+  and balance per character. `~` = counted by the tweaks (no premium); otherwise from the Hunt Analyzer.
+- **Tab bar** (always visible): Overview, the four slots, Live. In focus mode its centre shows
+  valuable drops of any slot (`item - price - character`), by each slot's own drop alert settings.
+- **Hotkeys** (in any view): `Ctrl+1…4` open a slot, `Ctrl+5` Live, `Ctrl+0` / ``Ctrl+` `` back to the
+  overview, `Ctrl+Shift+F12` DevTools of the view in front.
+- **Separate logins:** each slot has its own persistent storage partition
+  (`persist:slot1…4`), so cookies (`tw_session`) and localStorage are per slot, like four
+  browser profiles. Data lives in `~/.config/huntera-multiview/Partitions/slotN`.
+- Slots are labelled `Huntera - <nickname>` (just `Huntera` until a character is in game); in overview the label sits in the tile's corner nearest the middle of the window.
+- Hidden slots keep running (`backgroundThrottling: false`) at their overview size and zoom, so
+  switching re-renders one view instead of four. Only the focused slot plays
+  sound; everything is muted in the overview.
+- Links that open a new tab (Twitch, Discord…) go to your system browser.
+- **Huntera Tweaks built in:** every game view runs the tweaks in `src/game/` (what each does: [AGENT.md](AGENT.md)).
+  Settings are per slot (each has its own localStorage).
+
+## Run
 
 ```sh
 pnpm install
-pnpm build   # dist/huntera.user.js + dist/huntera.loader.user.js
-pnpm dev     # same, rebuilding whenever src/ changes
+pnpm start        # builds the tweaks, then starts the app
+pnpm start:only   # start without rebuilding
+pnpm dev          # rebuild the tweaks whenever src/game/ changes
 ```
 
-### Tampermonkey (dev: loads the bundle from disk)
+After changing the tweaks, rebuild and reload the view: it reads `dist/tweaks.js` fresh on
+every page load. Changes to the app itself (`src/app`, `src/preload`, `src/views`) need a restart.
 
-1. Browser extensions page → Tampermonkey → Details → enable **Allow access to file URLs**.
-2. Remove the old Huntera script(s) from Tampermonkey.
-3. Create a new script and paste in `dist/huntera.loader.user.js`. You only do this once.
-4. Run `pnpm dev`, edit code, reload the game tab.
+Electron downloads its Chromium build on first start (~270 MB, into `node_modules`).
 
-The loader is just a header with `@require file:///…/dist/huntera.user.js`. Version and metadata come from `build.mjs` and `package.json`.
-
-To install without file-URL access, paste `dist/huntera.user.js` itself into Tampermonkey instead. It's self-contained, but you'll need to re-paste it after each build.
+Dev: `MULTIVIEW_DEBUG_PORT=9333 pnpm start` exposes every view over the DevTools
+protocol (`http://127.0.0.1:9333/json/list`).
 
 ## Layout
 
+| Folder | What |
+|---|---|
+| `src/app/` | Electron main process: window, views, drop history, icon cache |
+| `src/preload/` | Bridges between the main process and each page |
+| `src/views/` | The app's own pages: Live tab and overlay |
+| `src/game/` | The tweaks: run inside the game page, bundled into `dist/tweaks.js` |
+
 See [AGENT.md](AGENT.md) for what each file does and how it works, plus the versioning rules.
 
-## Adding a feature
+## Adding a tweak
 
-1. Create `src/controllers/my-feature.js`:
+1. Create `src/game/controllers/my-feature.js`:
    ```js
    import { css, onMutation } from '../core/dom.js';
    import { game } from '../core/game.js';
@@ -36,7 +70,12 @@ See [AGENT.md](AGENT.md) for what each file does and how it works, plus the vers
      // ...
    }
    ```
-2. Import it in `src/main.js` and add it to `CONTROLLERS`.
+2. Import it in `src/game/main.js` and add it to `CONTROLLERS`.
 3. Bump the minor version in `package.json` (patch for tweaks) and run `pnpm build`.
 
 `onMutation` callbacks must guard their own DOM writes. For example, set `el.hidden` only when the value actually differs: the observer watches those attributes, and an unguarded write would trigger the callback again every frame.
+
+## Tampermonkey version
+
+Until 2.18.0 the tweaks were a Tampermonkey userscript. That version is kept on the
+`tampermonkey` branch (tag `tampermonkey-final`); it gets no new features.

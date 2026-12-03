@@ -1,35 +1,52 @@
 # AGENT.md
 
-Guide for agents working on **Huntera Tweaks**: a Tampermonkey userscript for
+Guide for agents working on **Huntera Multiview**: an Electron app for
 https://huntera.com.br/game, a browser MMORPG (Angular client, binary WebSocket
-protocol). The source is plain ES modules in `src/`, which esbuild bundles into
-one userscript.
+protocol). It shows up to 4 game views in one window and runs UI tweaks
+(`src/game/`, plain ES modules bundled by esbuild) inside each of them.
 
 ## Rules
 
-- **Versioning** (`package.json` → `version`, copied into the userscript header by `build.mjs`). Bump it on every change:
-  - **minor** (`2.6.3 → 2.7.0`): a new feature, usually a new controller.
+- **Versioning** (`package.json` → `version`, one number for the app and the tweaks). Bump it on every change:
+  - **minor** (`2.6.3 → 2.7.0`): a new feature.
   - **patch** (`2.6.3 → 2.6.4`): a tweak or fix to an existing feature.
-  - **major** (`2.x → 3.0.0`): big restructures only, like the move from one file to bundled modules.
-- After every change, run `pnpm build`. The user loads `dist/huntera.user.js` through the dev loader, so a game-tab reload picks up the change.
-- Keep `AGENT.md` (this file) and the `CONTROLLERS` comments in `src/main.js` up to date when you add or change files.
-- The user's game tab is live. Don't reload it, and don't leave game settings changed (dispatch routes, analyzer values, …). If a test changes something, restore it. Test by injecting a standalone esbuild bundle of the module under test (see "Testing").
+  - **major** (`2.x → 3.0.0`): big restructures only, like the move from a Tampermonkey userscript to an Electron app (3.0.0).
+- After changing `src/game/`, run `pnpm build`; a view reload picks it up. Don't build or start the app while the user plays in it: test in a copy (see "Testing").
+- Display aid only: never send input to a view the user isn't looking at, no automation, and never more than 4 slots (the game's per-person limit).
+- Keep the data folder (`huntera-multiview`) and the package name: changing either logs out every slot. Keep the `tm-huntera-*` storage keys too, or settings are lost.
+- Keep `AGENT.md` (this file) and the `CONTROLLERS` comments in `src/game/main.js` up to date when you add or change files.
+- The user's game views are live. Don't reload them, and don't leave game settings changed (dispatch routes, analyzer values, …). If a test changes something, restore it. Test by injecting a standalone esbuild bundle of the module under test (see "Testing").
 - Don't hard-code chunk names or minified identifiers. The game redeploys with new hashes, so look things up by shape (see `core/game.js`).
 
-## Build & install
+## Build & run
 
 ```
-pnpm build   # dist/huntera.user.js (self-contained) + dist/huntera.loader.user.js
+pnpm start   # build the tweaks + start the app
+pnpm build   # dist/tweaks.js only
 pnpm dev     # same, rebuilding on change
 ```
 
-- `build.mjs`: esbuild, `src/main.js` → `dist/huntera.user.js` (IIFE, target chrome120). The banner is the userscript header generated from the `meta` object, with the version from `package.json`. It also writes `dist/huntera.loader.user.js`, a header-only script whose `@require file:///…/dist/huntera.user.js` loads the bundle from disk. Tampermonkey needs "Allow access to file URLs" for that.
-- `@grant none`: the script runs in the page context, so it can reach game objects and `window` directly.
-- `README.md` covers setup for humans. `favicon.svg` belongs to the user; leave it alone.
+- `build.mjs`: esbuild, `src/game/main.js` → `dist/tweaks.js` (IIFE, target chrome120).
+- `package.json` is CommonJS for the Electron side (sandboxed preloads must be); `src/game/` is ES modules, always bundled.
+- The tweaks run in the page context (`webFrame.executeJavaScript`), so they reach game objects and `window` directly.
+- `README.md` covers features and setup for humans. `favicon.svg` belongs to the user; leave it alone.
+- The old userscript is on the `tampermonkey` branch (tag `tampermonkey-final`), frozen.
 
-## Runtime architecture
+## App files
 
-`src/main.js` is the entry point:
+| File | What it does |
+|---|---|
+| `src/app/main.js` | Main process: one `BaseWindow`, four game `WebContentsView`s (one partition each) and a transparent overlay view on top. `layout()` places them for overview or focus mode, sets zoom and mute. Hotkeys via `before-input-event` on every view. Single-instance lock. Pins the data folder to `huntera-multiview`. |
+| `src/views/overlay.html`, `overlay.js` | Overlay page: in overview, one transparent hit-area per tile with its label; plus the tab bar. Rebuilt from the `state` message (`{ focused, slots, tile }`). |
+| `src/preload/overlay.js` | The overlay's only bridge: `window.multiview.focusSlot(i)`, `.overview()`, `.live()`, `.onState(fn)`. |
+| `src/preload/game.js` | Game views' preload: on `DOMContentLoaded`, only on `https://huntera.com.br`, asks main for the tweaks (`tweaks-source`, sync IPC; main reads `dist/tweaks.js` fresh and answers only its own slots) and runs it in the page with `webFrame.executeJavaScript`. Also sends the nickname (`.header-character-name`) to main (`character-name`) when it changes. Exposes `window.hunteraMultiview`, which `multiview-feed.js` uses to report character data, drops and icons. |
+| `src/views/live.html`, `live.js`; `src/preload/live.js` | Live tab. Main sends `live` messages only while it's open: the full history on open, then batches of new drops (at most every 250 ms). Character data goes separately (`live-characters`), within a frame. Icons load from `item-icon://icon/<id>`, so Chromium keeps one decoded copy per item. |
+| `src/app/drop-store.js` | Drop history (1000 + 300 buffer), in memory only. |
+| `src/app/icon-store.js` | `item-icons.sqlite` (built-in `node:sqlite`): item id → PNG blob, in the data folder. Delete the file to capture icons again. |
+
+## Tweaks (`src/game/`)
+
+`src/game/main.js` is the entry point:
 1. A `window.__hunteraTweaksLoaded` guard stops a second copy from running.
 2. It deletes `LEGACY_KEYS`, the localStorage keys of removed features (add a removed feature's keys there).
 3. `connectGame()` exposes `window.huntera` and starts looking for the game's state service.
@@ -37,12 +54,12 @@ pnpm dev     # same, rebuilding on change
 
 Controllers are functions that set up CSS, DOM observers and listeners. Most of them react to DOM changes, because the game re-renders constantly (Angular plus hand-built `innerHTML`). The usual pattern is **scan → enhance once (mark with a `data-tm-*` flag) → re-sync**.
 
-### `src/core/` (shared helpers)
+### `src/game/core/` (shared helpers)
 
 | File | What | How |
 |---|---|---|
 | `log.js` | `log` / `warn` with the `[huntera-tm]` prefix | console wrappers |
-| `storage.js` | `get(key, fallback)` / `set` (JSON), `setRaw` (for keys the game itself reads), `debounced(key, getValue, ms)` | localStorage, every access in try/catch. All script keys start with `tm-huntera-` |
+| `storage.js` | `get(key, fallback)` / `set` (JSON), `setRaw` (for keys the game itself reads), `debounced(key, getValue, ms)` | localStorage, every access in try/catch. All our keys start with `tm-huntera-` |
 | `dom.js` | `css(text)`, `onMutation(fn, {raf})`, `toast(x, y, text, ok)`, `recentFlag(ms)` | `css` appends to one `<style id="huntera-tm-style">`. `onMutation` uses **one** shared MutationObserver on `<body>` (childList, subtree, characterData, attributes `hidden/class/title/aria-selected/aria-pressed`). Subscribers run either synchronously with the records (before paint) or once per animation frame (`raf: true`). **Guard every write a subscriber makes**: `setAttribute`/`classList` queue records even when nothing changes, which causes infinite loops. |
 | `game.js` | `game.state` (live GameState), `game.onReady(fn)`, `game.auctionPrice(itemId)`, `game.drawItemIcon(itemId, canvas, count, onMissing)`, `api` (= `window.huntera`), `connectGame()` | GameState lookup: dynamically `import()` every loaded `/chunk-*.js` (URLs from `performance` resource entries) and find the exported class whose prototype has `configureQuickSellItem` + `dispatch`. Patch `proto.dispatch` once per page with a `proto.__tmHooks` list, so the first server message hands over the live instance. Auction prices live in a module-level Map outside GameState. `findAuctionPrice()` finds the exported setter whose source contains `.auction)` + `.clear()`, reads the Map's local name from it, then picks the exported getter `function x(e){return MAP.get(e)}` (`mapGetter`). Item icons: `findItemIcon()` finds a chunk whose source has `stopIcon=X(` (the rare-drop banner), resolves X through that chunk's `import{… as X}from"./chunk-….js"` and imports it. The function draws by setting the canvas background to a sprite blob. `api` holds: `gameState`, `socketService`, `ws`, `send(msg)`, `onMessage(fn)`, `auctionPrice`, plus anything controllers add (`sellAll`, `priceRules`, `testDropAlert`). |
 | `inventory.js` | `SLOT_SELECTOR`, `itemForSlot(slotEl)`, `itemValue(itemId)` | Slot → item: `data-pack=i` → `inventory().slots[i]`, `data-satchel=i` → `.satchel[i]`, `data-equip=name` → `.equipment[name]`. Value, in Hunt Analyzer order: custom `analyzerValues().get(id).value` → the item's mode (`auction` → `game.auctionPrice`, falling back to NPC; `npc`/unset → `npcSellPrices()`). Returns `undefined` when there's no price. |
@@ -54,7 +71,7 @@ Controllers are functions that set up CSS, DOM observers and listeners. Most of 
 | `drop-source.js` | `trackDeaths()`, `dropSource(itemId, at)`, `SETTLE_MS` | Infers the monster an item dropped from (loot messages don't say). Remembers recent monster deaths (`creature-health` ≤ 0, or `creature-disappear` within 2 s of a `creature-hit`), then picks the closest in time whose `cyclopediaCatalog().monsters[].loot` has the item; null when unsure. |
 | `hunt-report.js` | `REPORT_SEL`, `sectionKind(section, all)` → `'damage' \| 'kills' \| 'loot' \| 'supplies' \| null`, `reportSections(win)` | Classifies "Last hunt" sections by their content (`.hunt-report-bar` = damage, `.hunt-report-kill` = kills), then by title regex (EN/PT). Item sections with an unknown title: the first is loot, the second supplies. |
 
-### `src/controllers/` (one feature each)
+### `src/game/controllers/` (one feature each)
 
 | File | Feature | How |
 |---|---|---|
@@ -69,7 +86,7 @@ Controllers are functions that set up CSS, DOM observers and listeners. Most of 
 | `hunt-report-item-tiles.js` | Loot collected and Supplies used shown as compact tiles: icon, name, then `qty × unit \| total` (the total wraps to its own line when it doesn't fit). | Restyles each `.hunt-report-item` into a tile. Exact numbers come from `gs.huntReport().report.loot / .supplies`, matched by name, with a fallback that parses the displayed gold. A ResizeObserver decides whether the line fits or gets the `wrapped` class. |
 | `price-highlights.js` | Inventory slots get a coloured border by item value. A ◈ button in the Inventory header opens a "Price highlights" window with rules (min–max gp → colour), which can be added, deleted and reordered by dragging, plus the "Valuable drop alert" settings (on/off, min value as a custom amount or linked to a rule's min, duration in ms, a Test button). | Uses `itemValue(itemId)` (unit value) and `ruleFor` from `core/price-rules.js`. Marks slots with `data-tm-price` + `--tm-price-color` (guarded writes). Repaints on rAF mutations, on `onPricesChanged`, and every 1 s, because analyzer values change without any DOM change. The window is built in JS to mimic `.inventory-window` styles; it's draggable, brings itself to the front above open windows, and saves its open state and position. Rules are reordered with pointer events on the ⠿ handle. Console: `huntera.priceRules`. |
 | `drop-alerts.js` | A banner at the top centre when a drop is worth at least the alert threshold, styled after the game's "RARE DROP" notice (`app-boss-drop-notice`, compact variant). It stays up for `alert.durationMs`, pauses while hovered, stacks up to 4, and its accent colour comes from the rule that matches the value. | Gets drops from `core/loot-drops.js`. Alerts when `itemValue` (unit) ≥ `max(1, alertThreshold())`. The icon comes from `game.drawItemIcon`. The timer is the lifetime bar's CSS animation (`animationend` closes the banner). Console: `huntera.testDropAlert()` previews it with your most valuable carried item. |
-| `multiview-feed.js` | Inside the Multiview app only: feeds its Live tab with character stats, drops and item icons. | Returns at once without `window.hunteraMultiview` (exposed by `multiview/src/game-preload.js`). Stats are reported when the game gets a stat message (`STAT_MESSAGES`, at most every 50 ms), plus a 1 s poll for the rest (Live updates its cards in place, so bar widths animate) from `gs.playerStats()` (`level`, `experience / experienceNeeded`) and `gs.creature(myPlayerId).vocation`, sent on change, plus HP, mana, regen, `inventory().gold`, capacity and carried weight (sum of `weight × count` in backpack, satchel, equipment; 1/100 oz), hunt loot/waste/balance (`balance-meter.js`; null outside a hunt), XP/h and time to level (`exp-meter.js`), Session Loot worth, stamina, hunt name (`inHunt()`, `instance().scenarioId` in `huntCatalog()`), `death()` and `socket.status()`. Drops come from `onDrop`, with unit value, rule colour and whether the drop alert applies. Icons: asks `needsIcon(id)` once per item, then draws with `game.drawItemIcon` and copies the first frame of the background blob into a 64×64 PNG. |
+| `multiview-feed.js` | Feeds the Live tab with character stats, drops and item icons. | Reports through `window.hunteraMultiview` (exposed by `src/preload/game.js`). Stats are reported when the game gets a stat message (`STAT_MESSAGES`, at most every 50 ms), plus a 1 s poll for the rest (Live updates its cards in place, so bar widths animate) from `gs.playerStats()` (`level`, `experience / experienceNeeded`) and `gs.creature(myPlayerId).vocation`, sent on change, plus HP, mana, regen, `inventory().gold`, capacity and carried weight (sum of `weight × count` in backpack, satchel, equipment; 1/100 oz), hunt loot/waste/balance (`balance-meter.js`; null outside a hunt), XP/h and time to level (`exp-meter.js`), Session Loot worth, stamina, hunt name (`inHunt()`, `instance().scenarioId` in `huntCatalog()`), `death()` and `socket.status()`. Drops come from `onDrop`, with unit value, rule colour and whether the drop alert applies. Icons: asks `needsIcon(id)` once per item, then draws with `game.drawItemIcon` and copies the first frame of the background blob into a 64×64 PNG. |
 | `trade-window-size.js` | The trade window (Store / Npc / Valuables / Auction / RMT) is bigger. | CSS `section.trade-window { width: min(1480px, 96vw); height: min(900px, 90vh) }`: more specific than the game's 1120×680 rule but not `!important`, so the phone layout still wins. |
 
 ## Useful game internals (GameState = `huntera.gameState`)
@@ -82,17 +99,14 @@ Controllers are functions that set up CSS, DOM observers and listeners. Most of 
 
 ## Testing
 
-The user has a Brave DevTools MCP connected to their real game tab.
-- Build a small entry that imports `connectGame` and the module under test, bundle it with `node_modules/.bin/esbuild entry.js --bundle --format=iife --outfile=…` (in the scratchpad), and inject it with `evaluate_script` (`format: "script"`, `sourcePath`).
+- App: copy the project to the scratchpad, point `GAME_URL` at a fake page, and run it with its own data folder: `xvfb-run -a electron <copy> --user-data-dir=<copy>/ud --ozone-platform=x11`.
+- Real game, read-only: the user starts the app with `MULTIVIEW_DEBUG_PORT=9333`; use the DevTools protocol.
+- Tweaks in a browser tab, when the user has a DevTools MCP connected: build a small entry that imports `connectGame` and the module under test, bundle it with `node_modules/.bin/esbuild entry.js --bundle --format=iife --outfile=…` (in the scratchpad), and inject it with `evaluate_script` (`format: "script"`, `sourcePath`).
 - Read state through `window.huntera` / `game.state`, check the DOM, take screenshots.
 - Test copies stay in the tab until it reloads. Remove the UI they added, and restore any localStorage you overwrote.
 
 ## Adding a feature
 
-1. `src/controllers/my-feature.js` exporting `myFeature()`. Use `css`, `onMutation` and `storage` from `core/`, and `game` for state.
-2. Import it in `src/main.js` and add it to `CONTROLLERS` with a one-line comment.
+1. `src/game/controllers/my-feature.js` exporting `myFeature()`. Use `css`, `onMutation` and `storage` from `core/`, and `game` for state.
+2. Import it in `src/game/main.js` and add it to `CONTROLLERS` with a one-line comment.
 3. Bump the **minor** version, run `pnpm build`, and add a row to the controllers table above.
-
-## Multiview app (`multiview/`)
-
-A separate Electron app (own `package.json`, own version) that shows up to 4 game views in one window: a 2×2 overview, a focus mode and a Live tab (character data + drop log of all slots, fed by `multiview-feed.js`). Each slot has its own storage partition (`persist:slotN`), so each logs into a different account. It is a display aid only: it never sends input to a view you aren't looking at, and there are never more than 4 slots (the game's per-person limit). `multiview/README.md` maps its files. Run it with `cd multiview && pnpm start`.
