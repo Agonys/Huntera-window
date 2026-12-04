@@ -60,6 +60,7 @@ pnpm test:unit   # vitest, no Electron
 pnpm test:smoke  # the whole app against a fake game (needs xvfb-run and a build)
 pnpm decisions   # update docs/decisions/README.md
 pnpm run dist    # the Windows installer, into release/ (works on Linux)
+pnpm dist:linux  # the Linux AppImage, into release/
 pnpm release     # check, build and publish the version as a GitHub release
 pnpm check       # all of the above checks
 ```
@@ -183,9 +184,9 @@ hand-built `innerHTML`): **scan → enhance once (mark it) → sync again**.
 
 ## Releasing
 
-- `electron-builder.config.mjs` has the installer, `build/` its icon and `installer.nsh` (skips a check that fails in Wine).
-- By hand: `pnpm release` on a clean, pushed `main`. `--dry-run` does everything but publish. Or on GitHub: Actions → Build → Run workflow; without "Publish" it only builds. Every installed app updates to a published release, so publish only when the user asks.
-- `scripts/release.mts` stops unless `gh` is logged in, the commit is the tip of `origin/main`, `src/` and `build/` have no untracked files, and `latest.yml` is for this version.
+- `electron-builder.config.mjs` has the Windows installer and the Linux AppImage, `build/` the icon and `installer.nsh` (skips a check that fails in Wine). One release holds both; each finds its updates in its own file (`latest.yml`, `latest-linux.yml`). The AppImage has its block map inside.
+- By hand: `pnpm release` on a clean, pushed `main`. `--dry-run` does everything but publish. Or on GitHub: Actions → Build → Run workflow: Windows and Linux build in parallel; without "Publish" it only builds, with it a last job publishes both. Every installed app updates to a published release, so publish only when the user asks.
+- `scripts/release.mts` stops unless `gh` is logged in, the commit is the tip of `origin/main`, `src/` and `build/` have no untracked files, and `latest.yml` and `latest-linux.yml` are for this version.
 - Anything the app needs at runtime is bundled into `dist/`; `node_modules` isn't packed.
 
 ## Adding a feature

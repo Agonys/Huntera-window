@@ -8,6 +8,17 @@ export default {
 
   win: { target: [{ target: 'nsis', arch: ['x64'] }], icon: 'build/icon.png' },
 
+  linux: {
+    target: [{ target: 'AppImage', arch: ['x64'] }],
+    icon: 'build/icon.png',
+    category: 'Game',
+    executableName: 'huntera-multiview',
+    // The window belongs to the menu entry of the AppImage.
+    syncDesktopName: true,
+  },
+
+  appImage: { artifactName: 'Huntera-Multiview.${ext}' },
+
   nsis: {
     artifactName: 'Huntera-Multiview.${ext}',
     oneClick: true,

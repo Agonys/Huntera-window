@@ -1,4 +1,5 @@
-// Checks, builds and publishes the version in package.json.
+// Checks, builds and publishes the version in package.json: the Windows installer and the
+// Linux AppImage, in one release.
 //   --skip-build   publish what is already in release/ (used by the GitHub workflow)
 //   --dry-run      everything but publishing
 import { execFileSync } from 'node:child_process';
@@ -11,8 +12,10 @@ const MAIN_BRANCH = 'main';
 const { version } = JSON.parse(readFileSync(`${ROOT}/package.json`, 'utf8')) as { version: string };
 const tag = `v${version}`;
 const installer = 'release/Huntera-Multiview.exe';
-const updateInfo = 'release/latest.yml';
-const files = [installer, `${installer}.blockmap`, updateInfo];
+const appImage = 'release/Huntera-Multiview.AppImage';
+// The AppImage has its block map inside.
+const updateInfos = ['release/latest.yml', 'release/latest-linux.yml'];
+const files = [installer, `${installer}.blockmap`, appImage, ...updateInfos];
 const builtFolders = ['src', 'build'];
 
 const skipBuild = process.argv.includes('--skip-build');
@@ -64,9 +67,11 @@ function checkFiles(): void {
 
   if (missing.length) stop(`missing ${missing.join(', ')}`);
 
-  const lines = readFileSync(`${ROOT}/${updateInfo}`, 'utf8').split(/\r?\n/);
+  for (const updateInfo of updateInfos) {
+    const lines = readFileSync(`${ROOT}/${updateInfo}`, 'utf8').split(/\r?\n/);
 
-  if (!lines.includes(`version: ${version}`)) stop(`${updateInfo} is not for ${version}`);
+    if (!lines.includes(`version: ${version}`)) stop(`${updateInfo} is not for ${version}`);
+  }
 }
 
 if (!isDryRun) checkGitHubLogin();
@@ -76,6 +81,7 @@ const commit = checkCommit();
 if (!skipBuild) {
   run('pnpm', 'check');
   run('pnpm', 'dist');
+  run('pnpm', 'dist:linux');
 }
 
 checkFiles();

@@ -29,11 +29,9 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y xvfb
       - run: pnpm check
 
-  build:
+  windows:
     needs: check
     runs-on: windows-latest
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6.1.1
@@ -47,15 +45,53 @@ jobs:
       - run: pnpm dist
       - uses: actions/upload-artifact@v7
         with:
-          name: installer
+          name: windows
           path: |
             release/*.exe
             release/*.exe.blockmap
             release/latest.yml
           if-no-files-found: error
           compression-level: 0
+
+  linux:
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6.1.1
+        with:
+          version: 12.23.0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm dist:linux
+      - uses: actions/upload-artifact@v7
+        with:
+          name: linux
+          path: |
+            release/*.AppImage
+            release/latest-linux.yml
+          if-no-files-found: error
+          compression-level: 0
+
+  publish:
+    if: inputs.publish
+    needs: [windows, linux]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - uses: actions/download-artifact@v8
+        with:
+          path: release
+          merge-multiple: true
       - name: Publish release
-        if: inputs.publish
         run: node scripts/release.mts --skip-build
         env:
           GH_TOKEN: ${{ github.token }}

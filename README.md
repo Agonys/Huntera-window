@@ -55,20 +55,30 @@ Electron downloads its Chromium build on first start (~270 MB, into `node_module
 Dev: `MULTIVIEW_DEBUG_PORT=9333 pnpm start` exposes every view over the DevTools
 protocol (`http://127.0.0.1:9333/json/list`).
 
-## Windows installer
+## Installers
 
 ```sh
-pnpm run dist                     # release/Huntera-Multiview.exe, on Linux too
-pnpm release                      # checks, builds and publishes it as a GitHub release
+pnpm run dist                     # release/Huntera-Multiview.exe (Windows), on Linux too
+pnpm dist:linux                   # release/Huntera-Multiview.AppImage (Linux)
+pnpm release                      # checks, builds both and publishes them as a GitHub release
 node scripts/release.mts --dry-run  # the same without publishing
 ```
 
 Or on GitHub: Actions → Build → Run workflow. The installed app updates itself from the
 releases: it downloads in the background and installs when you click Restart or close it.
-The installer isn't signed, so Windows warns about it.
+The Windows installer isn't signed, so Windows warns about it.
 
-The latest installer always has the same link:
-https://github.com/Agonys/Huntera-window/releases/latest/download/Huntera-Multiview.exe
+The latest version always has the same links:
+
+- Windows: https://github.com/Agonys/Huntera-window/releases/latest/download/Huntera-Multiview.exe
+- Linux: https://github.com/Agonys/Huntera-window/releases/latest/download/Huntera-Multiview.AppImage
+
+On Linux the AppImage is the whole app: make it executable (`chmod +x`) and start it. It
+updates by replacing itself, so keep it in a folder you can write to, for example
+`~/Applications`, and link it into your `PATH` to start it by name:
+`ln -s ~/Applications/Huntera-Multiview.AppImage ~/.local/bin/huntera-multiview`. It uses the
+same data folder as `pnpm start` (`~/.config/huntera-multiview`), so the logins are shared, and
+only one of the two can run at a time.
 
 This is an unofficial tool, not made by or connected to Huntera.
 
