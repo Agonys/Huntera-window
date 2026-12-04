@@ -57,7 +57,7 @@ protocol (`http://127.0.0.1:9333/json/list`).
 ## Windows installer
 
 ```sh
-pnpm run dist                     # release/Huntera-Multiview-Setup.exe, on Linux too
+pnpm run dist                     # release/Huntera-Multiview.exe, on Linux too
 pnpm release                      # checks, builds and publishes it as a GitHub release
 node scripts/release.mts --dry-run  # the same without publishing
 ```
@@ -67,7 +67,7 @@ releases: it downloads in the background and installs when you click Restart or 
 The installer isn't signed, so Windows warns about it.
 
 The latest installer always has the same link:
-https://github.com/Agonys/Huntera-window/releases/latest/download/Huntera-Multiview-Setup.exe
+https://github.com/Agonys/Huntera-window/releases/latest/download/Huntera-Multiview.exe
 
 This is an unofficial tool, not made by or connected to Huntera.
 

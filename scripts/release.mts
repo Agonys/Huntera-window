@@ -10,7 +10,7 @@ const MAIN_BRANCH = 'main';
 
 const { version } = JSON.parse(readFileSync(`${ROOT}/package.json`, 'utf8')) as { version: string };
 const tag = `v${version}`;
-const installer = 'release/Huntera-Multiview-Setup.exe';
+const installer = 'release/Huntera-Multiview.exe';
 const updateInfo = 'release/latest.yml';
 const files = [installer, `${installer}.blockmap`, updateInfo];
 const builtFolders = ['src', 'build'];
