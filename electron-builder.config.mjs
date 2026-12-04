@@ -9,7 +9,7 @@ export default {
   win: { target: [{ target: 'nsis', arch: ['x64'] }], icon: 'build/icon.png' },
 
   nsis: {
-    artifactName: 'Huntera-Multiview-Setup-${version}.${ext}',
+    artifactName: 'Huntera-Multiview-Setup.${ext}',
     oneClick: true,
     perMachine: false,
     // The data folder has the logins.
