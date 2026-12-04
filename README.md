@@ -6,7 +6,8 @@ them, and never sends input to a view you aren't looking at.
 
 - **Overview:** grid of the live game views, zoomed out so the game keeps its desktop layout. Clicking a tile opens it; the click never reaches the game.
 - **Settings** (⚙ in the top right corner): the layout, 1×1, 2×1 or 2×2. It is also how many
-  game views are open; closing one with a character in game asks first.
+  game views are open; closing one with a character in game asks first. It also shows the
+  app's version and whether an update is waiting.
 - **Help** (? next to it): hotkeys and everything worth knowing while playing (`src/config/help.ts`).
 - **Accounts and places:** drag a tile onto another one in the overview to swap them, without a
   reload. Clicking a tile's label (or right-clicking a tile or tab) picks which account this place shows; the

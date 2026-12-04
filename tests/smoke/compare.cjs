@@ -4,7 +4,8 @@ function normalize(text) {
   return text
     .replace(/\d{2}:\d{2}:\d{2}/g, 'HH:MM:SS')
     .replace(/\d{4}-\d{2}-\d{2}/g, 'YYYY-MM-DD')
-    .replace(/blob:https:[^"\\)&]+/g, 'blob:URL');
+    .replace(/blob:https:[^"\\)&]+/g, 'blob:URL')
+    .replace(/Version \d+\.\d+\.\d+/g, 'Version X.Y.Z');
 }
 
 // Attribute order and empty classes don't matter.

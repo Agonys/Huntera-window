@@ -21,6 +21,9 @@ export interface OverlayState {
   modal: ModalName | null;
   /** A downloaded version, waiting for a restart. */
   updateVersion: string | null;
+  appVersion: string;
+  /** Installed, so it updates itself; running from source doesn't. */
+  isInstalled: boolean;
 }
 
 export interface LiveUpdate {

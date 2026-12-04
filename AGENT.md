@@ -105,7 +105,7 @@ pnpm check       # all of the above checks
 | `layout/syncSlots.ts` | Opens, closes and orders slots until they fit the settings. |
 | `accounts/` | Which account (partition) is in which place: `swapPlaces`, `showAccountMenu`, `getAccountStatus`. An account is not a place: `Slot.account` is the partition, the index in `appState.slots` the place. |
 | `settings/`, `services/SettingsStore.ts` | Changing the app's settings; saved in `settings.json` in the data folder. `applySettings` asks before it closes a character in game. The window is `SettingsModal` in the overlay. A new setting: `AppSettings`, `DEFAULT_SETTINGS`, `sanitizeSettings`, `SettingsModal`. |
-| `services/Updater.ts`, `confirmUpdate.ts` | Downloads new releases (installed app only); asks before it restarts. |
+| `services/Updater.ts`, `confirmUpdate.ts` | Downloads new releases (installed app only); asks before it restarts. The version and update status are shown at the bottom of `SettingsModal`. |
 | `sendOverlayState.ts` | Sends the `OverlayState` to the overlay. |
 
 `src/preload/game.ts` runs the tweaks in the page (`webFrame.executeJavaScript`, only on the

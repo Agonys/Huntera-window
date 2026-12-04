@@ -25,17 +25,30 @@ function createLayoutPreview(layout: GridLayout): HTMLElement {
   return preview;
 }
 
+function describeUpdates({ updateVersion, isInstalled }: OverlayState): string {
+  if (!isInstalled) return 'Running from source, so it doesn’t update itself.';
+  if (updateVersion) return `${updateVersion} is downloaded and installs when you restart.`;
+
+  return 'Updates itself from the GitHub releases.';
+}
+
 export class SettingsModal {
   private readonly layoutButtons = new Map<GridLayout, HTMLElement>();
+  private readonly version = createNode('h2');
+  private readonly updates = createNode('p');
 
   private readonly modal = new Modal({
     name: 'settings',
     title: 'Settings',
-    children: [this.createLayoutSetting()],
+    children: [this.createLayoutSetting(), this.createVersionInfo()],
   });
 
-  render({ modal, settings }: OverlayState): void {
+  render(state: OverlayState): void {
+    const { modal, settings, appVersion } = state;
+
     this.modal.render(modal);
+    this.version.textContent = `Version ${appVersion}`;
+    this.updates.textContent = describeUpdates(state);
 
     for (const [layout, button] of this.layoutButtons) {
       const isActive = layout === settings.layout;
@@ -59,6 +72,13 @@ export class SettingsModal {
         createNode('p', { text: 'How many game views are open.' }),
         choices,
       ],
+    });
+  }
+
+  private createVersionInfo(): HTMLElement {
+    return createNode('div', {
+      className: 'setting version',
+      children: [this.version, this.updates],
     });
   }
 

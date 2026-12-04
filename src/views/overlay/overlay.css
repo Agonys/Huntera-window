@@ -248,6 +248,12 @@ body.live #ticker {
   font-size: 16px;
   line-height: 1;
 }
+.settings .version {
+  border-top: 1px solid var(--border);
+}
+.settings .version p {
+  margin-bottom: 0;
+}
 .settings .choices {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

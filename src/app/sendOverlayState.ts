@@ -1,3 +1,5 @@
+import { app } from 'electron';
+import { version } from '../../package.json';
 import { CHANNELS } from '../shared/channels';
 import type { OverlayState } from '../shared/types';
 import { getGrid } from './layout/getGrid';
@@ -26,6 +28,9 @@ export function sendOverlayState(): void {
     settings: settings.values,
     modal,
     updateVersion: updater.readyVersion,
+    // See docs/decisions/app/version-from-package-json.md
+    appVersion: version,
+    isInstalled: app.isPackaged,
   };
 
   overlay.webContents.send(CHANNELS.OVERLAY_STATE, state);
