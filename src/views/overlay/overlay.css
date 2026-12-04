@@ -6,6 +6,7 @@
   --muted: #9aa5ce;
   --accent: #7aa2f7;
   --gold: #e0af68;
+  --danger: #f7768e;
 }
 html,
 body {
@@ -84,7 +85,7 @@ body.overview #grid {
   align-items: center;
   gap: 12px;
   /* alert centred while there's room, otherwise right after the tabs */
-  grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(0, 1fr) auto auto;
+  grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(0, 1fr) auto auto auto;
   padding: 0 8px;
   font-size: 14px;
   background: var(--bg);
@@ -180,6 +181,24 @@ body.live #ticker {
 }
 #bar #settings-button {
   grid-column: 5;
+}
+#bar #exit-button {
+  grid-row: 1;
+  grid-column: 6;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  padding: 0;
+  color: color-mix(in srgb, var(--danger) 70%, var(--muted));
+}
+#bar #exit-button svg {
+  width: 17px;
+  height: 17px;
+}
+#bar #exit-button:hover {
+  color: var(--danger);
+  border-color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 12%, #24283b);
 }
 
 /* Settings and help, over the whole app. */
@@ -310,6 +329,42 @@ body.live #ticker {
 .tile.drop-target {
   border-color: var(--gold);
   background: rgba(224, 175, 104, 0.12);
+}
+
+/* Closing the app. */
+.exit-body {
+  padding: 14px 16px 16px;
+}
+.exit-body ul {
+  margin: 0;
+  padding-left: 18px;
+}
+.exit-body li {
+  margin: 4px 0;
+}
+.exit-body .exit-update {
+  margin: 10px 0 0;
+  color: var(--gold);
+}
+.exit-body .actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+.exit-body .actions button {
+  height: 30px;
+  padding: 0 14px;
+}
+.modal button.danger {
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 55%, var(--border));
+}
+.modal button.danger:hover,
+.modal button.danger:focus-visible {
+  color: var(--text);
+  border-color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 25%, #24283b);
 }
 
 /* Help. */

@@ -12,7 +12,7 @@ export const HOTKEYS: Hotkey[] = [
   { keys: ['Ctrl+1', 'Ctrl+2', 'Ctrl+3', 'Ctrl+4'], action: 'Open that window' },
   { keys: ['Ctrl+5'], action: 'Open Live' },
   { keys: ['Ctrl+0', 'Ctrl+`'], action: 'Back to the overview' },
-  { keys: ['Esc'], action: 'Close this help or the settings' },
+  { keys: ['Esc'], action: 'Close this help, the settings or the question before closing the app' },
 ];
 
 export const HELP_SECTIONS: HelpSection[] = [

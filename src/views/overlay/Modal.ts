@@ -4,6 +4,8 @@ import type { ModalName } from '../../shared/types';
 interface ModalOptions {
   name: ModalName;
   title: string;
+  /** For screen readers; "Close <title>" by default. */
+  closeLabel?: string;
   children: Node[];
 }
 
@@ -13,9 +15,14 @@ export class Modal {
   private readonly closeButton: HTMLElement;
   private readonly backdrop: HTMLElement;
 
-  constructor({ name, title, children }: ModalOptions) {
+  constructor({
+    name,
+    title,
+    closeLabel = `Close ${title.toLowerCase()}`,
+    children,
+  }: ModalOptions) {
     this.name = name;
-    this.closeButton = this.createCloseButton(title);
+    this.closeButton = this.createCloseButton(closeLabel);
     this.backdrop = this.createBackdrop(title, children);
 
     document.body.append(this.backdrop);
@@ -56,12 +63,12 @@ export class Modal {
     return backdrop;
   }
 
-  private createCloseButton(title: string): HTMLElement {
+  private createCloseButton(label: string): HTMLElement {
     const button = createNode('button', {
       className: 'close',
       text: '×',
       title: 'Close (Esc)',
-      attributes: { type: 'button', 'aria-label': `Close ${title.toLowerCase()}` },
+      attributes: { type: 'button', 'aria-label': label },
     });
 
     button.addEventListener('click', () => window.multiview.closeModal());

@@ -203,6 +203,20 @@ app.whenReady().then(async () => {
     await run(overlay, 'document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }))');
     await record('help closed', async () => [await helpNow(), layoutNow().at(-1).bounds]);
 
+    // Closing the app.
+    let quits = 0;
+    const quit = app.quit;
+    app.quit = () => { quits += 1; };
+    const exitNow = async () => [await helpNow(), await run(overlay, 'document.querySelector(".modal.exit").outerHTML'), layoutNow().at(-1).bounds, quits];
+    await run(overlay, 'document.getElementById("exit-button").click()');
+    await record('exit open', exitNow);
+    await run(overlay, 'document.querySelector(".exit-body .actions button").click()');
+    await record('exit cancelled', exitNow);
+    await run(overlay, 'document.getElementById("exit-button").click()');
+    await run(overlay, 'document.querySelector(".exit-body .danger").click()');
+    await record('exit confirmed', async () => quits);
+    app.quit = quit;
+
     // Late errors.
     await wait(500);
     steps.errors = errors;

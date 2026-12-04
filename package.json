@@ -1,6 +1,6 @@
 {
   "name": "huntera-multiview",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "private": true,
   "description": "Desktop app for huntera.com.br: up to 4 accounts in one window, with UI tweaks built in.",
   "main": "dist/app/main.js",

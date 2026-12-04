@@ -114,7 +114,7 @@ pnpm check       # all of the above checks
 game's origin), reports the nickname, and exposes `window.hunteraMultiview`.
 
 `src/views/overlay/`: in overview one transparent hit area per tile with its label, plus the
-tab bar and its valuable drops (`AlertTicker`). `makeSwappable` drags tiles, `createAccountButton` (▾), `addAccountMenu` (right-click) and `openAccountMenuOnClick` open the account menu. `Modal` is the base of `SettingsModal` and `HelpModal`; a new modal also needs its name in `ModalName` and `openModal`. While one is open the overlay covers the whole app. `src/views/live/`: character cards
+tab bar and its valuable drops (`AlertTicker`). `makeSwappable` drags tiles, `createAccountButton` (▾), `addAccountMenu` (right-click) and `openAccountMenuOnClick` open the account menu. `Modal` is the base of `SettingsModal`, `HelpModal` and `ExitModal` (asks before closing the app, which then sends `QUIT_APP`); a new modal also needs its name in `ModalName` and `openModal`. While one is open the overlay covers the whole app. `src/views/live/`: character cards
 (`CharacterList` → `CharacterCard` → `VitalBar`), drop log (`DropLog` → `DropRow`, `DropFilters`)
 and `GoldPanel`.
 

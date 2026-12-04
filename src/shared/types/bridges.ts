@@ -5,7 +5,7 @@ import type { DropAlert, ReportedDrop, StoredDrop } from './drop';
 /** The view in front: the overview, the Live tab, or a slot's index. */
 export type FocusedView = 'overview' | 'live' | number;
 
-export type ModalName = 'settings' | 'help';
+export type ModalName = 'settings' | 'help' | 'exit';
 
 export interface TileSize {
   width: number;
@@ -60,6 +60,7 @@ export interface OverlayBridge {
   swapPlaces: (first: number, second: number) => void;
   showAccountMenu: (place: number) => void;
   installUpdate: () => void;
+  quitApp: () => void;
   onAlert: (listener: (alert: DropAlert) => void) => void;
   onState: (listener: (state: OverlayState) => void) => void;
 }

@@ -1,4 +1,4 @@
-import { ipcMain, type WebContents } from 'electron';
+import { app, ipcMain, type WebContents } from 'electron';
 import { CHANNELS } from '../../shared/channels';
 import { rememberName } from '../accounts/rememberName';
 import { showAccountMenu } from '../accounts/showAccountMenu';
@@ -93,6 +93,11 @@ function registerOverlayHandlers(): void {
 
   ipcMain.on(CHANNELS.INSTALL_UPDATE, (event) => {
     if (isOverlay(event.sender)) void confirmUpdate();
+  });
+
+  // The overlay has already asked.
+  ipcMain.on(CHANNELS.QUIT_APP, (event) => {
+    if (isOverlay(event.sender)) app.quit();
   });
 }
 
