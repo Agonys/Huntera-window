@@ -5,6 +5,7 @@ import { settings } from '../services';
 import { appState } from '../state';
 import type { AppSettings } from '../../shared/types';
 import { confirmClosingSlots } from './confirmClosingSlots';
+import { sendGameViewSettings } from './sendGameViewSettings';
 
 let isAsking = false;
 
@@ -28,4 +29,5 @@ export async function applySettings(newSettings: AppSettings): Promise<void> {
   // See docs/decisions/app/accounts-and-places.md
   settings.save({ ...newSettings, accountNames: settings.values.accountNames });
   syncSlots();
+  sendGameViewSettings();
 }

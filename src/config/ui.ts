@@ -12,10 +12,14 @@ export const GRID_LAYOUTS = {
   '2x2': { columns: 2, rows: 2 },
 } as const;
 
+/** The choices in the settings; 0 leaves the game's own limit (60). */
+export const FRAME_RATE_LIMITS = [0, 30, 20, 15] as const;
+
 export const DEFAULT_SETTINGS: AppSettings = {
   layout: '2x2',
   accounts: [0, 1, 2, 3],
   accountNames: ['', '', '', ''],
+  gameViews: { floatingTexts: true, frameRateLimit: 0, showFrameRate: false },
 };
 
 export const APP_COLORS = {

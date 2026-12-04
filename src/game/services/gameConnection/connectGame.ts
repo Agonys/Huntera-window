@@ -4,6 +4,7 @@ import { logger } from '../logger';
 import { findAuctionPrice } from './findAuctionPrice';
 import { findItemIcon } from './findItemIcon';
 import { api, game } from './game';
+import { hookGameScene } from './hookGameScene';
 import { hookGameState } from './hookGameState';
 
 let hasSearchedGameCode = false;
@@ -53,4 +54,5 @@ export function connectGame(): void {
   window.huntera = api;
 
   void tryConnect(0);
+  hookGameScene();
 }

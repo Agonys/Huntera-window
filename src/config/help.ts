@@ -41,6 +41,15 @@ export const HELP_SECTIONS: HelpSection[] = [
     ],
   },
   {
+    title: 'Game windows (⚙)',
+    notes: [
+      'Floating texts: damage, healing and experience numbers, spell words and speech over the map. The chat still shows everything.',
+      'A hidden or covered window skips them anyway, so it doesn’t show hundreds at once when you come back.',
+      'Frame rate: how often every window draws. The game draws 60 times a second; 30, 20 or 15 saves CPU, GPU and memory, most of all in the overview.',
+      'The frame rate counter shows the frames per second in the bottom left corner of every window.',
+    ],
+  },
+  {
     title: 'Live',
     notes: [
       'Every open character: health, mana, stamina, hunt, experience and gold, and a list of what they drop.',

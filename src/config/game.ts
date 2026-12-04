@@ -3,6 +3,22 @@ export const GAME_CONNECTION = {
   RETRY_MS: 2000,
 } as const;
 
+/** The world scene's chunk may load only when a character enters the game. */
+export const GAME_SCENE = {
+  RETRY_MS: 2000,
+  /** Then it's a warning, and the search goes on slower. */
+  WARN_AFTER_ATTEMPTS: 300,
+  SLOW_RETRY_MS: 10_000,
+} as const;
+
+export const FRAMES = {
+  /** No frame for this long: the view is hidden or covered. */
+  PAUSE_MS: 500,
+  /** After a pause the game works off what came in meanwhile. */
+  CATCH_UP_MS: 1000,
+  COUNTER_UPDATE_MS: 1000,
+} as const;
+
 export const PRICE_RULES = {
   SAVE_DELAY_MS: 250,
   DEFAULT_RULE: { min: 1000, max: 9999, color: '#9ece6a' },

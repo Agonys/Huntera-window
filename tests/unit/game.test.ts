@@ -9,6 +9,7 @@ import { lootDrops } from '../../src/game/services/lootDrops';
 import { findPriceRule, getAlertThreshold, priceState } from '../../src/game/services/priceRules';
 import type { GameMessage, GameState } from '../../src/game/types';
 import { formatAmount } from '../../src/game/utils/formatAmount';
+import { isCatchingUp } from '../../src/game/utils/isCatchingUp';
 
 const START = 1_000_000;
 const HOUR = 3_600_000;
@@ -248,5 +249,22 @@ describe('drops and balance', () => {
       unsold: 600,
       estimate: 590,
     });
+  });
+});
+
+describe('isCatchingUp', () => {
+  const now = 100_000;
+
+  it('is not while the view draws', () => {
+    expect(isCatchingUp({ now, lastFrameAt: now - 16, resumedAt: now - 60_000 })).toBe(false);
+  });
+
+  it('is while the view draws no frames', () => {
+    expect(isCatchingUp({ now, lastFrameAt: now - 600, resumedAt: now - 60_000 })).toBe(true);
+  });
+
+  it('is for a moment after the view draws again', () => {
+    expect(isCatchingUp({ now, lastFrameAt: now - 16, resumedAt: now - 200 })).toBe(true);
+    expect(isCatchingUp({ now, lastFrameAt: now - 16, resumedAt: now - 1200 })).toBe(false);
   });
 });

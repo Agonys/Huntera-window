@@ -14,6 +14,14 @@ const bridge: GameBridge = {
   drop: (drop) => ipcRenderer.send(CHANNELS.DROP, drop),
   needsIcon: (itemId) => ipcRenderer.invoke(CHANNELS.NEEDS_ICON, itemId),
   icon: (itemId, dataUrl) => ipcRenderer.send(CHANNELS.ICON, itemId, dataUrl),
+
+  onSettings: (listener) => {
+    ipcRenderer.on(CHANNELS.GAME_VIEW_SETTINGS, (_event, settings) => listener(settings));
+
+    void ipcRenderer.invoke(CHANNELS.GET_GAME_VIEW_SETTINGS).then((settings) => {
+      if (settings) listener(settings);
+    });
+  },
 };
 
 function runTweaks(): void {

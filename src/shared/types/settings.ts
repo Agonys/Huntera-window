@@ -1,7 +1,18 @@
-import type { GRID_LAYOUTS } from '../../config/ui';
+import type { FRAME_RATE_LIMITS, GRID_LAYOUTS } from '../../config/ui';
 
 /** Columns × rows of the overview; also how many slots are open. */
 export type GridLayout = keyof typeof GRID_LAYOUTS;
+
+/** Frames per second of a game view; 0 leaves the game's own limit. */
+export type FrameRateLimit = (typeof FRAME_RATE_LIMITS)[number];
+
+/** What every game view gets: the tweaks apply them in the page. */
+export interface GameViewSettings {
+  /** Damage, healing and experience numbers, spell words and speech over the map. */
+  floatingTexts: boolean;
+  frameRateLimit: FrameRateLimit;
+  showFrameRate: boolean;
+}
 
 export interface AppSettings {
   layout: GridLayout;
@@ -9,6 +20,7 @@ export interface AppSettings {
   accounts: number[];
   /** The last character name of each account; empty when unknown. */
   accountNames: string[];
+  gameViews: GameViewSettings;
 }
 
 export interface Grid {

@@ -11,7 +11,7 @@ import { changeSettings } from '../settings/changeSettings';
 import { closeModal } from '../navigation/closeModal';
 import { openModal } from '../navigation/openModal';
 import { sendOverlayState } from '../sendOverlayState';
-import { type IconStore, liveUpdates } from '../services';
+import { type IconStore, liveUpdates, settings } from '../services';
 import { appState, type Slot } from '../state';
 import { handleDrop } from './handleDrop';
 import { readTweaks } from './readTweaks';
@@ -53,6 +53,10 @@ function registerGameHandlers(): void {
   ipcMain.on(CHANNELS.DROP, (event, message: unknown) => {
     if (findSlot(event.sender)) handleDrop(message);
   });
+
+  ipcMain.handle(CHANNELS.GET_GAME_VIEW_SETTINGS, (event) =>
+    findSlot(event.sender) ? settings.values.gameViews : null,
+  );
 }
 
 function registerIconHandlers(iconStore: IconStore): void {

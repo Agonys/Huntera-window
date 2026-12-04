@@ -4,6 +4,8 @@ import {
   CollapsibleWindowsController,
   DispatchMiddleClickController,
   DropAlertsController,
+  FloatingTextsController,
+  FrameRateController,
   HuntLootListController,
   HuntReportColumnsController,
   HuntReportItemTilesController,
@@ -36,6 +38,8 @@ function start(): void {
     new DropAlertsController(),
     new TradeWindowSizeController(),
     new MultiviewFeedController(),
+    new FloatingTextsController(),
+    new FrameRateController(),
   ]);
 
   logger.info(`started: ${registry.loadedNames.join(', ')}`);

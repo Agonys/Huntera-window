@@ -203,6 +203,30 @@ app.whenReady().then(async () => {
     await run(overlay, 'document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }))');
     await record('help closed', async () => [await helpNow(), layoutNow().at(-1).bounds]);
 
+    // Game view settings: floating texts, frame rate limit and counter.
+    const gameView = games()[0].webContents;
+    const sceneNow = () => run(gameView, '({ texts: window.fakeScene.texts, limit: window.fakeScene.game.loop.fpsLimit, counter: /^(\\d+|–) FPS$/.test(document.querySelector(".tm-frame-rate")?.textContent ?? "") })');
+    const hasCounter = (isShown) => run(gameView, `!!document.querySelector(".tm-frame-rate") === ${isShown}`);
+    const chooseSetting = (title, index) => run(overlay, `document.querySelector('[aria-label="${title}"] .choice:nth-child(${index})').click()`);
+    const showTexts = () => run(gameView, 'window.fakeScene.showSayById(1, "spell", "exura ico"), window.fakeScene.queueMergedFloat({}, "hit", 25), window.fakeScene.showFloatingText(1, 0, 0, "-40")');
+    await showTexts();
+    await record('floating texts shown', sceneNow);
+    await run(overlay, 'document.getElementById("settings-button").click()');
+    await chooseSetting('Floating texts', 2);
+    await chooseSetting('Frame rate', 2);
+    await chooseSetting('Frame rate counter', 1);
+    await record('game view settings changed', () => run(overlay, 'document.querySelector(".modal.settings").outerHTML'));
+    await until(() => hasCounter(true));
+    await showTexts();
+    await record('floating texts off, 30 FPS, counter', sceneNow, 1500);
+    await chooseSetting('Floating texts', 1);
+    await chooseSetting('Frame rate', 1);
+    await chooseSetting('Frame rate counter', 2);
+    await until(() => hasCounter(false));
+    await showTexts();
+    await record('game view settings back', sceneNow);
+    await run(overlay, 'window.multiview.closeModal()');
+
     // Closing the app.
     let quits = 0;
     const quit = app.quit;

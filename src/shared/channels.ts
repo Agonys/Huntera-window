@@ -5,6 +5,8 @@ export const CHANNELS = {
   DROP: 'drop',
   NEEDS_ICON: 'needs-icon',
   ICON: 'icon',
+  GAME_VIEW_SETTINGS: 'game-view-settings',
+  GET_GAME_VIEW_SETTINGS: 'get-game-view-settings',
   FOCUS_SLOT: 'focus-slot',
   SHOW_LIVE: 'live',
   SHOW_OVERVIEW: 'overview',

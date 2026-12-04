@@ -1,5 +1,5 @@
 import type { Character } from './character';
-import type { AppSettings, Grid } from './settings';
+import type { AppSettings, GameViewSettings, Grid } from './settings';
 import type { DropAlert, ReportedDrop, StoredDrop } from './drop';
 
 /** The view in front: the overview, the Live tab, or a slot's index. */
@@ -41,6 +41,8 @@ export interface GameBridge {
   drop: (drop: ReportedDrop) => void;
   needsIcon: (itemId: number) => Promise<boolean>;
   icon: (itemId: number, dataUrl: string) => void;
+  /** Now, and again on every change. */
+  onSettings: (listener: (settings: GameViewSettings) => void) => void;
 }
 
 /** `window.live` in the Live tab. */

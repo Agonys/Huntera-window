@@ -1,6 +1,7 @@
-import { GRID_LAYOUTS } from '../../config/ui';
+import { FRAME_RATE_LIMITS, GRID_LAYOUTS } from '../../config/ui';
 import { createNode } from '../../shared/dom';
-import type { GridLayout, OverlayState } from '../../shared/types';
+import type { GameViewSettings, GridLayout, OverlayState } from '../../shared/types';
+import { ChoiceSetting } from './ChoiceSetting';
 import { Modal } from './Modal';
 
 const ACTIVE_CLASS = 'active';
@@ -25,6 +26,15 @@ function createLayoutPreview(layout: GridLayout): HTMLElement {
   return preview;
 }
 
+const ON_OFF = [
+  { value: true, label: 'On' },
+  { value: false, label: 'Off' },
+];
+
+function describeFrameRateLimit(limit: number): string {
+  return limit ? String(limit) : 'Game';
+}
+
 function describeUpdates({ updateVersion, isInstalled }: OverlayState): string {
   if (!isInstalled) return 'Running from source, so it doesn’t update itself.';
   if (updateVersion) return `${updateVersion} is downloaded and installs when you restart.`;
@@ -36,11 +46,43 @@ export class SettingsModal {
   private readonly layoutButtons = new Map<GridLayout, HTMLElement>();
   private readonly version = createNode('h2');
   private readonly updates = createNode('p');
+  private gameViews: GameViewSettings | null = null;
+
+  private readonly floatingTexts = new ChoiceSetting({
+    title: 'Floating texts',
+    description: 'Damage, healing and experience numbers, spell words and speech over the map.',
+    choices: ON_OFF,
+    onChoose: (floatingTexts) => this.changeGameViews({ floatingTexts }),
+  });
+
+  private readonly frameRateLimit = new ChoiceSetting({
+    title: 'Frame rate',
+    description: 'How often each game view draws. Less saves CPU, GPU and memory.',
+    choices: FRAME_RATE_LIMITS.map((limit) => ({
+      value: limit,
+      label: describeFrameRateLimit(limit),
+      title: limit ? `${limit} frames per second` : 'As the game sets it: 60 frames per second',
+    })),
+    onChoose: (frameRateLimit) => this.changeGameViews({ frameRateLimit }),
+  });
+
+  private readonly showFrameRate = new ChoiceSetting({
+    title: 'Frame rate counter',
+    description: 'Frames per second in the bottom left corner of every game view.',
+    choices: ON_OFF,
+    onChoose: (showFrameRate) => this.changeGameViews({ showFrameRate }),
+  });
 
   private readonly modal = new Modal({
     name: 'settings',
     title: 'Settings',
-    children: [this.createLayoutSetting(), this.createVersionInfo()],
+    children: [
+      this.createLayoutSetting(),
+      this.floatingTexts.element,
+      this.frameRateLimit.element,
+      this.showFrameRate.element,
+      this.createVersionInfo(),
+    ],
   });
 
   render(state: OverlayState): void {
@@ -49,6 +91,10 @@ export class SettingsModal {
     this.modal.render(modal);
     this.version.textContent = `Version ${appVersion}`;
     this.updates.textContent = describeUpdates(state);
+    this.gameViews = settings.gameViews;
+    this.floatingTexts.render(settings.gameViews.floatingTexts);
+    this.frameRateLimit.render(settings.gameViews.frameRateLimit);
+    this.showFrameRate.render(settings.gameViews.showFrameRate);
 
     for (const [layout, button] of this.layoutButtons) {
       const isActive = layout === settings.layout;
@@ -56,6 +102,14 @@ export class SettingsModal {
       button.classList.toggle(ACTIVE_CLASS, isActive);
       button.setAttribute('aria-pressed', String(isActive));
     }
+  }
+
+  private changeGameViews(change: Partial<GameViewSettings>): void {
+    if (!this.gameViews) return;
+
+    // A second click may come before the state of the first.
+    this.gameViews = { ...this.gameViews, ...change };
+    window.multiview.changeSettings({ gameViews: this.gameViews });
   }
 
   private createLayoutSetting(): HTMLElement {

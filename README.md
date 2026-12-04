@@ -8,6 +8,10 @@ them, and never sends input to a view you aren't looking at.
 - **Settings** (⚙ at the right end of the tab bar): the layout, 1×1, 2×1 or 2×2. It is also how many
   game views are open; closing one with a character in game asks first. It also shows the
   app's version and whether an update is waiting.
+- **Game views** (also in ⚙), for all of them at once: floating texts over the map (damage,
+  healing and experience numbers, spell words, speech) on or off, a frame rate limit (30, 20 or
+  15 per second instead of the game's 60; less saves CPU, GPU and memory) and a frame rate counter. A hidden or covered
+  view never creates floating texts, so it doesn't show hundreds at once when it's back.
 - **Help** (? next to it): hotkeys and everything worth knowing while playing (`src/config/help.ts`).
 - **Close the app** (the red button in the top right corner): asks first, because free accounts stop
   when their game view closes; premium accounts keep hunting, or train offline in a city.

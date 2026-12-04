@@ -106,7 +106,7 @@ pnpm check       # all of the above checks
 | `services/LogFile.ts`, `services/logger.ts` | The log file, and how the app writes to it. An unclean end is kept as `logs/crash-*.log` on the next start. |
 | `layout/syncSlots.ts` | Opens, closes and orders slots until they fit the settings. |
 | `accounts/` | Which account (partition) is in which place: `swapPlaces`, `showAccountMenu`, `getAccountStatus`. An account is not a place: `Slot.account` is the partition, the index in `appState.slots` the place. |
-| `settings/`, `services/SettingsStore.ts` | Changing the app's settings; saved in `settings.json` in the data folder. `applySettings` asks before it closes a character in game. The window is `SettingsModal` in the overlay. A new setting: `AppSettings`, `DEFAULT_SETTINGS`, `sanitizeSettings`, `SettingsModal`. |
+| `settings/`, `services/SettingsStore.ts` | Changing the app's settings; saved in `settings.json` in the data folder. `applySettings` asks before it closes a character in game. The window is `SettingsModal` in the overlay (`ChoiceSetting` for a row of buttons). A new setting: `AppSettings`, `DEFAULT_SETTINGS`, `sanitizeSettings`, `SettingsModal`. `AppSettings.gameViews` goes to every game view (`sendGameViewSettings`, and `GET_GAME_VIEW_SETTINGS` when a page loads); the tweaks read it from `viewSettings`. |
 | `services/Updater.ts`, `confirmUpdate.ts` | Downloads new releases (installed app only); asks before it restarts. The version and update status are shown at the bottom of `SettingsModal`. |
 | `sendOverlayState.ts` | Sends the `OverlayState` to the overlay. |
 
@@ -135,7 +135,9 @@ hand-built `innerHTML`): **scan → enhance once (mark it) → sync again**.
 | `services/logger`, `services/storage` | `[huntera-tm]` console output, as text, so it ends up in the session log; guarded localStorage with the `tm-huntera-` prefix. |
 | `services/addStyles` | Adds CSS to our one `<style>`. |
 | `services/domObserver` | One shared MutationObserver on `<body>`: `onChange` (at once, with the records, before paint) and `onChangedFrame` (once per animation frame). **Guard every write a listener makes.** |
-| `services/gameConnection/` | `game.state` (live GameState), `game.onReady`, `game.auctionPrice`, `game.drawItemIcon`, `api` (= `window.huntera`: `auctionPrice`, `priceRules`, `testDropAlert`). Found by shape. |
+| `services/gameConnection/` | `game.state` (live GameState), `game.onReady`, `game.auctionPrice`, `game.drawItemIcon`, `api` (= `window.huntera`: `auctionPrice`, `priceRules`, `testDropAlert`). Found by shape. `gameScene` (`hookGameScene`): the map's Phaser scene, `instance`, `onInstance`, `skipMethods`. |
+| `services/viewSettings` | The app's settings for game views (`AppSettings.gameViews`), now and on every change. |
+| `services/frameMonitor` | Whether the page draws frames: `isCatchingUp()` while it's hidden and for a second after. |
 | `services/priceRules` | `priceState` (rules, alert settings, window), shared by price highlights and drop alerts. |
 | `services/lootDrops` | `onDrop(item, count, 'looted' \| 'session')` for every hunt drop. |
 | `services/DropSource` | Which monster a drop came from. |
@@ -164,6 +166,8 @@ hand-built `innerHTML`): **scan → enhance once (mark it) → sync again**.
 | `DropAlerts` | A banner for valuable drops, like the game's "RARE DROP". | `createAlertCard`; unit value ≥ the alert threshold. `huntera.testDropAlert()` shows a sample. |
 | `TradeWindowSize` | Bigger trade window. | CSS only, not `!important`, so the phone layout still wins. |
 | `MultiviewFeed` | Reports characters, drops and item icons to the Live tab. | `CharacterReader` reads, `CharacterReporter` sends on change, `IconReporter` sends each icon once. |
+| `FloatingTexts` | Floating texts over the map off (app settings), and never while the view catches up after being hidden. | `gameScene.skipMethods` on the scene's text methods. |
+| `FrameRate` | Frame rate limit and counter (app settings). | Phaser's `loop.setFPSLimit`; counts the game's own steps. |
 
 ## Useful game internals (GameState = `game.state`)
 
@@ -171,6 +175,7 @@ hand-built `innerHTML`): **scan → enhance once (mark it) → sync again**.
 - Loot messages (on `gs.socket.messages$`): `loot-drop {item}`, `loot-add {item}` / `loot-remove {uid}` / `loot-update {slots}` (Session Loot, signal `gs.loot()`), `hunt-analyzer-update` (session totals of items you took).
 - Methods: `configureQuickSellItem(id, enabled, dest)`, `setAnalyzerValue(id, mode, value)`.
 - Server messages are handled in `GameState.dispatch(msg)`.
+- The map is a Phaser 4 scene (`gameScene.instance`): `game.loop` (`setFPSLimit`, `callback`), `sayTexts`, `tweens`, `textures`. Floating texts: `queueMergedFloat` → `showFloatingText`, `showSayById` → `showIncantation` / `showSpeech`.
 - To find how something works, fetch the loaded chunks and grep them in the page: `fetch(url).then(r => r.text())` over `performance.getEntriesByType('resource')`.
 
 ## Testing

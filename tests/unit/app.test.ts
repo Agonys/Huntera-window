@@ -3,6 +3,8 @@ import { sanitizeCharacter } from '../../src/app/ipc/sanitizeCharacter';
 import { sanitizeDrop } from '../../src/app/ipc/sanitizeDrop';
 import { DropStore } from '../../src/app/services/DropStore';
 import { IconStore } from '../../src/app/services/IconStore';
+import { sanitizeSettings } from '../../src/app/utils/sanitizeSettings';
+import { DEFAULT_SETTINGS } from '../../src/config/ui';
 import type { Drop } from '../../src/shared/types';
 
 const DROP: Drop = {
@@ -81,5 +83,30 @@ describe('sanitizeCharacter', () => {
       gold: null,
       online: false,
     });
+  });
+});
+
+describe('sanitizeSettings', () => {
+  it('adds the game view settings to settings saved before they existed', () => {
+    const saved = { layout: '2x1', accounts: [3, 2, 1, 0], accountNames: ['a', 'b', 'c', 'd'] };
+
+    expect(sanitizeSettings(saved, DEFAULT_SETTINGS)).toEqual({
+      ...saved,
+      gameViews: { floatingTexts: true, frameRateLimit: 0, showFrameRate: false },
+    });
+  });
+
+  it('keeps valid game view settings and drops the rest', () => {
+    const gameViews = { floatingTexts: false, frameRateLimit: 60, showFrameRate: 'yes' };
+
+    expect(sanitizeSettings({ gameViews }, DEFAULT_SETTINGS).gameViews).toEqual({
+      floatingTexts: false,
+      frameRateLimit: 0,
+      showFrameRate: false,
+    });
+
+    const valid = { floatingTexts: true, frameRateLimit: 30, showFrameRate: true };
+
+    expect(sanitizeSettings({ gameViews: valid }, DEFAULT_SETTINGS).gameViews).toEqual(valid);
   });
 });

@@ -14,3 +14,4 @@ export {
 } from './huntReport';
 export { getSessionLootCoins, getSessionLootWorth } from './sessionLoot';
 export { showToast } from './showToast';
+export { isCatchingUp } from './isCatchingUp';

@@ -2,6 +2,8 @@ export { AdventuresScrollController } from './AdventuresScroll/AdventuresScrollC
 export { CollapsibleWindowsController } from './CollapsibleWindows/CollapsibleWindowsController';
 export { DispatchMiddleClickController } from './DispatchMiddleClick/DispatchMiddleClickController';
 export { DropAlertsController } from './DropAlerts/DropAlertsController';
+export { FloatingTextsController } from './FloatingTexts/FloatingTextsController';
+export { FrameRateController } from './FrameRate/FrameRateController';
 export { HuntLootListController } from './HuntLootList/HuntLootListController';
 export { HuntReportColumnsController } from './HuntReportColumns/HuntReportColumnsController';
 export { HuntReportItemTilesController } from './HuntReportItemTiles/HuntReportItemTilesController';
