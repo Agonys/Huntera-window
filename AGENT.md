@@ -185,6 +185,7 @@ hand-built `innerHTML`): **scan → enhance once (mark it) → sync again**.
 
 - `electron-builder.config.mjs` has the installer, `build/` its icon and `installer.nsh` (skips a check that fails in Wine).
 - By hand: `pnpm release` on a clean, pushed `main`. `--dry-run` does everything but publish. Or on GitHub: Actions → Build → Run workflow; without "Publish" it only builds. Every installed app updates to a published release, so publish only when the user asks.
+- `scripts/release.mts` stops unless `gh` is logged in, the commit is the tip of `origin/main`, `src/` and `build/` have no untracked files, and `latest.yml` is for this version.
 - Anything the app needs at runtime is bundled into `dist/`; `node_modules` isn't packed.
 
 ## Adding a feature
