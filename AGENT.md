@@ -81,6 +81,7 @@ pnpm check       # all of the above checks
 | `src/game/` | The tweaks, bundled into `dist/tweaks.js` |
 | `docs/decisions/` | Why some of the code is the way it is, one decision per file |
 | `scripts/` | The index of the decisions, and the release |
+| `install.sh` | Linux install with `curl … \| sh`: the latest AppImage, `~/.local/bin/huntera-multiview`, the menu entry; `--uninstall`. The menu entry's file name must match `desktopName` in `package.json`. |
 | `tests/unit/`, `tests/smoke/` | See "Testing" |
 
 ## App (`src/app/`)

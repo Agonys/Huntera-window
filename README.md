@@ -73,12 +73,20 @@ The latest version always has the same links:
 - Windows: https://github.com/Agonys/Huntera-window/releases/latest/download/Huntera-Multiview.exe
 - Linux: https://github.com/Agonys/Huntera-window/releases/latest/download/Huntera-Multiview.AppImage
 
-On Linux the AppImage is the whole app: make it executable (`chmod +x`) and start it. It
-updates by replacing itself, so keep it in a folder you can write to, for example
-`~/Applications`, and link it into your `PATH` to start it by name:
-`ln -s ~/Applications/Huntera-Multiview.AppImage ~/.local/bin/huntera-multiview`. It uses the
-same data folder as `pnpm start` (`~/.config/huntera-multiview`), so the logins are shared, and
-only one of the two can run at a time.
+On Linux, install it with one command (for your user only, no sudo):
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Agonys/Huntera-window/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/Agonys/Huntera-window/main/install.sh | sh -s -- --uninstall
+```
+
+[`install.sh`](install.sh) puts the AppImage in `~/.local/share/huntera-multiview/`, the command
+`huntera-multiview` in `~/.local/bin/`, and an entry in the app menu. The AppImage updates by
+replacing itself. Uninstalling keeps the logins. `HUNTERA_APPIMAGE=release/Huntera-Multiview.AppImage sh install.sh`
+installs a local build instead.
+
+The app uses the same data folder as `pnpm start` (`~/.config/huntera-multiview`), so the logins
+are shared, and only one of the two can run at a time.
 
 This is an unofficial tool, not made by or connected to Huntera.
 
