@@ -195,10 +195,12 @@ body.live #ticker {
 #bar .update {
   grid-column: 3;
   justify-self: end;
+}
+.update {
   color: var(--gold);
   border-color: var(--gold);
 }
-#bar .update.pending {
+.update.pending {
   display: flex;
   align-items: center;
   height: 30px;
@@ -292,6 +294,10 @@ body.live #ticker {
 .modal p {
   margin: 2px 0 10px;
   color: var(--muted);
+}
+/* Paragraphs of one description stay together. */
+.modal p:has(+ p) {
+  margin-bottom: 0;
 }
 .settings .setting {
   padding: 14px 16px 16px;
@@ -526,7 +532,20 @@ body.live #ticker {
 .whats-new li {
   margin: 4px 0;
 }
-.settings .whats-new-button {
+.settings .version-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
   margin-top: 10px;
+}
+.settings .version-actions button {
   padding: 5px 12px;
+}
+.settings .version-actions .update.pending {
+  height: 28px;
+}
+.settings .check-updates-button:disabled {
+  opacity: 0.5;
+  cursor: default;
 }

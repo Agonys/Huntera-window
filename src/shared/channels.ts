@@ -20,6 +20,7 @@ export const CHANNELS = {
   SWAP_PLACES: 'swap-places',
   SHOW_ACCOUNT_MENU: 'show-account-menu',
   INSTALL_UPDATE: 'install-update',
+  CHECK_FOR_UPDATES: 'check-for-updates',
   QUIT_APP: 'quit-app',
   OVERLAY_STATE: 'state',
   OVERLAY_ALERT: 'alert',

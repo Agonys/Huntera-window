@@ -8,6 +8,7 @@ import { LootPresetStore } from '../../src/app/services/LootPresetStore';
 import { sanitizeSettings } from '../../src/app/utils/sanitizeSettings';
 import { DEFAULT_SETTINGS } from '../../src/config/ui';
 import type { Drop } from '../../src/shared/types';
+import { describeUpdates } from '../../src/views/overlay/describeUpdates';
 import { getUpdateBadge } from '../../src/views/overlay/getUpdateBadge';
 
 const DROP: Drop = {
@@ -96,6 +97,7 @@ describe('sanitizeSettings', () => {
     expect(sanitizeSettings(saved, DEFAULT_SETTINGS)).toEqual({
       ...saved,
       gameViews: { floatingTexts: true, frameRateLimit: 0, showFrameRate: false },
+      interactiveOverview: false,
     });
   });
 
@@ -193,5 +195,41 @@ describe('LootPresetStore', () => {
     expect(store.delete('unknown')).toBe(false);
     expect(store.delete(latest.id)).toBe(true);
     expect(store.presets.map(({ character }) => character)).toEqual(['Bob']);
+  });
+});
+
+describe('describeUpdates', () => {
+  const idle = { updateVersion: null, updateActivity: null, updateResult: null, isInstalled: true };
+
+  it('says how the last check ended', () => {
+    expect(describeUpdates(idle)).toBe('Updates itself from the GitHub releases.');
+
+    expect(describeUpdates({ ...idle, updateResult: 'up-to-date' })).toBe(
+      'You have the newest version.',
+    );
+
+    expect(describeUpdates({ ...idle, updateResult: 'failed' })).toBe(
+      'The check failed. Try again later.',
+    );
+  });
+
+  it('puts a running check, a download and a ready version first', () => {
+    const checking = {
+      ...idle,
+      updateResult: 'up-to-date',
+      updateActivity: { kind: 'checking' },
+    } as const;
+
+    expect(describeUpdates(checking)).toBe('Checking for updates…');
+
+    expect(describeUpdates({ ...idle, updateVersion: '1.8.0', updateResult: 'failed' })).toBe(
+      '1.8.0 is downloaded and installs when you restart.',
+    );
+  });
+
+  it('never updates when running from source', () => {
+    expect(describeUpdates({ ...idle, isInstalled: false })).toBe(
+      'Running from source, so it doesn’t update itself.',
+    );
   });
 });

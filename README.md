@@ -5,9 +5,11 @@ built into every game view. It's a display aid: it shows the views and switches 
 them, and never sends input to a view you aren't looking at.
 
 - **Overview:** grid of the live game views, zoomed out so the game keeps its desktop layout. Clicking a tile opens it; the click never reaches the game.
+- **Interactive mode** (⚙): the overview's tiles are played in place instead. Mouse and keyboard go to the tile under the mouse; tabs and `Ctrl+1…4` open one full size. Tile labels and dragging tiles are off in this mode; tabs keep the account menu.
 - **Settings** (⚙ at the right end of the tab bar): the layout, 1×1, 2×1 or 2×2. It is also how many
   game views are open; closing one with a character in game asks first. It also shows the
-  app's version and whether an update is waiting.
+  app's version and whether an update is waiting, and **Check for updates** looks for one now
+  (a version that is found downloads by itself).
 - **Game views** (also in ⚙), for all of them at once: floating texts over the map (damage,
   healing and experience numbers, spell words, speech) on or off, a frame rate limit (30, 20 or
   15 per second instead of the game's 60; less saves CPU, GPU and memory) and a frame rate counter. A hidden or covered
@@ -37,10 +39,11 @@ them, and never sends input to a view you aren't looking at.
 - **Separate logins:** each account has its own persistent storage partition
   (`persist:slot1…4`), so cookies (`tw_session`) and localStorage are per account, like four
   browser profiles. Data lives in `~/.config/huntera-multiview/Partitions/slotN`.
-- Slots are labelled `Huntera - <nickname>` (just `Huntera` until a character is in game); in overview the label sits in the tile's corner nearest the middle of the window.
-- Hidden slots keep running (`backgroundThrottling: false`) at their overview size and zoom, so
-  switching re-renders one view instead of four. Only the focused slot plays
-  sound; everything is muted in the overview.
+- Slots are labelled with the character's name (`No character` until one is in game); in overview the label sits in the tile's corner nearest the middle of the window.
+- Slots keep running when you can't see them (`backgroundThrottling: false`). In focus mode all
+  views are full size and stacked, so switching between slots is instant; views change size
+  only behind a spinner, going to or from the overview. Only the focused slot plays sound;
+  everything is muted in the overview.
 - Links that open a new tab (Twitch, Discord…) go to your system browser.
 - **Loot presets:** in the game, Hunt → Prepare your hunt → Possible loot → **Save rules** keeps
   that hunt's loot rules (picked up or not; Sell, Depot, Guild or nothing) with the character's

@@ -11,7 +11,7 @@ import { changeSettings } from '../settings/changeSettings';
 import { closeModal } from '../navigation/closeModal';
 import { openModal } from '../navigation/openModal';
 import { sendOverlayState } from '../sendOverlayState';
-import { type IconStore, liveUpdates, lootPresets, settings } from '../services';
+import { type IconStore, liveUpdates, lootPresets, settings, updater } from '../services';
 import { appState, type Slot } from '../state';
 import { handleDrop } from './handleDrop';
 import { readTweaks } from './readTweaks';
@@ -121,6 +121,10 @@ function registerOverlayHandlers(): void {
 
   ipcMain.on(CHANNELS.INSTALL_UPDATE, (event) => {
     if (isOverlay(event.sender)) void confirmUpdate();
+  });
+
+  ipcMain.on(CHANNELS.CHECK_FOR_UPDATES, (event) => {
+    if (isOverlay(event.sender)) updater.check();
   });
 
   // The overlay has already asked.

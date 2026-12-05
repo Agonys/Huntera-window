@@ -8,6 +8,9 @@ export type FocusedView = 'overview' | 'live' | number;
 
 export type ModalName = 'settings' | 'help' | 'exit' | 'whats-new';
 
+/** How the last check ended, when nothing was found. */
+export type UpdateResult = 'up-to-date' | 'failed';
+
 /** What the updater is doing before a version is ready. */
 export type UpdateActivity =
   { kind: 'checking' } | { kind: 'downloading'; version: string; percent: number };
@@ -30,6 +33,7 @@ export interface OverlayState {
   updateVersion: string | null;
   /** null while it waits for the next check, and when running from source. */
   updateActivity: UpdateActivity | null;
+  updateResult: UpdateResult | null;
   appVersion: string;
   /** Installed, so it updates itself; running from source doesn't. */
   isInstalled: boolean;
@@ -76,6 +80,7 @@ export interface OverlayBridge {
   swapPlaces: (first: number, second: number) => void;
   showAccountMenu: (place: number) => void;
   installUpdate: () => void;
+  checkForUpdates: () => void;
   quitApp: () => void;
   onAlert: (listener: (alert: DropAlert) => void) => void;
   onState: (listener: (state: OverlayState) => void) => void;

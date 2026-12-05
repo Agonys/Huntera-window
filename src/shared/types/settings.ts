@@ -21,6 +21,8 @@ export interface AppSettings {
   /** The last character name of each account; empty when unknown. */
   accountNames: string[];
   gameViews: GameViewSettings;
+  /** In the overview the tiles are played in place instead of opened by a click. */
+  interactiveOverview: boolean;
 }
 
 export interface Grid {

@@ -2,6 +2,9 @@ import { FRAME_RATE_LIMITS, GRID_LAYOUTS } from '../../config/ui';
 import { createNode } from '../../shared/dom';
 import type { GameViewSettings, GridLayout, OverlayState } from '../../shared/types';
 import { ChoiceSetting } from './ChoiceSetting';
+import { createUpdateBadge } from './createUpdateBadge';
+import { describeUpdates } from './describeUpdates';
+import { getUpdateBadge } from './getUpdateBadge';
 import { Modal } from './Modal';
 
 const ACTIVE_CLASS = 'active';
@@ -35,23 +38,23 @@ function describeFrameRateLimit(limit: number): string {
   return limit ? String(limit) : 'Game';
 }
 
-function describeUpdates({ updateVersion, updateActivity, isInstalled }: OverlayState): string {
-  if (!isInstalled) return 'Running from source, so it doesn’t update itself.';
-  if (updateVersion) return `${updateVersion} is downloaded and installs when you restart.`;
-  if (updateActivity?.kind === 'checking') return 'Checking for updates…';
-
-  if (updateActivity?.kind === 'downloading') {
-    return `Downloading ${updateActivity.version} (${updateActivity.percent}%).`;
-  }
-
-  return 'Updates itself from the GitHub releases.';
-}
-
 export class SettingsModal {
   private readonly layoutButtons = new Map<GridLayout, HTMLElement>();
   private readonly version = createNode('h2');
   private readonly updates = createNode('p');
+  private readonly updateControl = createNode('span', { className: 'update-control' });
+  private readonly checkButton = this.createCheckButton();
   private gameViews: GameViewSettings | null = null;
+
+  private readonly interactiveOverview = new ChoiceSetting({
+    title: 'Interactive mode',
+    description: [
+      'On: play every window right in the overview; the keyboard goes to the window under the mouse.',
+      'Off: click a window in the overview to open it full size.',
+    ],
+    choices: ON_OFF,
+    onChoose: (interactiveOverview) => window.multiview.changeSettings({ interactiveOverview }),
+  });
 
   private readonly floatingTexts = new ChoiceSetting({
     title: 'Floating texts',
@@ -83,6 +86,7 @@ export class SettingsModal {
     title: 'Settings',
     children: [
       this.createLayoutSetting(),
+      this.interactiveOverview.element,
       this.floatingTexts.element,
       this.frameRateLimit.element,
       this.showFrameRate.element,
@@ -96,7 +100,9 @@ export class SettingsModal {
     this.modal.render(modal);
     this.version.textContent = `Version ${appVersion}`;
     this.updates.textContent = describeUpdates(state);
+    this.renderUpdateControl(state);
     this.gameViews = settings.gameViews;
+    this.interactiveOverview.render(settings.interactiveOverview);
     this.floatingTexts.render(settings.gameViews.floatingTexts);
     this.frameRateLimit.render(settings.gameViews.frameRateLimit);
     this.showFrameRate.render(settings.gameViews.showFrameRate);
@@ -146,8 +152,36 @@ export class SettingsModal {
 
     return createNode('div', {
       className: 'setting version',
-      children: [this.version, this.updates, whatsNew],
+      children: [
+        this.version,
+        this.updates,
+        createNode('div', {
+          className: 'version-actions',
+          children: [whatsNew, this.updateControl],
+        }),
+      ],
     });
+  }
+
+  /** The same badge as in the tab bar while the updater works; otherwise a button to check. */
+  private renderUpdateControl(state: OverlayState): void {
+    const badge = getUpdateBadge(state);
+
+    this.checkButton.toggleAttribute('disabled', !state.isInstalled);
+    this.updateControl.replaceChildren(badge ? createUpdateBadge(badge) : this.checkButton);
+  }
+
+  private createCheckButton(): HTMLElement {
+    const button = createNode('button', {
+      className: 'check-updates-button',
+      text: 'Check for updates',
+      title: 'Look for a new version now. One that is found downloads by itself.',
+      attributes: { type: 'button' },
+    });
+
+    button.addEventListener('click', () => window.multiview.checkForUpdates());
+
+    return button;
   }
 
   private createLayoutButton(layout: GridLayout): HTMLElement {

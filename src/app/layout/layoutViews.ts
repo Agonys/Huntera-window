@@ -1,6 +1,7 @@
 import { LAYOUT } from '../../config/ui';
 import { getTileBounds } from '../../shared/utils';
 import { sendOverlayState } from '../sendOverlayState';
+import { settings } from '../services';
 import { appState } from '../state';
 import { applyZoom } from './applyZoom';
 import { getFocusedBounds } from './getFocusedBounds';
@@ -23,7 +24,8 @@ function raiseFocusedSlot(): void {
 }
 
 export function layoutViews(): void {
-  const { window, live, overlay, slots, focusedView, modal } = appState;
+  const { window, live, overlay, slots, focusedView, modal, isOverviewLoading, openingSlot } =
+    appState;
 
   if (!window || !live || !overlay) return;
 
@@ -33,6 +35,9 @@ export function layoutViews(): void {
   const isOverview = focusedView === 'overview';
   const isLive = focusedView === 'live';
   const isSlot = typeof focusedView === 'number';
+  const isChangingSize = isOverviewLoading || openingSlot !== null;
+  // See docs/decisions/app/interactive-overview.md
+  const coversTiles = isOverview && (!settings.values.interactiveOverview || isChangingSize);
 
   const focusedBounds = getFocusedBounds();
 
@@ -57,7 +62,7 @@ export function layoutViews(): void {
     x: 0,
     y: 0,
     width: appWidth,
-    height: isOverview || modal ? appHeight : TAB_BAR_HEIGHT_PX,
+    height: coversTiles || modal ? appHeight : TAB_BAR_HEIGHT_PX,
   });
 
   sendOverlayState();

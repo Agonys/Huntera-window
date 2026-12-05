@@ -28,6 +28,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   accounts: [0, 1, 2, 3],
   accountNames: ['', '', '', ''],
   gameViews: { floatingTexts: true, frameRateLimit: 0, showFrameRate: false },
+  interactiveOverview: false,
 };
 
 export const APP_COLORS = {

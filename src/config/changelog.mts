@@ -7,6 +7,35 @@ import type { Release } from '../shared/types/changelog';
  */
 export const CHANGELOG: Release[] = [
   {
+    version: '1.7.0',
+    changes: [
+      {
+        kind: 'new',
+        title: 'Interactive mode',
+        text: 'Play every window right in the overview, without opening it full size. The keyboard goes to the window under the mouse.',
+        steps: [
+          'Open Settings (⚙ in the top bar) and set Interactive mode to On.',
+          'Go to the overview (Overview in the top bar, or Ctrl+0) and move the mouse over a window to play it.',
+          'To open a window full size, click its tab in the top bar or press Ctrl+1 to Ctrl+4. With Interactive mode off, a click on a window opens it again.',
+        ],
+      },
+      {
+        kind: 'new',
+        title: 'Check for updates',
+        text: 'Look for a new version whenever you like, instead of waiting for the next automatic check. One that is found downloads by itself.',
+        steps: [
+          'Open Settings (⚙ in the top bar) and click Check for updates at the bottom, next to What’s new.',
+          'While it checks and downloads, the button shows how far it is. When it says Restart, click it to install the new version, or keep playing: it installs when you close the app.',
+        ],
+      },
+      {
+        kind: 'improved',
+        title: 'Shorter names',
+        text: 'The tabs and the names on the windows show just the character’s name, without “Huntera”.',
+      },
+    ],
+  },
+  {
     version: '1.6.1',
     changes: [
       {

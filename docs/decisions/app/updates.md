@@ -13,5 +13,10 @@ a button, which asks first. Otherwise the update is installed when the app close
 the same place says what the updater is doing (checking, downloading with its percent), so a
 quiet tab bar means there's nothing new, not that nothing was looked for.
 
+Settings has a Check for updates button for when you don't want to wait for the next check.
+It shows the same badge as the tab bar while the updater works, and the line above it says how
+the last check ended (newest version, or failed). A version that is found downloads by itself,
+as with the automatic checks.
+
 The installer isn't signed: the updater checks the checksum from the release, so whoever can
 publish a release can run code on every user's computer. Only the maintainer may.

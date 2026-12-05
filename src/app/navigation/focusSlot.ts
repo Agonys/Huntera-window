@@ -3,7 +3,6 @@ import { getFocusedBounds } from '../layout/getFocusedBounds';
 import { layoutViews } from '../layout/layoutViews';
 import { waitForFrames } from '../layout/waitForFrames';
 import { waitForViewSize } from '../layout/waitForViewSize';
-import { sendOverlayState } from '../sendOverlayState';
 import { appState, type Slot } from '../state';
 import { transitions } from './transitions';
 
@@ -33,10 +32,9 @@ async function growBehindOverview(slotIndex: number, slot: Slot): Promise<void> 
   const { READY_FRAMES, TIMEOUT_MS } = OVERVIEW_LOADING;
   const { view } = slot;
 
-  // Undoes an opening that a click on another tile cut short.
-  layoutViews();
   appState.openingSlot = slotIndex;
-  sendOverlayState();
+  // Covers the tiles, and undoes an opening that another one cut short.
+  layoutViews();
   await waitForFrames(overlay.webContents, OVERLAY_PAINT_FRAMES, TIMEOUT_MS);
 
   if (!transitions.isCurrent(transition)) return;

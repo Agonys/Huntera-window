@@ -7,7 +7,7 @@ import { getTileSize } from './layout/getTileSize';
 import { settings, updater } from './services';
 import { appState } from './state';
 
-const GAME_NAME = 'Huntera';
+const NO_CHARACTER = 'No character';
 
 export function sendOverlayState(): void {
   const { window, overlay, slots, focusedView, modal, isOverviewLoading, openingSlot } = appState;
@@ -21,7 +21,7 @@ export function sendOverlayState(): void {
     focusedView,
     slots: slots.map(({ name }, index) => ({
       index,
-      title: name ? `${GAME_NAME} - ${name}` : GAME_NAME,
+      title: name || NO_CHARACTER,
     })),
     grid,
     tile: getTileSize(width, height, grid),
@@ -31,6 +31,7 @@ export function sendOverlayState(): void {
     openingSlot,
     updateVersion: updater.readyVersion,
     updateActivity: updater.activity,
+    updateResult: updater.result,
     // See docs/decisions/app/version-from-package-json.md
     appVersion: version,
     isInstalled: app.isPackaged,

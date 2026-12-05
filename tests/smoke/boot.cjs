@@ -269,6 +269,35 @@ app.whenReady().then(async () => {
     await record('game view settings back', sceneNow);
     await run(overlay, 'window.multiview.closeModal()');
 
+    // Interactive mode: the overview's tiles are played in place, the keyboard follows the mouse.
+    const interactiveNow = () => ({ overlay: layoutNow().at(-1).bounds, focused: games().map(({ webContents: contents }) => contents.isFocused()) });
+    const moveMouseOver = (place) => games()[place].webContents.sendInputEvent({ type: 'mouseMove', x: 20, y: 20 });
+    await run(overlay, 'document.getElementById("settings-button").click()');
+    await choose(2);
+    await until(() => hasSlots(SLOTS));
+    await chooseSetting('Interactive mode', 1);
+    await run(overlay, 'window.multiview.closeModal()');
+    await run(overlay, 'window.multiview.showOverview()');
+    await record('interactive overview', interactiveNow, 1500);
+    moveMouseOver(2);
+    await record('keyboard follows the mouse', interactiveNow);
+    moveMouseOver(1);
+    await record('keyboard follows the mouse again', interactiveNow);
+    await run(overlay, 'window.multiview.focusSlot(3)');
+    await record('interactive mode, slot opened', () => layoutNow(), 1500);
+    await run(overlay, 'window.multiview.showOverview()');
+    await record('interactive overview again', interactiveNow, 1500);
+    await run(overlay, 'document.getElementById("settings-button").click()');
+    await chooseSetting('Interactive mode', 2);
+    await run(overlay, 'window.multiview.closeModal()');
+    moveMouseOver(3);
+    await record('interactive mode off', interactiveNow);
+    await run(overlay, 'document.getElementById("settings-button").click()');
+    await choose(0);
+    await until(() => hasSlots(1));
+    await run(overlay, 'window.multiview.closeModal()');
+    questions.length = 0;
+
     // Closing the app.
     let quits = 0;
     const quit = app.quit;

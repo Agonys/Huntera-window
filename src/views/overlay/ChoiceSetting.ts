@@ -10,7 +10,8 @@ interface Choice<Value> {
 
 interface ChoiceSettingOptions<Value> {
   title: string;
-  description: string;
+  /** One paragraph each. */
+  description: string | string[];
   choices: Choice<Value>[];
   onChoose: (value: Value) => void;
 }
@@ -32,7 +33,11 @@ export class ChoiceSetting<Value> {
 
     this.element = createNode('div', {
       className: 'setting',
-      children: [createNode('h2', { text: title }), createNode('p', { text: description }), group],
+      children: [
+        createNode('h2', { text: title }),
+        ...[description].flat().map((text) => createNode('p', { text })),
+        group,
+      ],
     });
   }
 

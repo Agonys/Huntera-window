@@ -3,6 +3,7 @@ import { GAME_URL } from '../../config/app';
 import { APP_COLORS } from '../../config/ui';
 import { getPartition } from '../accounts/getPartition';
 import { applyZoom } from '../layout/applyZoom';
+import { focusUnderMouse } from '../navigation/focusUnderMouse';
 import { handleHotkey } from '../navigation/handleHotkey';
 import { getPreloadFile } from '../paths';
 import { sendOverlayState } from '../sendOverlayState';
@@ -59,6 +60,7 @@ export function createGameView(account: number): Slot {
   // See docs/decisions/app/zoom-after-navigation.md
   view.webContents.on('did-finish-load', () => applyZoom(slot));
   view.webContents.on('before-input-event', handleHotkey);
+  view.webContents.on('before-mouse-event', (event, mouse) => focusUnderMouse(slot, event, mouse));
   closeDevToolsByHotkey(view.webContents);
 
   void view.webContents.loadURL(GAME_URL);

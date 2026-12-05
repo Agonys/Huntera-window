@@ -1,7 +1,7 @@
 import { app } from 'electron';
 import { autoUpdater } from 'electron-updater';
 import { UPDATES } from '../../config/updates';
-import type { UpdateActivity } from '../../shared/types';
+import type { UpdateActivity, UpdateResult } from '../../shared/types';
 import { logger } from './logger';
 
 /**
@@ -13,6 +13,10 @@ export class Updater {
   /** The downloaded version, waiting for a restart. */
   readyVersion: string | null = null;
   activity: UpdateActivity | null = null;
+  /** How the last check ended when it found nothing; shown in the settings. */
+  result: UpdateResult | null = null;
+
+  private isStarted = false;
 
   private onChange: () => void = () => undefined;
 
@@ -20,6 +24,7 @@ export class Updater {
   start(onChange: () => void): void {
     if (!app.isPackaged) return;
 
+    this.isStarted = true;
     this.onChange = onChange;
 
     autoUpdater.logger = logger;
@@ -27,9 +32,9 @@ export class Updater {
     autoUpdater.autoInstallOnAppQuit = true;
     autoUpdater.disableWebInstaller = true;
 
-    autoUpdater.on('checking-for-update', () => this.setActivity({ kind: 'checking' }));
-    autoUpdater.on('update-not-available', () => this.setActivity(null));
-    autoUpdater.on('error', () => this.setActivity(null));
+    autoUpdater.on('checking-for-update', () => this.setActivity({ kind: 'checking' }, null));
+    autoUpdater.on('update-not-available', () => this.setActivity(null, 'up-to-date'));
+    autoUpdater.on('error', () => this.setActivity(null, 'failed'));
 
     autoUpdater.on('update-available', ({ version }) => {
       this.setActivity({ kind: 'downloading', version, percent: 0 });
@@ -55,8 +60,17 @@ export class Updater {
     autoUpdater.quitAndInstall(isSilent, runAfterInstall);
   }
 
-  private setActivity(activity: UpdateActivity | null): void {
+  /** Now, also from the settings; a download that is found starts by itself. */
+  check(): void {
+    if (!this.isStarted || this.activity || this.readyVersion) return;
+
+    // The updater logs its own errors; the next check tries again.
+    autoUpdater.checkForUpdates().catch(() => undefined);
+  }
+
+  private setActivity(activity: UpdateActivity | null, result = this.result): void {
     this.activity = activity;
+    this.result = result;
     this.onChange();
   }
 
@@ -68,10 +82,5 @@ export class Updater {
     if (activity?.kind !== 'downloading' || activity.percent === wholePercent) return;
 
     this.setActivity({ ...activity, percent: wholePercent });
-  }
-
-  private check(): void {
-    // The updater logs its own errors; the next check tries again.
-    autoUpdater.checkForUpdates().catch(() => undefined);
   }
 }

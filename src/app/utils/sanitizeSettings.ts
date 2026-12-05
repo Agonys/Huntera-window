@@ -37,12 +37,16 @@ function sanitizeGameViews(value: unknown, fallback: GameViewSettings): GameView
 
 /** Valid settings from anything; what is missing or wrong comes from the fallback. */
 export function sanitizeSettings(value: unknown, fallback: AppSettings): AppSettings {
-  const { layout, accounts, accountNames, gameViews } = Object(value) as Record<string, unknown>;
+  const { layout, accounts, accountNames, gameViews, interactiveOverview } = Object(
+    value,
+  ) as Record<string, unknown>;
 
   return {
     layout: isGridLayout(layout) ? layout : fallback.layout,
     accounts: areAccounts(accounts) ? accounts : fallback.accounts,
     accountNames: areNames(accountNames) ? accountNames : fallback.accountNames,
     gameViews: sanitizeGameViews(gameViews, fallback.gameViews),
+    interactiveOverview:
+      typeof interactiveOverview === 'boolean' ? interactiveOverview : fallback.interactiveOverview,
   };
 }

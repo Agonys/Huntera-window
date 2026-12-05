@@ -65,5 +65,5 @@ export async function showOverview(): Promise<void> {
   if (!isStillCurrent(transition)) return;
 
   appState.isOverviewLoading = false;
-  sendOverlayState();
+  layoutViews();
 }

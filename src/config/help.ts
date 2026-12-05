@@ -27,6 +27,14 @@ export const HELP_SECTIONS: HelpSection[] = [
     ],
   },
   {
+    title: 'Interactive mode (⚙)',
+    notes: [
+      'On: play every window right in the overview. The mouse and the keyboard go to the window under the mouse.',
+      'Open a window full size with its tab or Ctrl+1 to Ctrl+4. Change accounts by right-clicking a tab.',
+      'Off: a click on a window opens it full size, and you can drag windows to swap them.',
+    ],
+  },
+  {
     title: 'Accounts',
     notes: [
       'There are four accounts, each with its own login. Log in once in each; the app remembers it.',
@@ -84,6 +92,7 @@ export const HELP_SECTIONS: HelpSection[] = [
       'The app never plays for you and sends nothing to a window you are not looking at.',
       'Links such as Discord open in your browser.',
       'The installed app downloads updates by itself. They are installed when you click Restart in the top bar or close the app.',
+      'To look for one now, click Check for updates in Settings (⚙).',
       'After an update, What’s new lists what changed. Settings (⚙) → What’s new opens it again.',
       'This is an unofficial tool, not connected to Huntera.',
     ],

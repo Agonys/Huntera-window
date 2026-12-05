@@ -65,6 +65,16 @@ describe('settings', () => {
     expect(sanitizeSettings(null, DEFAULT_SETTINGS)).toEqual(DEFAULT_SETTINGS);
   });
 
+  it('keeps interactive mode only as true or false', () => {
+    const getInteractive = (interactiveOverview: unknown): boolean =>
+      sanitizeSettings({ interactiveOverview }, DEFAULT_SETTINGS).interactiveOverview;
+
+    expect(DEFAULT_SETTINGS.interactiveOverview).toBe(false);
+    expect(getInteractive(true)).toBe(true);
+    expect(getInteractive('yes')).toBe(false);
+    expect(getInteractive(undefined)).toBe(false);
+  });
+
   it('keeps every account exactly once', () => {
     const getAccounts = (accounts: unknown): number[] =>
       sanitizeSettings({ accounts }, DEFAULT_SETTINGS).accounts;
