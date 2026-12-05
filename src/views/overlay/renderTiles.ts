@@ -64,12 +64,15 @@ function createTile(slot: OverlayState['slots'][number], state: OverlayState): H
   return tile;
 }
 
+/** A strip without a width or height reaches the right or bottom edge. */
 interface Strip {
   left: number;
   top: number;
-  width: number;
-  height: number;
+  width?: number;
+  height?: number;
 }
+
+const toPixels = (value: number | undefined): string => (value === undefined ? '' : `${value}px`);
 
 function createGap({ left, top, width, height }: Strip): HTMLElement {
   const gap = createNode('div', { className: 'gap' });
@@ -77,8 +80,10 @@ function createGap({ left, top, width, height }: Strip): HTMLElement {
   Object.assign(gap.style, {
     left: `${left}px`,
     top: `${top}px`,
-    width: `${width}px`,
-    height: `${height}px`,
+    width: toPixels(width),
+    height: toPixels(height),
+    right: width === undefined ? '0' : '',
+    bottom: height === undefined ? '0' : '',
   });
 
   return gap;
@@ -91,20 +96,20 @@ function createGaps({ grid: { columns, rows }, tile }: OverlayState): HTMLElemen
   const tilesRight = columns * step.width - TILE_GAP_PX;
   const tilesBottom = TAB_BAR_HEIGHT_PX + rows * step.height - TILE_GAP_PX;
   const strips: Strip[] = [
-    { left: tilesRight, top: 0, width: innerWidth, height: innerHeight },
-    { left: 0, top: tilesBottom, width: innerWidth, height: innerHeight },
+    { left: tilesRight, top: 0 },
+    { left: 0, top: tilesBottom },
   ];
 
   for (let column = 1; column < columns; column += 1) {
     const left = column * step.width - TILE_GAP_PX;
 
-    strips.push({ left, top: 0, width: TILE_GAP_PX, height: innerHeight });
+    strips.push({ left, top: 0, width: TILE_GAP_PX });
   }
 
   for (let row = 1; row < rows; row += 1) {
     const top = TAB_BAR_HEIGHT_PX + row * step.height - TILE_GAP_PX;
 
-    strips.push({ left: 0, top, width: innerWidth, height: TILE_GAP_PX });
+    strips.push({ left: 0, top, height: TILE_GAP_PX });
   }
 
   return strips.map(createGap);
