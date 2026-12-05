@@ -23,7 +23,13 @@ function configureDebugging(): void {
   if (debugPort) app.commandLine.appendSwitch('remote-debugging-port', debugPort);
 }
 
+/** @see docs/decisions/app/low-memory.md */
+function saveMemory(): void {
+  app.commandLine.appendSwitch('enable-low-end-device-mode');
+}
+
 export function configureApp(): void {
   pinDataFolder();
   configureDebugging();
+  saveMemory();
 }

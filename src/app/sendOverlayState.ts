@@ -28,6 +28,7 @@ export function sendOverlayState(): void {
     settings: settings.values,
     modal,
     updateVersion: updater.readyVersion,
+    updateActivity: updater.activity,
     // See docs/decisions/app/version-from-package-json.md
     appVersion: version,
     isInstalled: app.isPackaged,

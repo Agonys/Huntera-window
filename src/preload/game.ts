@@ -22,6 +22,13 @@ const bridge: GameBridge = {
       if (settings) listener(settings);
     });
   },
+
+  onLootPresets: (listener) => {
+    ipcRenderer.on(CHANNELS.LOOT_PRESETS, (_event, presets) => listener(presets));
+    void ipcRenderer.invoke(CHANNELS.GET_LOOT_PRESETS).then(listener);
+  },
+  saveLootPreset: (preset) => ipcRenderer.invoke(CHANNELS.SAVE_LOOT_PRESET, preset),
+  deleteLootPreset: (id) => ipcRenderer.send(CHANNELS.DELETE_LOOT_PRESET, id),
 };
 
 function runTweaks(): void {

@@ -5,6 +5,8 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { compareVersions } from '../src/shared/utils/compareVersions.mts';
+import { createReleaseNotes } from './releaseNotes.mts';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const MAIN_BRANCH = 'main';
@@ -62,6 +64,20 @@ function checkCommit(): string {
   return commit;
 }
 
+/** The newest version published before this one; null before the first release. */
+function readPreviousVersion(): string | null {
+  const versions = read('git', 'ls-remote', '--tags', '--refs', 'origin', 'v*')
+    .split('\n')
+    .map((line) => line.split('refs/tags/v')[1])
+    .filter(
+      (tagVersion): tagVersion is string =>
+        Boolean(tagVersion) && compareVersions(tagVersion, version) < 0,
+    )
+    .sort(compareVersions);
+
+  return versions.at(-1) ?? null;
+}
+
 function checkFiles(): void {
   const missing = files.filter((file) => !existsSync(`${ROOT}/${file}`));
 
@@ -77,6 +93,7 @@ function checkFiles(): void {
 if (!isDryRun) checkGitHubLogin();
 
 const commit = checkCommit();
+const notes = createReleaseNotes(version, readPreviousVersion());
 
 if (!skipBuild) {
   run('pnpm', 'check');
@@ -87,7 +104,7 @@ if (!skipBuild) {
 checkFiles();
 
 if (isDryRun) {
-  console.log(`release: ${tag} would be published`);
+  console.log(`release: ${tag} would be published with these notes:\n\n${notes}`);
 } else {
   run(
     'gh',
@@ -99,6 +116,7 @@ if (isDryRun) {
     commit,
     '--title',
     tag,
-    '--generate-notes',
+    '--notes',
+    notes,
   );
 }

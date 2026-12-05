@@ -33,6 +33,8 @@ export class GameState {
   }
   dispatch() {}
   configureQuickSellItem(...args) { calls.push(['configureQuickSellItem', ...args]); }
+  importLootConfig(...args) { calls.push(['importLootConfig', ...args]); }
+  autoLootDisabledItemIds() { return new Set([300]); }
   inventory() { return { gold: state.gold, slots: [items.sword, items.potion, null, items.helmet], satchel: [items.gem], equipment: { head: items.amulet } }; }
   shop() { return { offers: [{ itemId: 100, sellPrice: 4000 }, { itemId: 266, sellPrice: 5 }, { itemId: 300, sellPrice: 290 }, { itemId: 999, sellPrice: null }] }; }
   npcSellPrices() { return new Map([[100, 4000], [200, 250], [266, 5], [300, 290]]); }
@@ -48,7 +50,7 @@ export class GameState {
   huntSessionStartedAt() { return state.session; }
   inHunt() { return true; }
   instance() { return { scenarioId: 'golems' }; }
-  huntCatalog() { return [{ id: 'golems', name: 'Golem Workshop' }]; }
+  huntCatalog() { return [{ id: 'golems', name: 'Golem Workshop', loot: [{ itemId: 3031, name: 'gold coin' }, { itemId: 100, name: 'fire sword' }, { itemId: 200, name: 'small ruby' }, { itemId: 300, name: 'steel helmet' }] }]; }
   death() { return null; }
   snapshotRoster() { return [{ kind: 'monster', id: 50, name: 'Golem' }]; }
   cyclopediaCatalog() { return { monsters: [{ name: 'Golem', loot: [{ itemId: 100 }] }] }; }

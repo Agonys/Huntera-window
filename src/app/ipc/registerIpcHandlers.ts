@@ -11,12 +11,14 @@ import { changeSettings } from '../settings/changeSettings';
 import { closeModal } from '../navigation/closeModal';
 import { openModal } from '../navigation/openModal';
 import { sendOverlayState } from '../sendOverlayState';
-import { type IconStore, liveUpdates, settings } from '../services';
+import { type IconStore, liveUpdates, lootPresets, settings } from '../services';
 import { appState, type Slot } from '../state';
 import { handleDrop } from './handleDrop';
 import { readTweaks } from './readTweaks';
 import { toName } from './sanitize';
 import { sanitizeCharacter } from './sanitizeCharacter';
+import { sanitizeNewLootPreset } from './sanitizeLootPreset';
+import { sendLootPresets } from './sendLootPresets';
 
 function findSlot(sender: WebContents): Slot | undefined {
   return appState.slots.find(({ view }) => view.webContents === sender);
@@ -57,6 +59,28 @@ function registerGameHandlers(): void {
   ipcMain.handle(CHANNELS.GET_GAME_VIEW_SETTINGS, (event) =>
     findSlot(event.sender) ? settings.values.gameViews : null,
   );
+}
+
+function registerLootPresetHandlers(): void {
+  ipcMain.handle(CHANNELS.GET_LOOT_PRESETS, (event) =>
+    findSlot(event.sender) ? lootPresets.presets : [],
+  );
+
+  // The name main knows for the view comes first; it is empty for a moment after a reload.
+  ipcMain.handle(CHANNELS.SAVE_LOOT_PRESET, (event, message: unknown) => {
+    const slot = findSlot(event.sender);
+    const preset = sanitizeNewLootPreset(message);
+
+    if (!slot || !preset) return false;
+
+    lootPresets.save({ ...preset, character: slot.name || preset.character || 'Unknown' });
+    sendLootPresets();
+    return true;
+  });
+
+  ipcMain.on(CHANNELS.DELETE_LOOT_PRESET, (event, id: unknown) => {
+    if (findSlot(event.sender) && lootPresets.delete(id)) sendLootPresets();
+  });
 }
 
 function registerIconHandlers(iconStore: IconStore): void {
@@ -108,5 +132,6 @@ function registerOverlayHandlers(): void {
 export function registerIpcHandlers(iconStore: IconStore): void {
   registerGameHandlers();
   registerIconHandlers(iconStore);
+  registerLootPresetHandlers();
   registerOverlayHandlers();
 }

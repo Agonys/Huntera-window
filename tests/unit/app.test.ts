@@ -1,11 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { sanitizeCharacter } from '../../src/app/ipc/sanitizeCharacter';
 import { sanitizeDrop } from '../../src/app/ipc/sanitizeDrop';
+import { sanitizeLootPreset, sanitizeNewLootPreset } from '../../src/app/ipc/sanitizeLootPreset';
 import { DropStore } from '../../src/app/services/DropStore';
 import { IconStore } from '../../src/app/services/IconStore';
+import { LootPresetStore } from '../../src/app/services/LootPresetStore';
 import { sanitizeSettings } from '../../src/app/utils/sanitizeSettings';
 import { DEFAULT_SETTINGS } from '../../src/config/ui';
 import type { Drop } from '../../src/shared/types';
+import { getUpdateBadge } from '../../src/views/overlay/getUpdateBadge';
 
 const DROP: Drop = {
   at: 1,
@@ -108,5 +111,87 @@ describe('sanitizeSettings', () => {
     const valid = { floatingTexts: true, frameRateLimit: 30, showFrameRate: true };
 
     expect(sanitizeSettings({ gameViews: valid }, DEFAULT_SETTINGS).gameViews).toEqual(valid);
+  });
+});
+
+describe('getUpdateBadge', () => {
+  const downloading = { kind: 'downloading', version: '1.6.0', percent: 42 } as const;
+
+  it('shows nothing while the updater waits', () => {
+    expect(getUpdateBadge({ updateVersion: null, updateActivity: null })).toBeNull();
+  });
+
+  it('says when it checks and downloads', () => {
+    const checking = getUpdateBadge({ updateVersion: null, updateActivity: { kind: 'checking' } });
+
+    expect(checking).toMatchObject({ text: 'Checking for updates…', isReady: false });
+
+    expect(getUpdateBadge({ updateVersion: null, updateActivity: downloading })).toMatchObject({
+      text: 'Downloading 1.6.0 · 42%',
+      isReady: false,
+    });
+  });
+
+  it('keeps the restart button while a later check runs', () => {
+    const badge = getUpdateBadge({ updateVersion: '1.6.0', updateActivity: { kind: 'checking' } });
+
+    expect(badge).toMatchObject({ text: '1.6.0 ready · Restart', isReady: true });
+  });
+});
+
+describe('sanitizeNewLootPreset', () => {
+  const rules = [
+    { itemId: 1, name: 'sword', autoLoot: true, destination: 'depot' },
+    { itemId: 1, name: 'again', autoLoot: true, destination: 'sell' },
+    { itemId: 2, autoLoot: false, destination: 'bank' },
+    { itemId: 2.5, name: 'half' },
+  ];
+
+  it('keeps one valid rule per item', () => {
+    expect(
+      sanitizeNewLootPreset({ huntId: 'rat-hunt', huntName: 'Rats', character: 'Ann', rules }),
+    ).toEqual({
+      huntId: 'rat-hunt',
+      huntName: 'Rats',
+      character: 'Ann',
+      rules: [
+        { itemId: 1, name: 'sword', autoLoot: true, destination: 'depot' },
+        { itemId: 2, name: '2', autoLoot: false, destination: null },
+      ],
+    });
+  });
+
+  it('refuses a preset without a hunt or rules', () => {
+    expect(sanitizeNewLootPreset({ huntId: '../x', rules })).toBeNull();
+    expect(sanitizeNewLootPreset({ huntId: 'rat-hunt', rules: [] })).toBeNull();
+    expect(sanitizeNewLootPreset('rat-hunt')).toBeNull();
+  });
+
+  it('needs an id when read back', () => {
+    expect(sanitizeLootPreset({ huntId: 'rat-hunt', rules })).toBeNull();
+    expect(sanitizeLootPreset({ id: 'a', huntId: 'rat-hunt', savedAt: 5, rules })?.savedAt).toBe(5);
+  });
+});
+
+describe('LootPresetStore', () => {
+  const preset = (huntId: string, character: string) => ({
+    huntId,
+    huntName: huntId,
+    character,
+    rules: [{ itemId: 1, name: 'sword', autoLoot: true, destination: null }],
+  });
+
+  it('replaces what the same character saved for the same place', () => {
+    const store = new LootPresetStore();
+
+    store.save(preset('rats', 'Ann'));
+    store.save(preset('rats', 'Bob'));
+    const latest = store.save(preset('rats', 'Ann'));
+
+    expect(store.presets.map(({ character }) => character)).toEqual(['Ann', 'Bob']);
+    expect(store.presets[0]).toBe(latest);
+    expect(store.delete('unknown')).toBe(false);
+    expect(store.delete(latest.id)).toBe(true);
+    expect(store.presets.map(({ character }) => character)).toEqual(['Bob']);
   });
 });

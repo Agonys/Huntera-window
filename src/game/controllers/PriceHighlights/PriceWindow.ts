@@ -1,28 +1,20 @@
 import { createNode } from '../../../shared/dom';
 import { priceState, savePriceState } from '../../services';
 import type { WindowPosition } from '../../types';
-import { getClosest } from '../../utils';
+import { bringToFront, dragWindow, keepOnScreen } from '../../utils';
 import { AlertSettingsForm } from './AlertSettingsForm';
 import { INVENTORY_SELECTOR, type RuleCounts } from './paintSlots';
 import { RuleList } from './RuleList';
 
 export const WINDOW_CLASS = 'tm-price-window';
 
-const MAIN_BUTTON = 0;
-const OPEN_GAME_WINDOWS_SELECTOR = 'section[class*="-window"]';
 const DEFAULT_POSITION: WindowPosition = { left: 80, top: 80 };
 const INVENTORY_OFFSET_PX = 310;
 const SCREEN_MARGIN_PX = 8;
-const MIN_VISIBLE_WIDTH_PX = 80;
-const MIN_VISIBLE_HEIGHT_PX = 30;
 
 interface PriceWindowOptions {
   repaint: () => void;
   onClose: () => void;
-}
-
-function getZIndex(zIndex: string): number {
-  return parseInt(zIndex, 10) || 0;
 }
 
 function getDefaultPosition(): WindowPosition {
@@ -46,7 +38,7 @@ export class PriceWindow {
     this.ruleList = new RuleList(repaint);
 
     this.element.hidden = true;
-    this.element.addEventListener('pointerdown', () => this.bringToFront(), true);
+    this.element.addEventListener('pointerdown', () => bringToFront(this.element), true);
 
     this.element.append(
       this.createHeader(onClose),
@@ -80,7 +72,7 @@ export class PriceWindow {
     if (!isOpen) return;
 
     this.keepOnScreen();
-    this.bringToFront();
+    bringToFront(this.element);
   }
 
   private createHeader(onClose: () => void): HTMLElement {
@@ -131,58 +123,19 @@ export class PriceWindow {
   }
 
   private keepOnScreen(): void {
-    const { left, top } = this.getPosition();
-    const { width } = this.element.getBoundingClientRect();
+    const position = keepOnScreen(this.element, this.getPosition());
 
-    if (!width) return;
-
-    const maxLeft = innerWidth - Math.min(width, MIN_VISIBLE_WIDTH_PX);
-    const maxTop = innerHeight - MIN_VISIBLE_HEIGHT_PX;
-
-    this.moveTo({
-      left: Math.min(Math.max(0, left), maxLeft),
-      top: Math.min(Math.max(0, top), maxTop),
-    });
-  }
-
-  private bringToFront(): void {
-    const gameWindows = document.querySelectorAll<HTMLElement>(OPEN_GAME_WINDOWS_SELECTOR);
-
-    const openWindows = [...gameWindows].filter(
-      (gameWindow) => gameWindow !== this.element && !gameWindow.hidden && gameWindow.offsetParent,
-    );
-
-    const topZIndex = openWindows.reduce(
-      (highest, gameWindow) => Math.max(highest, getZIndex(getComputedStyle(gameWindow).zIndex)),
-      0,
-    );
-
-    if (getZIndex(this.element.style.zIndex) <= topZIndex) {
-      this.element.style.zIndex = String(topZIndex + 1);
-    }
+    if (position) this.moveTo(position);
   }
 
   private startDrag(event: PointerEvent): void {
-    if (event.button !== MAIN_BUTTON || getClosest(event, 'button')) return;
-
-    event.preventDefault();
-
-    const { clientX: startX, clientY: startY } = event;
-    const { left, top } = this.getPosition();
-    const drag = new AbortController();
-    const listenerOptions = { signal: drag.signal };
-
-    const handleMove = ({ clientX, clientY }: PointerEvent): void => {
-      this.moveTo({ left: left + clientX - startX, top: top + clientY - startY });
-    };
-
-    const handleEnd = (): void => {
-      drag.abort();
-      this.keepOnScreen();
-      savePriceState();
-    };
-
-    window.addEventListener('pointermove', handleMove, listenerOptions);
-    window.addEventListener('pointerup', handleEnd, listenerOptions);
+    dragWindow(event, {
+      from: this.getPosition(),
+      moveTo: (position) => this.moveTo(position),
+      onEnd: () => {
+        this.keepOnScreen();
+        savePriceState();
+      },
+    });
   }
 }

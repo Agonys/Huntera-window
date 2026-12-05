@@ -15,6 +15,8 @@ export function createPageView({ page, background, onLoad }: PageViewOptions): W
       preload: getPreloadFile(page),
       contextIsolation: true,
       sandbox: true,
+      // Nothing here needs it, and it loads dictionaries into every page.
+      spellcheck: false,
     },
   });
 

@@ -73,6 +73,24 @@ export interface GameSocket {
 
 export type DispatchRoute = 'sell' | 'depot' | 'guild';
 
+export interface HuntLoot {
+  itemId: number;
+  name: string;
+}
+
+export interface Hunt {
+  id: string;
+  name: string;
+  loot?: HuntLoot[];
+}
+
+/** One item in the game's loot codes. */
+export interface LootConfigEntry {
+  itemId: number;
+  autoLoot: boolean;
+  destination: DispatchRoute | null;
+}
+
 /** The parts of the game's state service we use. */
 export interface GameState {
   socket: GameSocket;
@@ -90,7 +108,9 @@ export interface GameState {
   cyclopediaCatalog?: () => { monsters?: Monster[] } | null;
   huntAnalyzer?: () => HuntAnalyzer | null;
   huntSessionStartedAt?: () => number | null;
-  huntCatalog?: () => { id: string; name: string }[];
+  huntCatalog?: () => Hunt[];
+  /** Rows deselected in the loot list: not picked up. */
+  autoLootDisabledItemIds?: () => Set<number>;
   instance?: () => { scenarioId?: string } | null;
   inHunt?: () => boolean;
   inDailyBoss?: () => boolean;
@@ -99,4 +119,6 @@ export interface GameState {
   inRaid?: () => boolean;
   death?: () => unknown;
   configureQuickSellItem: (itemId: number, enabled: boolean, route?: DispatchRoute) => void;
+  /** What the game's Import sends: one message for the whole list. */
+  importLootConfig?: (entries: LootConfigEntry[]) => void;
 }

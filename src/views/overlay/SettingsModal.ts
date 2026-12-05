@@ -35,9 +35,14 @@ function describeFrameRateLimit(limit: number): string {
   return limit ? String(limit) : 'Game';
 }
 
-function describeUpdates({ updateVersion, isInstalled }: OverlayState): string {
+function describeUpdates({ updateVersion, updateActivity, isInstalled }: OverlayState): string {
   if (!isInstalled) return 'Running from source, so it doesn’t update itself.';
   if (updateVersion) return `${updateVersion} is downloaded and installs when you restart.`;
+  if (updateActivity?.kind === 'checking') return 'Checking for updates…';
+
+  if (updateActivity?.kind === 'downloading') {
+    return `Downloading ${updateActivity.version} (${updateActivity.percent}%).`;
+  }
 
   return 'Updates itself from the GitHub releases.';
 }
@@ -130,9 +135,18 @@ export class SettingsModal {
   }
 
   private createVersionInfo(): HTMLElement {
+    const whatsNew = createNode('button', {
+      className: 'whats-new-button',
+      text: 'What’s new',
+      title: 'What changed in each version',
+      attributes: { type: 'button' },
+    });
+
+    whatsNew.addEventListener('click', () => window.multiview.openModal('whats-new'));
+
     return createNode('div', {
       className: 'setting version',
-      children: [this.version, this.updates],
+      children: [this.version, this.updates, whatsNew],
     });
   }
 

@@ -9,10 +9,13 @@ If there is a `MEMORY.md` in this folder, read it too: local notes (release stat
 
 ## Rules
 
-- **Versioning** (`package.json` → `version`, one number for everything). Bump it on every change:
+- **Versioning** (`package.json` → `version`, one number for everything). The version names the next release; `gh release list` shows what is published. The first change after a release bumps it:
   - **minor** (`4.0.0 → 4.1.0`): a new feature.
   - **patch** (`4.0.0 → 4.0.1`): a tweak or fix to an existing feature.
   - **major** (`3.x → 4.0.0`): big restructures only.
+
+  Later changes before that release is published keep the number (a feature after a patch bump still makes it the next minor). The release branch is named after it: `release/1.6.0`.
+- **Changelog** (`src/config/changelog.mts`): every change a player notices goes into the section of the coming release, in the same commit. Write it for players: what it does, then `steps` that say how to get to it — which window, which button, what it is labelled, where it is. Changes only developers see (build, tests, docs) stay out. A unit test fails if the newest section isn't the version in `package.json`.
 - Display aid only: never send input to a view the user isn't looking at, no automation (the game prohibits it: one click of the user is at most one game action), and never more than 4 slots (the game's per-person limit).
 - Keep the data folder (`huntera-multiview`) and the package name: changing either logs out every slot. Keep the `tm-huntera-*` storage keys too, or settings are lost.
 - Don't build or start the app while the user plays in it. Test in a git worktree (see "Git worktrees").
@@ -37,7 +40,7 @@ ESLint and Prettier check most of it (`pnpm lint`, `pnpm format`). Beyond that:
 ## Git workflow
 
 - Work on a branch (`feat/…`, `fix/…`, `docs/…`), never directly on `main` unless the user says so.
-- Run the formatters first, then `pnpm check`, and commit only when it passes. One commit per change, with the version in the subject: `feat: help window (4.6.0)`.
+- Run the formatters first, then `pnpm check`, and commit only when it passes. One commit per change, with the version in the subject: `feat: help window (4.6.0)`. Several commits can have the same version (see Versioning).
 - Commit on the branch when the change is done. Merge and push **only when the user asks**; "merge" alone doesn't mean push. Merge with `git merge --ff-only`.
 - The user edits files too. Check `git status` first, never overwrite or revert their changes, and don't commit them unless they ask.
 - Leave untracked files that aren't yours out of commits (`git add` by name).
@@ -73,14 +76,14 @@ pnpm check       # all of the above checks
 
 | Folder | What |
 |---|---|
-| `src/config/` | Everything to tune: `app.ts` (main process), `ui.ts` (layout, Live, default settings), `help.ts` (text of the help window), `logs.ts`, `updates.ts`, `game.ts` (tweaks), `storageKeys.ts` |
+| `src/config/` | Everything to tune: `app.ts` (main process), `ui.ts` (layout, Live, default settings), `help.ts` (text of the help window), `changelog.mts` (What's new and the release notes), `logs.ts`, `updates.ts`, `game.ts` (tweaks), `storageKeys.ts` |
 | `src/shared/` | Used on both sides: IPC channel names, types, `createNode`, small utils |
 | `src/app/` | Electron main process |
 | `src/preload/` | Bridges between the main process and each page |
 | `src/views/` | The app's own pages: `live/` and `overlay/` |
 | `src/game/` | The tweaks, bundled into `dist/tweaks.js` |
 | `docs/decisions/` | Why some of the code is the way it is, one decision per file |
-| `scripts/` | The index of the decisions, and the release |
+| `scripts/` | The index of the decisions, and the release (`releaseNotes.mts` writes its text from the changelog) |
 | `install.sh` | Linux install with `curl … \| sh`: the latest AppImage, `~/.local/bin/huntera-multiview`, the menu entry; `--uninstall`. The menu entry's file name must match `desktopName` in `package.json`. |
 | `tests/unit/`, `tests/smoke/` | See "Testing" |
 
@@ -88,18 +91,19 @@ pnpm check       # all of the above checks
 
 | File | What it does |
 |---|---|
-| `main.ts`, `configureApp.ts`, `startApp.ts` | Entry: data folder, debug port, single-instance lock, then window, views and IPC. |
+| `main.ts`, `configureApp.ts`, `startApp.ts` | Entry: data folder, debug port, Chromium's low-memory mode, single-instance lock, then window, views and IPC. |
 | `state.ts` | What the window shows: slots in the order of their places, the view in front, the open modal, overlay and Live views. |
 | `createWindow.ts` | The one `BaseWindow`. |
-| `views/createGameView.ts` | One game `WebContentsView` per account, partition `persist:slotN`, never throttled. Links to new tabs open in the system browser. |
+| `views/createGameView.ts` | One game `WebContentsView` per account, partition `persist:slotN`, never throttled, no spellcheck. Links to new tabs open in the system browser. |
 | `views/createPageView.ts` | The app's own pages (overlay, Live). |
 | `views/closeDevToolsByHotkey.ts` | Ctrl+Shift+F12 while DevTools have the keyboard. |
 | `layout/` | `layoutViews` places every view for the current mode and mutes all but the focused one; `applyZoom`, `getTileSize`, `getGrid`, `getOpenAccounts`. |
 | `navigation/` | `focusSlot`, `showOverview`, `showLive`, `openModal`, `closeModal`, `handleHotkey` (`before-input-event` of every view), `toggleDevTools`. |
-| `ipc/registerIpcHandlers.ts` | Every message from the pages. Game messages count only from our own slots, and their values are cleaned by `sanitizeCharacter` / `sanitizeDrop`. |
+| `ipc/registerIpcHandlers.ts` | Every message from the pages. Game messages count only from our own slots, and their values are cleaned by `sanitizeCharacter` / `sanitizeDrop` / `sanitizeLootPreset`. |
 | `ipc/readTweaks.ts` | Reads `dist/tweaks.js` fresh on every page load. |
 | `ipc/serveItemIcons.ts` | `item-icon://icon/<id>`, so Chromium keeps one decoded copy per item. |
 | `services/DropStore.ts` | Drop history, in memory. |
+| `services/LootPresetStore.ts` | Loot presets, in `loot-presets.json` in the data folder. Views save and delete through `SAVE_LOOT_PRESET` / `DELETE_LOOT_PRESET` (checked by `sanitizeLootPreset`), and every view gets the list (`sendLootPresets`, and `GET_LOOT_PRESETS` when a page loads). |
 | `services/IconStore.ts` | `item-icons.sqlite` (`node:sqlite`) in the data folder. Delete the file to capture icons again. |
 | `services/LiveUpdates.ts` | Sends to Live only while it's open: all drops on open, then batches; characters within a frame. |
 | `logging/` | `startLogging`: the session log `logs/recent.log`. Console of every page, crashed or hanging pages, uncaught errors. |
@@ -107,14 +111,15 @@ pnpm check       # all of the above checks
 | `layout/syncSlots.ts` | Opens, closes and orders slots until they fit the settings. |
 | `accounts/` | Which account (partition) is in which place: `swapPlaces`, `showAccountMenu`, `getAccountStatus`. An account is not a place: `Slot.account` is the partition, the index in `appState.slots` the place. |
 | `settings/`, `services/SettingsStore.ts` | Changing the app's settings; saved in `settings.json` in the data folder. `applySettings` asks before it closes a character in game. The window is `SettingsModal` in the overlay (`ChoiceSetting` for a row of buttons). A new setting: `AppSettings`, `DEFAULT_SETTINGS`, `sanitizeSettings`, `SettingsModal`. `AppSettings.gameViews` goes to every game view (`sendGameViewSettings`, and `GET_GAME_VIEW_SETTINGS` when a page loads); the tweaks read it from `viewSettings`. |
-| `services/Updater.ts`, `confirmUpdate.ts` | Downloads new releases (installed app only); asks before it restarts. The version and update status are shown at the bottom of `SettingsModal`. |
+| `services/Updater.ts`, `confirmUpdate.ts` | Downloads new releases (installed app only); asks before it restarts. `readyVersion` and `activity` (checking, downloading) go to the overlay: the tab bar shows them in place of the hotkey hint (`renderUpdateButton`, `getUpdateBadge`), and the bottom of `SettingsModal` too. |
 | `sendOverlayState.ts` | Sends the `OverlayState` to the overlay. |
+| `showWhatsNew.ts` | Opens What's new on the first start of a newer version (`last-version.txt` in the data folder, `getUnseenReleases`); a new install shows nothing. |
 
 `src/preload/game.ts` runs the tweaks in the page (`webFrame.executeJavaScript`, only on the
 game's origin), reports the nickname, and exposes `window.hunteraMultiview`.
 
 `src/views/overlay/`: in overview one transparent hit area per tile with its label, plus the
-tab bar and its valuable drops (`AlertTicker`). `makeSwappable` drags tiles, `createAccountButton` (▾), `addAccountMenu` (right-click) and `openAccountMenuOnClick` open the account menu. `Modal` is the base of `SettingsModal`, `HelpModal` and `ExitModal` (asks before closing the app, which then sends `QUIT_APP`); a new modal also needs its name in `ModalName` and `openModal`. While one is open the overlay covers the whole app. `src/views/live/`: character cards
+tab bar and its valuable drops (`AlertTicker`). `makeSwappable` drags tiles, `createAccountButton` (▾), `addAccountMenu` (right-click) and `openAccountMenuOnClick` open the account menu. `Modal` is the base of `SettingsModal`, `HelpModal`, `WhatsNewModal` (the changelog; Settings has a button to it) and `ExitModal` (asks before closing the app, which then sends `QUIT_APP`); a new modal also needs its name in `ModalName` and `openModal`. While one is open the overlay covers the whole app. `src/views/live/`: character cards
 (`CharacterList` → `CharacterCard` → `VitalBar`), drop log (`DropLog` → `DropRow`, `DropFilters`)
 and `GoldPanel`.
 
@@ -146,6 +151,7 @@ hand-built `innerHTML`): **scan → enhance once (mark it) → sync again**.
 | `utils/guardedWrites` | `setText`, `setClass`, `setAttribute`, … that write only what differs. |
 | `utils/getItemForSlot`, `getItemValue`, `getCarriedItems`, `sessionLoot` | Inventory reading. Value, as the Hunt Analyzer counts it: own value → the item's mode (auction, falling back to NPC; or NPC). |
 | `utils/huntReport` | Kinds of sections in the "Last hunt" report. |
+| `utils/gameWindows` | `bringToFront`, `keepOnScreen`, `dragWindow` for our own windows. |
 | `utils/createHeaderButton`, `showToast`, `createRecentFlag`, `formatAmount`, `getClosest` | Small helpers. |
 | `data/` | Coins, vocations, supply costs (a copy of the game's table). |
 | `types/` | The game's state and messages (only what we use), our console API, price rules. |
@@ -168,10 +174,11 @@ hand-built `innerHTML`): **scan → enhance once (mark it) → sync again**.
 | `MultiviewFeed` | Reports characters, drops and item icons to the Live tab. | `CharacterReader` reads, `CharacterReporter` sends on change, `IconReporter` sends each icon once. |
 | `FloatingTexts` | Floating texts over the map off (app settings), and never while the view catches up after being hidden. | `gameScene.skipMethods` on the scene's text methods. |
 | `FrameRate` | Frame rate limit and counter (app settings). | Phaser's `loop.setFPSLimit`; counts the game's own steps. |
+| `LootPresets` | "Save rules" in a hunt's Possible loot, and a "Loot presets" window (top bar, left of Character) shared by every view: expand, Apply, Delete. | `readLootRules` reads like the game's Export; Apply is one `importLootConfig`. The nav button is a clone of `#nav-character`; `LootPresetsWindow`. |
 
 ## Useful game internals (GameState = `game.state`)
 
-- Signals (call them to read): `inventory()` → `{slots, satchel, equipment, gold}`, `shop()`, `npcSellPrices()` (Map itemId → gp), `analyzerValues()` (Map itemId → `{mode: 'npc'|'auction'|'custom', value?}`; unset means npc), `quickSellItemIds()`, `dispatchRoutes()`, `autoLootDisabledItemIds()`, `huntReport()`, `marketItems()`.
+- Signals (call them to read): `inventory()` → `{slots, satchel, equipment, gold}`, `shop()`, `npcSellPrices()` (Map itemId → gp), `analyzerValues()` (Map itemId → `{mode: 'npc'|'auction'|'custom', value?}`; unset means npc), `quickSellItemIds()`, `dispatchRoutes()`, `autoLootDisabledItemIds()`, `huntCatalog()` (every hunt with its `loot`), `importLootConfig(entries)` (the Import dialog's one message), `huntReport()`, `marketItems()`.
 - Loot messages (on `gs.socket.messages$`): `loot-drop {item}`, `loot-add {item}` / `loot-remove {uid}` / `loot-update {slots}` (Session Loot, signal `gs.loot()`), `hunt-analyzer-update` (session totals of items you took).
 - Methods: `configureQuickSellItem(id, enabled, dest)`, `setAnalyzerValue(id, mode, value)`.
 - Server messages are handled in `GameState.dispatch(msg)`.
@@ -191,6 +198,7 @@ hand-built `innerHTML`): **scan → enhance once (mark it) → sync again**.
 ## Releasing
 
 - `electron-builder.config.mjs` has the Windows installer and the Linux AppImage, `build/` the icon and `installer.nsh` (skips a check that fails in Wine). One release holds both; each finds its updates in its own file (`latest.yml`, `latest-linux.yml`). The AppImage has its block map inside.
+- The release text is every changelog section after the previous published tag (`--dry-run` prints it).
 - By hand: `pnpm release` on a clean, pushed `main`. `--dry-run` does everything but publish. Or on GitHub: Actions → Build → Run workflow: Windows and Linux build in parallel; without "Publish" it only builds, with it a last job publishes both. Every installed app updates to a published release, so publish only when the user asks.
 - `scripts/release.mts` stops unless `gh` is logged in, the commit is the tip of `origin/main`, `src/` and `build/` have no untracked files, and `latest.yml` and `latest-linux.yml` are for this version.
 - Anything the app needs at runtime is bundled into `dist/`; `node_modules` isn't packed.
@@ -200,5 +208,5 @@ hand-built `innerHTML`): **scan → enhance once (mark it) → sync again**.
 1. `src/game/controllers/MyFeature/MyFeatureController.ts`: a class extending `BaseController`.
 2. Export it from `controllers/index.ts` and add it to `registry.loadAll` in `src/game/main.ts`.
 3. Add it to the smoke test (fake game + scenario), and unit-test its logic.
-4. If a user notices it, add it to `src/config/help.ts` and README.
-5. Bump the **minor** version, run `pnpm check`, and add a row to the controllers table above.
+4. If a user notices it, add it to `src/config/help.ts`, README and the changelog (with the steps to get to it).
+5. Bump the **minor** version unless the coming release already did, run `pnpm check`, and add a row to the controllers table above.

@@ -13,6 +13,7 @@ them, and never sends input to a view you aren't looking at.
   15 per second instead of the game's 60; less saves CPU, GPU and memory) and a frame rate counter. A hidden or covered
   view never creates floating texts, so it doesn't show hundreds at once when it's back.
 - **Help** (? next to it): hotkeys and everything worth knowing while playing (`src/config/help.ts`).
+- **What's new:** opens once after an update with what changed and how to get to it; ⚙ → What's new opens it again (`src/config/changelog.mts`, also the text of the GitHub release).
 - **Close the app** (the red button in the top right corner): asks first, because free accounts stop
   when their game view closes; premium accounts keep hunting, or train offline in a city.
 - **Accounts and places:** drag a tile onto another one in the overview to swap them, without a
@@ -41,6 +42,11 @@ them, and never sends input to a view you aren't looking at.
   switching re-renders one view instead of four. Only the focused slot plays
   sound; everything is muted in the overview.
 - Links that open a new tab (Twitch, Discord…) go to your system browser.
+- **Loot presets:** in the game, Hunt → Prepare your hunt → Possible loot → **Save rules** keeps
+  that hunt's loot rules (picked up or not; Sell, Depot, Guild or nothing) with the character's
+  name and the time, for every account. **Loot presets** (left of the top bar's buttons) lists
+  them; click one to see its items, **Apply** sets them on the character in front, as the
+  game's own Import would. Saved in `loot-presets.json` in the data folder.
 - **Huntera Tweaks built in:** every game view runs the tweaks in `src/game/` (what each does: [AGENT.md](AGENT.md)).
   Settings are per account (each has its own localStorage).
 
@@ -66,7 +72,7 @@ protocol (`http://127.0.0.1:9333/json/list`).
 ```sh
 pnpm run dist                     # release/Huntera-Multiview.exe (Windows), on Linux too
 pnpm dist:linux                   # release/Huntera-Multiview.AppImage (Linux)
-pnpm release                      # checks, builds both and publishes them as a GitHub release
+pnpm release                      # checks, builds both and publishes them as a GitHub release, with the changelog as its text
 node scripts/release.mts --dry-run  # the same without publishing
 ```
 

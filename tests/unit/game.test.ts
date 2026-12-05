@@ -5,6 +5,8 @@ import { BalanceMeter } from '../../src/game/services/BalanceMeter';
 import { DropSource } from '../../src/game/services/DropSource';
 import { ExperienceMeter } from '../../src/game/services/ExperienceMeter';
 import { game } from '../../src/game/services/gameConnection/game';
+import { describeRule } from '../../src/game/controllers/LootPresets/LootPresetsWindow';
+import { readLootRules } from '../../src/game/controllers/LootPresets/readLootRules';
 import { lootDrops } from '../../src/game/services/lootDrops';
 import { findPriceRule, getAlertThreshold, priceState } from '../../src/game/services/priceRules';
 import type { GameMessage, GameState } from '../../src/game/types';
@@ -266,5 +268,33 @@ describe('isCatchingUp', () => {
   it('is for a moment after the view draws again', () => {
     expect(isCatchingUp({ now, lastFrameAt: now - 16, resumedAt: now - 200 })).toBe(true);
     expect(isCatchingUp({ now, lastFrameAt: now - 16, resumedAt: now - 1200 })).toBe(false);
+  });
+});
+
+describe('readLootRules', () => {
+  it("reads the loot list like the game's Export, without coins", () => {
+    const gameState = {
+      autoLootDisabledItemIds: () => new Set([3]),
+      quickSellItemIds: () => new Set([1, 2]),
+      dispatchRoutes: () => new Map([[2, 'guild' as const]]),
+    } as unknown as GameState;
+    const hunt = {
+      id: 'rats',
+      name: 'Rats',
+      loot: [GOLD_COIN, 1, 2, 3, 4, 1].map((itemId) => ({ itemId, name: `item ${itemId}` })),
+    };
+
+    const rules = readLootRules(hunt, gameState);
+
+    expect(
+      rules.map(({ itemId, autoLoot, destination }) => [itemId, autoLoot, destination]),
+    ).toEqual([
+      [1, true, 'sell'],
+      [2, true, 'guild'],
+      [3, false, null],
+      [4, true, null],
+    ]);
+
+    expect(rules.map(describeRule)).toEqual(['Sell', 'Guild', "Don't pick up", 'None']);
   });
 });

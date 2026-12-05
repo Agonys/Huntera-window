@@ -4,6 +4,9 @@ export const APP = {
   /** @see docs/decisions/app/data-folder.md */
   DATA_FOLDER: 'huntera-multiview',
   SETTINGS_FILE: 'settings.json',
+  LOOT_PRESETS_FILE: 'loot-presets.json',
+  /** The version that ran last, so the next start knows it was updated. */
+  LAST_VERSION_FILE: 'last-version.txt',
   ICON_DATABASE: 'item-icons.sqlite',
   WINDOW_TITLE: 'Huntera Multiview',
   WINDOW_WIDTH_PX: 1600,
@@ -31,4 +34,10 @@ export const MESSAGE_LIMITS = {
   ITEM_NAME_LENGTH: 128,
   MIN_ALERT_MS: 500,
   MAX_ALERT_MS: 60_000,
+} as const;
+
+/** @see docs/decisions/tweaks/loot-presets.md */
+export const LOOT_PRESETS = {
+  MAX_PRESETS: 200,
+  MAX_RULES: 300,
 } as const;

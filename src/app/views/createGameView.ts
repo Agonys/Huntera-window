@@ -18,6 +18,8 @@ function createView(account: number): WebContentsView {
       backgroundThrottling: false,
       contextIsolation: true,
       sandbox: true,
+      // Nothing here needs it, and it loads dictionaries into every page.
+      spellcheck: false,
     },
   });
 

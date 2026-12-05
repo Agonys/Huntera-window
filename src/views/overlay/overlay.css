@@ -7,6 +7,7 @@
   --accent: #7aa2f7;
   --gold: #e0af68;
   --danger: #f7768e;
+  --green: #9ece6a;
 }
 html,
 body {
@@ -158,6 +159,17 @@ body.live #ticker {
   justify-self: end;
   color: var(--gold);
   border-color: var(--gold);
+}
+#bar .update.pending {
+  display: flex;
+  align-items: center;
+  height: 30px;
+  box-sizing: border-box;
+  padding: 0 12px;
+  border: 1px dashed var(--border);
+  border-radius: 4px;
+  color: var(--muted);
+  white-space: nowrap;
 }
 #bar:has(.update) .hint {
   display: none;
@@ -420,4 +432,63 @@ body.live #ticker {
   background: #24283b;
   font: inherit;
   font-size: 12px;
+}
+
+/* What's new. */
+.modal.whats-new {
+  width: min(640px, calc(100% - 32px));
+}
+.whats-new header {
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+}
+.whats-new .release {
+  padding: 14px 16px 16px;
+}
+.whats-new .release + .release {
+  border-top: 1px solid var(--border);
+}
+.whats-new .release h2 {
+  color: var(--gold);
+}
+.whats-new .change {
+  margin-top: 12px;
+}
+.whats-new h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 13px;
+}
+.whats-new .kind {
+  padding: 1px 6px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: normal;
+}
+.whats-new .kind.new {
+  color: var(--green);
+}
+.whats-new .kind.improved {
+  color: var(--accent);
+}
+.whats-new .kind.fixed {
+  color: var(--gold);
+}
+.whats-new p {
+  margin: 4px 0 0;
+}
+.whats-new ol {
+  margin: 6px 0 0;
+  padding-left: 20px;
+}
+.whats-new li {
+  margin: 4px 0;
+}
+.settings .whats-new-button {
+  margin-top: 10px;
+  padding: 5px 12px;
 }

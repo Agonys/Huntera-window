@@ -3,6 +3,7 @@ import { AlertTicker } from './AlertTicker';
 import { ExitModal } from './ExitModal';
 import { HelpModal } from './HelpModal';
 import { SettingsModal } from './SettingsModal';
+import { WhatsNewModal } from './WhatsNewModal';
 import { renderTabs } from './renderTabs';
 import { getElement } from '../utils';
 import { renderTiles } from './renderTiles';
@@ -21,12 +22,14 @@ function render(state: OverlayState): void {
   settingsModal.render(state);
   helpModal.render(state);
   exitModal.render(state);
+  whatsNewModal.render(state);
 }
 
 const alertTicker = new AlertTicker();
 const settingsModal = new SettingsModal();
 const helpModal = new HelpModal();
 const exitModal = new ExitModal();
+const whatsNewModal = new WhatsNewModal();
 
 getElement('settings-button').addEventListener('click', () =>
   window.multiview.openModal('settings'),

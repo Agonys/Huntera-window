@@ -133,6 +133,32 @@ app.whenReady().then(async () => {
     await reloaded;
     await record('reloaded', async () => ({ zoom: games()[0].webContents.getZoomFactor(), loaded: await run(games()[0].webContents, 'window.__hunteraTweaksLoaded') }), 3000);
 
+    // Loot presets: saved in one view, applied in another.
+    const [saver, applier] = games().map((view) => view.webContents);
+    const presetsNow = (contents) => run(contents, `({
+      nav: document.getElementById('tm-nav-loot-presets')?.outerHTML.replace(/src="[^"]*"/, 'src="ICON"'),
+      open: !document.querySelector('.tm-loot-presets-window').hidden,
+      presets: [...document.querySelectorAll('.tm-preset')].map((preset) => preset.innerText.replace(/ · .*/, ' · DATE')),
+      rules: [...document.querySelectorAll('.tm-preset-rules li')].map((rule) => rule.dataset.rule + ' ' + rule.innerText.replace(/\\s+/g, ' ')),
+      applied: fake.calls.filter(([name]) => name === 'importLootConfig'),
+    })`);
+    for (const contents of [saver, applier]) await until(() => run(contents, 'fake.emit({ type: "hello" }), !!window.huntera?.auctionPrice'));
+    await record('loot save chip', () => run(saver, 'document.querySelector(".hunt-loot-sort").outerHTML'));
+    await run(saver, 'document.querySelector(".tm-loot-save").click()');
+    await until(() => run(applier, 'document.querySelector(".tm-loot-presets-window") && 1').then(Boolean));
+    await run(applier, 'document.getElementById("tm-nav-loot-presets").click()');
+    await until(() => run(applier, 'document.querySelectorAll(".tm-preset").length === 1'));
+    await record('loot preset in another view', () => presetsNow(applier));
+    await run(applier, 'document.querySelector(".tm-preset-toggle").click(); document.querySelector(".tm-preset-apply").click()');
+    await record('loot preset applied', () => presetsNow(applier));
+    await run(applier, 'document.querySelector(".tm-preset-delete").click()');
+    await recordUnchanged('loot preset delete asks', () => run(applier, 'document.querySelector(".tm-preset-delete").outerHTML'));
+    await run(applier, 'document.querySelector(".tm-preset-delete").click()');
+    await until(() => run(saver, 'document.querySelector(".tm-loot-presets-window").hidden && document.querySelectorAll(".tm-preset").length === 0'));
+    await run(saver, 'document.getElementById("tm-nav-loot-presets").click()');
+    await record('loot preset deleted everywhere', () => presetsNow(saver));
+    await run(saver, 'document.querySelector(".tm-loot-presets-window header button").click()');
+
     // Settings.
     let answer = 1;
     dialog.showMessageBox = async (_window, { message }) => { questions.push(message); return { response: answer }; };
@@ -202,6 +228,15 @@ app.whenReady().then(async () => {
     await record('help open', async () => [await helpNow(), await run(overlay, 'document.querySelector(".help").innerText'), layoutNow().at(-1).bounds]);
     await run(overlay, 'document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }))');
     await record('help closed', async () => [await helpNow(), layoutNow().at(-1).bounds]);
+
+    // What's new: not on a new install, from the settings. Its text isn't recorded: it grows every release.
+    const whatsNewNow = () => run(overlay, '({ hidden: document.querySelector(".modal.whats-new").parentElement.hidden, newest: document.querySelector(".whats-new .release h2").textContent, changes: document.querySelectorAll(".whats-new .change").length > 0, steps: document.querySelectorAll(".whats-new ol li").length > 0 })');
+    await record("what's new on a new install", whatsNewNow);
+    await run(overlay, 'document.getElementById("settings-button").click()');
+    await run(overlay, 'document.querySelector(".whats-new-button").click()');
+    await record("what's new open", async () => [await helpNow(), await whatsNewNow(), layoutNow().at(-1).bounds]);
+    await run(overlay, 'document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }))');
+    await record("what's new closed", async () => [await helpNow(), layoutNow().at(-1).bounds]);
 
     // Game view settings: floating texts, frame rate limit and counter.
     const gameView = games()[0].webContents;

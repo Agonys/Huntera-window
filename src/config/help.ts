@@ -12,7 +12,10 @@ export const HOTKEYS: Hotkey[] = [
   { keys: ['Ctrl+1', 'Ctrl+2', 'Ctrl+3', 'Ctrl+4'], action: 'Open that window' },
   { keys: ['Ctrl+5'], action: 'Open Live' },
   { keys: ['Ctrl+0', 'Ctrl+`'], action: 'Back to the overview' },
-  { keys: ['Esc'], action: 'Close this help, the settings or the question before closing the app' },
+  {
+    keys: ['Esc'],
+    action: 'Close this help, the settings, What’s new or the question before closing the app',
+  },
 ];
 
 export const HELP_SECTIONS: HelpSection[] = [
@@ -71,6 +74,7 @@ export const HELP_SECTIONS: HelpSection[] = [
       'Middle-click an inventory item to switch its Dispatch between Sell and Don’t dispatch.',
       'Double-click the header of Chat, Hunt Analyzer, Session Loot or Twitch to collapse it, or use its ▁ button.',
       '▥ shows the last hunt in three columns.',
+      'Save rules (Hunt → Prepare your hunt → Possible loot) keeps that loot list for every window. Loot presets in the top bar lists them: click one to see its items, Apply sets them on the character in front.',
     ],
   },
   {
@@ -80,6 +84,7 @@ export const HELP_SECTIONS: HelpSection[] = [
       'The app never plays for you and sends nothing to a window you are not looking at.',
       'Links such as Discord open in your browser.',
       'The installed app downloads updates by itself. They are installed when you click Restart in the top bar or close the app.',
+      'After an update, What’s new lists what changed. Settings (⚙) → What’s new opens it again.',
       'This is an unofficial tool, not connected to Huntera.',
     ],
   },

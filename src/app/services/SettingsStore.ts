@@ -8,6 +8,9 @@ import { logger } from './logger';
 export class SettingsStore {
   values: AppSettings = { ...DEFAULT_SETTINGS };
 
+  /** No settings file yet: the app was just installed. */
+  isFirstStart = false;
+
   private file: string | null = null;
 
   load(file: string): void {
@@ -16,9 +19,9 @@ export class SettingsStore {
     try {
       this.values = sanitizeSettings(JSON.parse(readFileSync(file, 'utf8')), DEFAULT_SETTINGS);
     } catch (error) {
-      const isFirstStart = (error as NodeJS.ErrnoException).code === 'ENOENT';
+      this.isFirstStart = (error as NodeJS.ErrnoException).code === 'ENOENT';
 
-      if (!isFirstStart) logger.warn('settings could not be read; using the defaults', error);
+      if (!this.isFirstStart) logger.warn('settings could not be read; using the defaults', error);
     }
   }
 

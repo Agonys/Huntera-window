@@ -1,0 +1,46 @@
+import type { Release } from '../shared/types/changelog';
+
+/**
+ * What changed in each release, newest first, for players. The app shows it after an update,
+ * and the GitHub release gets the same text.
+ * @see docs/decisions/app/changelog.md
+ */
+export const CHANGELOG: Release[] = [
+  {
+    version: '1.6.0',
+    changes: [
+      {
+        kind: 'new',
+        title: 'Loot presets',
+        text: 'Set up the loot of a hunt once and copy it to your other characters: what to pick up, and whether each item is sold, sent to the depot or to the guild.',
+        steps: [
+          'Open Hunt in the top bar and click a hunt. In Prepare your hunt, set up Possible loot the way you want it.',
+          'Click Save rules, next to Export and Import above the loot list. The preset is saved under that hunt and character, for every window.',
+          'Switch to another character and click Loot presets in the top bar, left of Character.',
+          'Click a preset to see its items and their rules, then click Apply. That character now loots those items the same way.',
+        ],
+      },
+      {
+        kind: 'new',
+        title: 'What’s new',
+        text: 'This window. It opens once after each update and lists what changed.',
+        steps: ['To read it again, open Settings (⚙ in the top bar) and click What’s new.'],
+      },
+      {
+        kind: 'improved',
+        title: 'About half the memory',
+        text: 'With four windows open the app takes about half the memory it did before.',
+      },
+      {
+        kind: 'improved',
+        title: 'No spellcheck',
+        text: 'The chat and the game’s text fields no longer underline words in red.',
+      },
+      {
+        kind: 'improved',
+        title: 'Update status in the top bar',
+        text: 'The top bar says when the app is checking for an update and how far a download is.',
+      },
+    ],
+  },
+];
