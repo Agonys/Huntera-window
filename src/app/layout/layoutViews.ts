@@ -3,10 +3,24 @@ import { getTileBounds } from '../../shared/utils';
 import { sendOverlayState } from '../sendOverlayState';
 import { appState } from '../state';
 import { applyZoom } from './applyZoom';
+import { getFocusedBounds } from './getFocusedBounds';
 import { getGrid } from './getGrid';
 import { getTileSize } from './getTileSize';
 
 const { TAB_BAR_HEIGHT_PX } = LAYOUT;
+
+function raiseFocusedSlot(): void {
+  const { window, slots, focusedView } = appState;
+
+  if (!window || typeof focusedView !== 'number') return;
+
+  const focusedSlot = slots[focusedView];
+
+  if (!focusedSlot) return;
+
+  // Topmost of the slots, still below Live and the overlay.
+  window.contentView.addChildView(focusedSlot.view, slots.length - 1);
+}
 
 export function layoutViews(): void {
   const { window, live, overlay, slots, focusedView, modal } = appState;
@@ -18,24 +32,22 @@ export function layoutViews(): void {
   const tile = getTileSize(appWidth, appHeight, grid);
   const isOverview = focusedView === 'overview';
   const isLive = focusedView === 'live';
+  const isSlot = typeof focusedView === 'number';
 
-  const focusedBounds = {
-    x: 0,
-    y: TAB_BAR_HEIGHT_PX,
-    width: appWidth,
-    height: appHeight - TAB_BAR_HEIGHT_PX,
-  };
+  const focusedBounds = getFocusedBounds();
 
   live.setVisible(isLive);
   if (isLive) live.setBounds(focusedBounds);
 
-  // See docs/decisions/app/hidden-views-keep-their-overview-size.md
+  raiseFocusedSlot();
+
+  // See docs/decisions/app/stacked-game-views.md
   slots.forEach((slot, slotIndex) => {
     const { view } = slot;
     const isFocused = slotIndex === focusedView;
 
-    view.setBounds(isFocused ? focusedBounds : getTileBounds(slotIndex, tile, grid.columns));
-    view.setVisible(isFocused || isOverview);
+    view.setBounds(isOverview ? getTileBounds(slotIndex, tile, grid.columns) : focusedBounds);
+    view.setVisible(isOverview || isSlot);
     view.webContents.setAudioMuted(!isFocused);
 
     applyZoom(slot);

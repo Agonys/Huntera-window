@@ -4,7 +4,7 @@ import { DEFAULT_SETTINGS, GRID_LAYOUTS } from '../../src/config/ui';
 import { sanitizeSettings } from '../../src/app/utils';
 import { getOpenAccounts } from '../../src/app/layout/getOpenAccounts';
 import { getTileSize } from '../../src/app/layout/getTileSize';
-import { formatGold, getTileBounds, parseAmount } from '../../src/shared/utils';
+import { formatGold, getTileBounds, parseAmount, withTimeout } from '../../src/shared/utils';
 import { formatClock, formatDuration, formatWeight } from '../../src/views/live/utils';
 
 describe('parseAmount', () => {
@@ -80,5 +80,24 @@ describe('settings', () => {
 
     expect(getOpenAccounts({ ...DEFAULT_SETTINGS, accounts, layout: '1x1' })).toEqual([2]);
     expect(getOpenAccounts({ ...DEFAULT_SETTINGS, accounts, layout: '2x1' })).toEqual([2, 0]);
+  });
+});
+
+describe('withTimeout', () => {
+  it('resolves when the promise settles, even when it rejects', async () => {
+    await expect(withTimeout(Promise.resolve('done'), 1000)).resolves.toBeUndefined();
+
+    await expect(
+      withTimeout(Promise.reject(new Error('page gone')), 1000),
+    ).resolves.toBeUndefined();
+  });
+
+  it('resolves after the timeout when the promise never settles', async () => {
+    const neverSettles = new Promise(() => undefined);
+    const start = Date.now();
+
+    await withTimeout(neverSettles, 50);
+
+    expect(Date.now() - start).toBeGreaterThanOrEqual(45);
   });
 });

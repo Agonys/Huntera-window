@@ -10,7 +10,7 @@ import { appState } from './state';
 const GAME_NAME = 'Huntera';
 
 export function sendOverlayState(): void {
-  const { window, overlay, slots, focusedView, modal } = appState;
+  const { window, overlay, slots, focusedView, modal, isOverviewLoading, openingSlot } = appState;
 
   if (!window || !overlay || overlay.webContents.isLoading()) return;
 
@@ -27,6 +27,8 @@ export function sendOverlayState(): void {
     tile: getTileSize(width, height, grid),
     settings: settings.values,
     modal,
+    isOverviewLoading,
+    openingSlot,
     updateVersion: updater.readyVersion,
     updateActivity: updater.activity,
     // See docs/decisions/app/version-from-package-json.md

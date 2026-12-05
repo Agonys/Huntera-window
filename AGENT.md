@@ -92,13 +92,13 @@ pnpm check       # all of the above checks
 | File | What it does |
 |---|---|
 | `main.ts`, `configureApp.ts`, `startApp.ts` | Entry: data folder, debug port, Chromium's low-memory mode, single-instance lock, then window, views and IPC. |
-| `state.ts` | What the window shows: slots in the order of their places, the view in front, the open modal, overlay and Live views. |
+| `state.ts` | What the window shows: slots in the order of their places, the view in front, the open modal, overlay and Live views, and the overview's spinners (`isOverviewLoading`, `openingSlot`). |
 | `createWindow.ts` | The one `BaseWindow`. |
 | `views/createGameView.ts` | One game `WebContentsView` per account, partition `persist:slotN`, never throttled, no spellcheck. Links to new tabs open in the system browser. |
 | `views/createPageView.ts` | The app's own pages (overlay, Live). |
 | `views/closeDevToolsByHotkey.ts` | Ctrl+Shift+F12 while DevTools have the keyboard. |
-| `layout/` | `layoutViews` places every view for the current mode and mutes all but the focused one; `applyZoom`, `getTileSize`, `getGrid`, `getOpenAccounts`. |
-| `navigation/` | `focusSlot`, `showOverview`, `showLive`, `openModal`, `closeModal`, `handleHotkey` (`before-input-event` of every view), `toggleDevTools`. |
+| `layout/` | `layoutViews` places every view for the current mode and mutes all but the focused one: tiles in the overview, otherwise all full size and stacked, the focused one on top (see `docs/decisions/app/stacked-game-views.md`). `applyZoom`, `getTileSize`, `getFocusedBounds`, `getGrid`, `getOpenAccounts`; `waitForViewSize` and `waitForFrames` wait until a page has drawn. |
+| `navigation/` | `focusSlot` (from the overview it grows the view behind the tiles first), `showOverview` (spinners while the views shrink), `showLive`, `transitions` (a newer switch makes a waiting one stale), `openModal`, `closeModal`, `handleHotkey` (`before-input-event` of every view), `toggleDevTools`. |
 | `ipc/registerIpcHandlers.ts` | Every message from the pages. Game messages count only from our own slots, and their values are cleaned by `sanitizeCharacter` / `sanitizeDrop` / `sanitizeLootPreset`. |
 | `ipc/readTweaks.ts` | Reads `dist/tweaks.js` fresh on every page load. |
 | `ipc/serveItemIcons.ts` | `item-icon://icon/<id>`, so Chromium keeps one decoded copy per item. |
@@ -118,8 +118,8 @@ pnpm check       # all of the above checks
 `src/preload/game.ts` runs the tweaks in the page (`webFrame.executeJavaScript`, only on the
 game's origin), reports the nickname, and exposes `window.hunteraMultiview`.
 
-`src/views/overlay/`: in overview one transparent hit area per tile with its label, plus the
-tab bar and its valuable drops (`AlertTicker`). `makeSwappable` drags tiles, `createAccountButton` (▾), `addAccountMenu` (right-click) and `openAccountMenuOnClick` open the account menu. `Modal` is the base of `SettingsModal`, `HelpModal`, `WhatsNewModal` (the changelog; Settings has a button to it) and `ExitModal` (asks before closing the app, which then sends `QUIT_APP`); a new modal also needs its name in `ModalName` and `openModal`. While one is open the overlay covers the whole app. `src/views/live/`: character cards
+`src/views/overlay/`: in overview one transparent hit area per tile with its label (and a spinner
+while its view changes size, with the gaps between tiles covered), plus the tab bar and its valuable drops (`AlertTicker`). `makeSwappable` drags tiles, `createAccountButton` (▾), `addAccountMenu` (right-click) and `openAccountMenuOnClick` open the account menu. `Modal` is the base of `SettingsModal`, `HelpModal`, `WhatsNewModal` (the changelog; Settings has a button to it) and `ExitModal` (asks before closing the app, which then sends `QUIT_APP`); a new modal also needs its name in `ModalName` and `openModal`. While one is open the overlay covers the whole app. `src/views/live/`: character cards
 (`CharacterList` → `CharacterCard` → `VitalBar`), drop log (`DropLog` → `DropRow`, `DropFilters`)
 and `GoldPanel`.
 
@@ -192,6 +192,7 @@ hand-built `innerHTML`): **scan → enhance once (mark it) → sync again**.
 - **Smoke** (`tests/smoke/`): starts the built app under xvfb with its own data folder and a fake game (`fakeGame/`), walks through every feature (`scenario.js`) and compares everything it sees with `golden.json`. `createRecorder.cjs` goes on as soon as a step shows the expected result and gives a wrong one 5 s; a step after which nothing may change uses `recordUnchanged` (it always waits), and `read` must not change anything. A difference is a behaviour change: fix it, or update `golden.json` if it's intended. It can't test the real game: `fakeGame/` is our copy and doesn't change with it.
   - **Updating `golden.json`:** look at every difference first. `node tests/smoke/run.mjs --update` rewrites the whole file, also where only the attribute order differs, so keep the old file and take over only the new steps and the values the change was meant to change (a small script that merges the JSON; write it back with 2 spaces, unescaped characters and a final newline). Then the test must pass. Never accept a difference you can't explain.
   - **New steps** go at the end or where they fit; wait for a state with `until`, not a fixed time. Anything that depends on a real time window (like a drop's source) needs an explicit wait.
+  - **View order:** `boot.cjs` lists the game views in the order they were opened, not in `contentView.children` order: the view in front is moved to the top of the stack.
   - **One run at a time:** several at once fail to start (probably `xvfb-run` picking the same display). It takes about 22 s, `--update` about a minute.
 - **Real game, read-only:** the user starts the app with `MULTIVIEW_DEBUG_PORT=9333`; use the DevTools protocol. It's the only way to see that the game itself changed. Or inject a standalone esbuild bundle of the module under test into a browser tab, and remove what it added afterwards.
 

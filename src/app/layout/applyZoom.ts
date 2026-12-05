@@ -7,8 +7,8 @@ export function applyZoom(slot: Slot): void {
 
   if (place === -1) return;
 
-  const isFocused = appState.focusedView === place;
-  const zoom = isFocused ? LAYOUT.FULL_ZOOM : LAYOUT.FULL_ZOOM / getGrid().columns;
+  const isOverview = appState.focusedView === 'overview';
+  const zoom = isOverview ? LAYOUT.FULL_ZOOM / getGrid().columns : LAYOUT.FULL_ZOOM;
   const { webContents } = slot.view;
 
   if (webContents.getZoomFactor() !== zoom) webContents.setZoomFactor(zoom);

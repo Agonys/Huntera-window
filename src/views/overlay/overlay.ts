@@ -15,6 +15,8 @@ function getModeClass(focusedView: OverlayState['focusedView']): string {
 
 function render(state: OverlayState): void {
   document.body.className = getModeClass(state.focusedView);
+  document.body.classList.toggle('loading', state.isOverviewLoading);
+  document.body.classList.toggle('opening', state.openingSlot !== null);
 
   renderTiles(state);
   renderTabs(state);

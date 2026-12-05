@@ -7,6 +7,20 @@ import type { Release } from '../shared/types/changelog';
  */
 export const CHANGELOG: Release[] = [
   {
+    version: '1.6.1',
+    changes: [
+      {
+        kind: 'improved',
+        title: 'Better view switching',
+        text: 'Switching between full-screen views no longer flickers, and going to and from the overview is much smoother.',
+        steps: [
+          'Click a character’s tab in the top bar, or press Ctrl+1 to Ctrl+4.',
+          'Click Overview in the top bar, or press Ctrl+0, to see all windows again. Click a tile to play that character.',
+        ],
+      },
+    ],
+  },
+  {
     version: '1.6.0',
     changes: [
       {

@@ -6,6 +6,14 @@ export const LAYOUT = {
   FULL_ZOOM: 1,
 } as const;
 
+/** Going to the overview: the tiles show a spinner until every view has drawn at its new size. */
+export const OVERVIEW_LOADING = {
+  /** Frames a view draws at its new size before it counts as ready. */
+  READY_FRAMES: 3,
+  /** Shown anyway after this long. */
+  TIMEOUT_MS: 1500,
+} as const;
+
 export const GRID_LAYOUTS = {
   '1x1': { columns: 1, rows: 1 },
   '2x1': { columns: 2, rows: 1 },

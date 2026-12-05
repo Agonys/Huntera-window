@@ -41,8 +41,15 @@ app.on('web-contents-created', (_event, contents) => {
 
 require(path.join(root, main));
 
-const views = () => BaseWindow.getAllWindows()[0].contentView.children;
-const games = () => views().filter((view) => view.webContents.getURL().startsWith(GAME_ORIGIN));
+const isGame = (view) => view.webContents.getURL().startsWith(GAME_ORIGIN);
+// In the order they were opened, not stacked: the view in front is moved to the top.
+const views = () => {
+  const children = BaseWindow.getAllWindows()[0].contentView.children;
+  const games = children.filter(isGame).sort((first, second) => first.webContents.id - second.webContents.id);
+
+  return [...games, ...children.filter((view) => !isGame(view))];
+};
+const games = () => views().filter(isGame);
 const page = (title) => webContents.getAllWebContents().find((contents) => contents.getURL().endsWith(`${title}.html`));
 const run = (contents, code) => contents.executeJavaScript(code);
 const layoutNow = () => views().map((view) => ({

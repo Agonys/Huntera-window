@@ -26,5 +26,5 @@ export async function swapPlaces(first: unknown, second: unknown): Promise<void>
   });
 
   // See docs/decisions/app/accounts-and-places.md
-  focusSlot(appState.focusedView);
+  await focusSlot(appState.focusedView);
 }

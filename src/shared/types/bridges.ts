@@ -24,6 +24,8 @@ export interface OverlayState {
   tile: TileSize;
   settings: AppSettings;
   modal: ModalName | null;
+  isOverviewLoading: boolean;
+  openingSlot: number | null;
   /** A downloaded version, waiting for a restart. */
   updateVersion: string | null;
   /** null while it waits for the next check, and when running from source. */

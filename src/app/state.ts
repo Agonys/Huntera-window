@@ -19,6 +19,10 @@ interface AppState {
   focusedView: FocusedView;
   /** The window open over the app. */
   modal: ModalName | null;
+  /** The overview's tiles show spinners while the views shrink behind them. */
+  isOverviewLoading: boolean;
+  /** The overview's tile whose view grows to full size behind the others. */
+  openingSlot: number | null;
 }
 
 export const appState: AppState = {
@@ -28,4 +32,6 @@ export const appState: AppState = {
   slots: [],
   focusedView: 'overview',
   modal: null,
+  isOverviewLoading: false,
+  openingSlot: null,
 };
