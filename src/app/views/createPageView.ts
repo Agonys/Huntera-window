@@ -1,5 +1,6 @@
 import { WebContentsView } from 'electron';
 import { handleHotkey } from '../navigation/handleHotkey';
+import { trackAltKey } from '../navigation/trackAltKey';
 import { getPreloadFile, getViewFile } from '../paths';
 import { closeDevToolsByHotkey } from './closeDevToolsByHotkey';
 
@@ -22,6 +23,7 @@ export function createPageView({ page, background, onLoad }: PageViewOptions): W
 
   view.setBackgroundColor(background);
   view.webContents.on('before-input-event', handleHotkey);
+  view.webContents.on('before-input-event', trackAltKey);
   closeDevToolsByHotkey(view.webContents);
   view.webContents.on('did-finish-load', onLoad);
 

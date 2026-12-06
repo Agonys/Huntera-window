@@ -32,6 +32,7 @@ export const HELP_SECTIONS: HelpSection[] = [
       'On: play every window right in the overview. The mouse and the keyboard go to the window under the mouse.',
       'Open a window full size with its tab or Ctrl+1 to Ctrl+4. Change accounts by right-clicking a tab.',
       'Off: a click on a window opens it full size, and you can drag windows to swap them.',
+      'With Hold Alt to arrange switched on as well, hold Alt in the overview to drag or open windows as if it were off.',
     ],
   },
   {
@@ -93,8 +94,8 @@ export const HELP_SECTIONS: HelpSection[] = [
       'The app never plays for you and sends nothing to a window you are not looking at.',
       'Links such as Discord open in your browser.',
       'The installed app downloads updates by itself. They are installed when you click Restart in the top bar or close the app.',
-      'To look for one now, click Check for updates in Settings (⚙).',
-      'After an update, What’s new lists what changed. Settings (⚙) → What’s new opens it again.',
+      'To look for one now, click Check for updates in Settings (⚙) → About.',
+      'After an update, What’s new lists what changed. Settings (⚙) → About → What’s new opens it again.',
       'This is an unofficial tool, not connected to Huntera.',
     ],
   },

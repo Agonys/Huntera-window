@@ -5,8 +5,8 @@ built into every game view. It's a display aid: it shows the views and switches 
 them, and never sends input to a view you aren't looking at.
 
 - **Overview:** grid of the live game views, zoomed out so the game keeps its desktop layout. Clicking a tile opens it; the click never reaches the game.
-- **Interactive mode** (⚙): the overview's tiles are played in place instead. Mouse and keyboard go to the tile under the mouse; tabs and `Ctrl+1…4` open one full size. Tile labels and dragging tiles are off in this mode; tabs keep the account menu.
-- **Settings** (⚙ at the right end of the tab bar): the layout, 1×1, 2×1 or 2×2. It is also how many
+- **Interactive mode** (⚙): the overview's tiles are played in place instead. Mouse and keyboard go to the tile under the mouse; tabs and `Ctrl+1…4` open one full size. Tile labels and dragging tiles are off in this mode; tabs keep the account menu. With **Hold Alt to arrange** also on, holding Alt brings them back until you let go.
+- **Settings** (⚙ at the right end of the tab bar), in three pages (General, Game views, About): the layout, 1×1, 2×1 or 2×2. It is also how many
   game views are open; closing one with a character in game asks first. It also shows the
   app's version and whether an update is waiting, and **Check for updates** looks for one now
   (a version that is found downloads by itself).

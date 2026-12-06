@@ -1,5 +1,5 @@
 import type { Event, MouseInputEvent } from 'electron';
-import { settings } from '../services';
+import { isInteractiveOverview } from '../layout/isInteractiveOverview';
 import { appState, type Slot } from '../state';
 
 /**
@@ -8,10 +8,15 @@ import { appState, type Slot } from '../state';
  * @see docs/decisions/app/interactive-overview.md
  */
 export function focusUnderMouse(slot: Slot, _event: Event, mouse: MouseInputEvent): void {
-  const isInteractive = appState.focusedView === 'overview' && settings.values.interactiveOverview;
   const { webContents } = slot.view;
 
-  if (!isInteractive || mouse.type !== 'mouseMove' || appState.modal) return;
+  if (
+    appState.focusedView !== 'overview' ||
+    !isInteractiveOverview() ||
+    mouse.type !== 'mouseMove' ||
+    appState.modal
+  )
+    return;
   if (webContents.isFocused()) return;
 
   webContents.focus();

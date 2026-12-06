@@ -98,6 +98,7 @@ describe('sanitizeSettings', () => {
       ...saved,
       gameViews: { floatingTexts: true, frameRateLimit: 0, showFrameRate: false },
       interactiveOverview: false,
+      holdAltToArrange: false,
     });
   });
 

@@ -1,4 +1,5 @@
 import { createNode } from '../../shared/dom';
+import { createSettingRow } from './createSettingRow';
 
 const ACTIVE_CLASS = 'active';
 
@@ -16,7 +17,7 @@ interface ChoiceSettingOptions<Value> {
   onChoose: (value: Value) => void;
 }
 
-/** A setting with a few buttons, one of them active. */
+/** A setting with a few buttons side by side, one of them active. */
 export class ChoiceSetting<Value> {
   readonly element: HTMLElement;
 
@@ -24,21 +25,12 @@ export class ChoiceSetting<Value> {
 
   constructor({ title, description, choices, onChoose }: ChoiceSettingOptions<Value>) {
     const group = createNode('div', {
-      className: 'choices compact',
+      className: 'choices segmented',
       attributes: { role: 'group', 'aria-label': title },
       children: choices.map((choice) => this.createButton(choice, onChoose)),
     });
 
-    group.style.gridTemplateColumns = `repeat(${choices.length}, 1fr)`;
-
-    this.element = createNode('div', {
-      className: 'setting',
-      children: [
-        createNode('h2', { text: title }),
-        ...[description].flat().map((text) => createNode('p', { text })),
-        group,
-      ],
-    });
+    this.element = createSettingRow({ title, description, control: group });
   }
 
   render(current: Value): void {

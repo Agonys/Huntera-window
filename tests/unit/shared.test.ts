@@ -75,6 +75,15 @@ describe('settings', () => {
     expect(getInteractive(undefined)).toBe(false);
   });
 
+  it('keeps Hold Alt to arrange only as true or false, off at first', () => {
+    const getHoldAlt = (holdAltToArrange: unknown): boolean =>
+      sanitizeSettings({ holdAltToArrange }, DEFAULT_SETTINGS).holdAltToArrange;
+
+    expect(DEFAULT_SETTINGS.holdAltToArrange).toBe(false);
+    expect(getHoldAlt(true)).toBe(true);
+    expect(getHoldAlt(1)).toBe(false);
+  });
+
   it('keeps every account exactly once', () => {
     const getAccounts = (accounts: unknown): number[] =>
       sanitizeSettings({ accounts }, DEFAULT_SETTINGS).accounts;

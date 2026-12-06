@@ -2,6 +2,7 @@ import { BaseWindow, Menu } from 'electron';
 import { APP } from '../config/app';
 import { APP_COLORS } from '../config/ui';
 import { layoutViews } from './layout/layoutViews';
+import { releaseAltKey } from './navigation/trackAltKey';
 import { syncSlots } from './layout/syncSlots';
 import { sendOverlayState } from './sendOverlayState';
 import { liveUpdates } from './services';
@@ -40,6 +41,7 @@ export function createWindow(): void {
   window.contentView.addChildView(appState.overlay);
 
   window.on('resize', layoutViews);
+  window.on('blur', releaseAltKey);
 
   window.on('closed', () => {
     appState.window = null;

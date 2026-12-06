@@ -13,5 +13,13 @@ The overlay still covers the tiles while views change size (spinners), and only 
 them. Without it, the tile labels, the account menu on tiles and dragging tiles to swap places
 are not there; the tabs keep the account menu (right-click).
 
+**Hold Alt to arrange** (a second switch, usable only with Interactive mode on) brings those
+back for as long as Alt is held: the overview works as with Interactive mode off, so tiles can
+be dragged to swap places or clicked to open. `trackAltKey` watches Alt on every view's
+`before-input-event` (game views, Live and the overlay, since any of them may have the keyboard)
+and lets the key through; `isInteractiveOverview()` is where both switches and the key meet.
+Losing the window's focus counts as letting go, because the key-up then goes elsewhere. Alt only
+changes what the overlay covers; it sends nothing to a game view.
+
 The keyboard moves with the mouse, not on a click, because that is how the player asked for it:
 typing while the mouse drifts to another window continues in that window.

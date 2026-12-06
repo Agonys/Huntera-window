@@ -1,12 +1,12 @@
 import { LAYOUT } from '../../config/ui';
 import { getTileBounds } from '../../shared/utils';
 import { sendOverlayState } from '../sendOverlayState';
-import { settings } from '../services';
 import { appState } from '../state';
 import { applyZoom } from './applyZoom';
 import { getFocusedBounds } from './getFocusedBounds';
 import { getGrid } from './getGrid';
 import { getTileSize } from './getTileSize';
+import { isInteractiveOverview } from './isInteractiveOverview';
 
 const { TAB_BAR_HEIGHT_PX } = LAYOUT;
 
@@ -37,7 +37,7 @@ export function layoutViews(): void {
   const isSlot = typeof focusedView === 'number';
   const isChangingSize = isOverviewLoading || openingSlot !== null;
   // See docs/decisions/app/interactive-overview.md
-  const coversTiles = isOverview && (!settings.values.interactiveOverview || isChangingSize);
+  const coversTiles = isOverview && (!isInteractiveOverview() || isChangingSize);
 
   const focusedBounds = getFocusedBounds();
 

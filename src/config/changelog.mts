@@ -7,6 +7,26 @@ import type { Release } from '../shared/types/changelog';
  */
 export const CHANGELOG: Release[] = [
   {
+    version: '1.9.0',
+    changes: [
+      {
+        kind: 'new',
+        title: 'Hold Alt to arrange',
+        text: 'With Interactive mode on, hold Alt in the overview to drag windows to other places or click one to open it full size. Let go of Alt to play them in place again.',
+        steps: [
+          'Open Settings (⚙ in the top bar). On the General page, under Overview, switch on Interactive mode and then Hold Alt to arrange.',
+          'In the overview, hold Alt and drag a window onto another to swap them.',
+        ],
+      },
+      {
+        kind: 'improved',
+        title: 'New settings window',
+        text: 'Settings has a menu on the left with three pages: General, Game views and About. Each setting has a short description, and on/off settings are switches.',
+        steps: ['Open Settings (⚙ in the top bar) and pick a page on the left.'],
+      },
+    ],
+  },
+  {
     version: '1.8.0',
     changes: [
       {

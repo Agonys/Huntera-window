@@ -23,6 +23,8 @@ interface AppState {
   isOverviewLoading: boolean;
   /** The overview's tile whose view grows to full size behind the others. */
   openingSlot: number | null;
+  /** Alt is held down, see docs/decisions/app/interactive-overview.md */
+  isAltHeld: boolean;
 }
 
 export const appState: AppState = {
@@ -34,4 +36,5 @@ export const appState: AppState = {
   modal: null,
   isOverviewLoading: false,
   openingSlot: null,
+  isAltHeld: false,
 };

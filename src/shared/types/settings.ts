@@ -23,6 +23,8 @@ export interface AppSettings {
   gameViews: GameViewSettings;
   /** In the overview the tiles are played in place instead of opened by a click. */
   interactiveOverview: boolean;
+  /** In the interactive overview, holding Alt works as if it were off. */
+  holdAltToArrange: boolean;
 }
 
 export interface Grid {

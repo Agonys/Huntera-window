@@ -7,7 +7,9 @@ import * as esbuild from 'esbuild';
 const shared = {
   bundle: true,
   charset: 'utf8',
-  legalComments: 'none',
+  // Keeps the licence of the Lucide icons (src/game/controllers/NavIcons/simpleNavIcons.ts,
+  // src/views/overlay/settingsIcons.ts).
+  legalComments: 'eof',
   logLevel: 'warning',
   outdir: 'dist',
   outbase: 'src',
@@ -39,8 +41,6 @@ const targets = [
     entryPoints: [{ in: 'src/game/main.ts', out: 'tweaks' }],
     format: 'iife',
     target: 'chrome120',
-    // The licence of the Lucide icons (src/game/controllers/NavIcons/simpleNavIcons.ts).
-    legalComments: 'eof',
   },
 ];
 
