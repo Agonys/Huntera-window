@@ -29,6 +29,12 @@ const bridge: GameBridge = {
   },
   saveLootPreset: (preset) => ipcRenderer.invoke(CHANNELS.SAVE_LOOT_PRESET, preset),
   deleteLootPreset: (id) => ipcRenderer.send(CHANNELS.DELETE_LOOT_PRESET, id),
+
+  onWindowSpots: (listener) => {
+    ipcRenderer.on(CHANNELS.WINDOW_SPOTS, (_event, spots) => listener(spots));
+    void ipcRenderer.invoke(CHANNELS.GET_WINDOW_SPOTS).then(listener);
+  },
+  saveWindowSpot: (name, spot) => ipcRenderer.send(CHANNELS.SAVE_WINDOW_SPOT, name, spot),
 };
 
 function runTweaks(): void {

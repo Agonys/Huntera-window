@@ -27,7 +27,12 @@ export const DEFAULT_SETTINGS: AppSettings = {
   layout: '2x2',
   accounts: [0, 1, 2, 3],
   accountNames: ['', '', '', ''],
-  gameViews: { floatingTexts: true, frameRateLimit: 0, showFrameRate: false },
+  gameViews: {
+    floatingTexts: true,
+    frameRateLimit: 0,
+    showFrameRate: false,
+    rememberWindowPositions: true,
+  },
   interactiveOverview: false,
   holdAltToArrange: false,
 };

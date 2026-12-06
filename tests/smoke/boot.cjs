@@ -99,6 +99,8 @@ app.whenReady().then(async () => {
     const expectedSteps = JSON.stringify(golden?.game ?? null);
     steps.game = await run(games()[0].webContents, `(async () => {${helpers}\nconst expectedSteps = ${expectedSteps};\n${scenario}})()`);
 
+    await record('window spots in another view', () => run(games()[1].webContents, 'new Promise((resolve) => window.hunteraMultiview.onWindowSpots(resolve))'));
+
     await run(overlay, 'document.querySelectorAll(".tile")[1].click()');
     await record('focus by tile', async () => ({ layout: layoutNow(), overlay: await bodyOf(overlay) }));
 

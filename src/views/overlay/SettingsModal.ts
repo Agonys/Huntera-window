@@ -98,6 +98,13 @@ export class SettingsModal {
     onToggle: (showFrameRate) => this.changeGameViews({ showFrameRate }),
   });
 
+  private readonly rememberWindowPositions = new ToggleSetting({
+    title: 'Remember window positions',
+    description:
+      'Party, Blessings, Quick sell, Hunt report, Minimap and other windows the game forgets open where you last moved them, in every game view.',
+    onToggle: (rememberWindowPositions) => this.changeGameViews({ rememberWindowPositions }),
+  });
+
   private readonly modal = new Modal({
     name: 'settings',
     title: 'Settings',
@@ -117,6 +124,7 @@ export class SettingsModal {
     this.floatingTexts.render(settings.gameViews.floatingTexts);
     this.frameRateLimit.render(settings.gameViews.frameRateLimit);
     this.showFrameRate.render(settings.gameViews.showFrameRate);
+    this.rememberWindowPositions.render(settings.gameViews.rememberWindowPositions);
 
     for (const [layout, button] of this.layoutButtons) {
       const isActive = layout === settings.layout;
@@ -156,6 +164,7 @@ export class SettingsModal {
         icon: 'gameViews',
         sections: [
           createSettingsSection('Map', [this.floatingTexts.element]),
+          createSettingsSection('Windows', [this.rememberWindowPositions.element]),
           createSettingsSection('Performance', [
             this.frameRateLimit.element,
             this.showFrameRate.element,

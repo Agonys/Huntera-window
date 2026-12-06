@@ -11,7 +11,14 @@ import { changeSettings } from '../settings/changeSettings';
 import { closeModal } from '../navigation/closeModal';
 import { openModal } from '../navigation/openModal';
 import { sendOverlayState } from '../sendOverlayState';
-import { type IconStore, liveUpdates, lootPresets, settings, updater } from '../services';
+import {
+  type IconStore,
+  liveUpdates,
+  lootPresets,
+  settings,
+  updater,
+  windowSpots,
+} from '../services';
 import { appState, type Slot } from '../state';
 import { handleDrop } from './handleDrop';
 import { readTweaks } from './readTweaks';
@@ -19,6 +26,8 @@ import { toName } from './sanitize';
 import { sanitizeCharacter } from './sanitizeCharacter';
 import { sanitizeNewLootPreset } from './sanitizeLootPreset';
 import { sendLootPresets } from './sendLootPresets';
+import { isWindowName, sanitizeWindowSpot } from './sanitizeWindowSpot';
+import { sendWindowSpots } from './sendWindowSpots';
 
 function findSlot(sender: WebContents): Slot | undefined {
   return appState.slots.find(({ view }) => view.webContents === sender);
@@ -133,9 +142,25 @@ function registerOverlayHandlers(): void {
   });
 }
 
+function registerWindowSpotHandlers(): void {
+  ipcMain.handle(CHANNELS.GET_WINDOW_SPOTS, (event) =>
+    findSlot(event.sender) ? windowSpots.spots : {},
+  );
+
+  ipcMain.on(CHANNELS.SAVE_WINDOW_SPOT, (event, name: unknown, value: unknown) => {
+    const spot = sanitizeWindowSpot(value);
+
+    if (!findSlot(event.sender) || !isWindowName(name) || !spot) return;
+
+    windowSpots.save(name, spot);
+    sendWindowSpots();
+  });
+}
+
 export function registerIpcHandlers(iconStore: IconStore): void {
   registerGameHandlers();
   registerIconHandlers(iconStore);
   registerLootPresetHandlers();
+  registerWindowSpotHandlers();
   registerOverlayHandlers();
 }

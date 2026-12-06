@@ -2,6 +2,7 @@ import type { Character } from './character';
 import type { AppSettings, GameViewSettings, Grid } from './settings';
 import type { DropAlert, ReportedDrop, StoredDrop } from './drop';
 import type { LootPreset, NewLootPreset } from './lootPreset';
+import type { WindowSpot, WindowSpots } from './windowSpot';
 
 /** The view in front: the overview, the Live tab, or a slot's index. */
 export type FocusedView = 'overview' | 'live' | number;
@@ -61,6 +62,9 @@ export interface GameBridge {
   /** false when main refused it. */
   saveLootPreset: (preset: NewLootPreset) => Promise<boolean>;
   deleteLootPreset: (id: string) => void;
+  /** Now, and again whenever any view saves one. */
+  onWindowSpots: (listener: (spots: WindowSpots) => void) => void;
+  saveWindowSpot: (name: string, spot: WindowSpot) => void;
 }
 
 /** `window.live` in the Live tab. */

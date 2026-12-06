@@ -14,3 +14,4 @@ export { PriceHighlightsController } from './PriceHighlights/PriceHighlightsCont
 export { TopBarController } from './TopBar/TopBarController';
 export { TradeWindowSizeController } from './TradeWindowSize/TradeWindowSizeController';
 export { TwitchBlockerController } from './TwitchBlocker/TwitchBlockerController';
+export { WindowPositionsController } from './WindowPositions/WindowPositionsController';

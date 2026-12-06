@@ -26,12 +26,18 @@ function isFrameRateLimit(value: unknown): value is FrameRateLimit {
 }
 
 function sanitizeGameViews(value: unknown, fallback: GameViewSettings): GameViewSettings {
-  const { floatingTexts, frameRateLimit, showFrameRate } = Object(value) as Record<string, unknown>;
+  const { floatingTexts, frameRateLimit, showFrameRate, rememberWindowPositions } = Object(
+    value,
+  ) as Record<string, unknown>;
 
   return {
     floatingTexts: typeof floatingTexts === 'boolean' ? floatingTexts : fallback.floatingTexts,
     frameRateLimit: isFrameRateLimit(frameRateLimit) ? frameRateLimit : fallback.frameRateLimit,
     showFrameRate: typeof showFrameRate === 'boolean' ? showFrameRate : fallback.showFrameRate,
+    rememberWindowPositions:
+      typeof rememberWindowPositions === 'boolean'
+        ? rememberWindowPositions
+        : fallback.rememberWindowPositions,
   };
 }
 

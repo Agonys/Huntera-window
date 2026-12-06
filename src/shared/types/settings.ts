@@ -12,6 +12,8 @@ export interface GameViewSettings {
   floatingTexts: boolean;
   frameRateLimit: FrameRateLimit;
   showFrameRate: boolean;
+  /** Windows the game forgets open where they were left, see docs/decisions/tweaks/window-positions.md */
+  rememberWindowPositions: boolean;
 }
 
 export interface AppSettings {

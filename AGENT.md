@@ -99,10 +99,11 @@ pnpm check       # all of the above checks
 | `views/closeDevToolsByHotkey.ts` | Ctrl+Shift+F12 while DevTools have the keyboard. |
 | `layout/` | `layoutViews` places every view for the current mode and mutes all but the focused one: tiles in the overview, otherwise all full size and stacked, the focused one on top (see `docs/decisions/app/stacked-game-views.md`). The overlay covers the tiles in the overview, except in Interactive mode (`isInteractiveOverview`; holding Alt with Hold Alt to arrange counts as off, see `navigation/trackAltKey` and `docs/decisions/app/interactive-overview.md`). `applyZoom`, `getTileSize`, `getFocusedBounds`, `getGrid`, `getOpenAccounts`; `waitForViewSize` and `waitForFrames` wait until a page has drawn. |
 | `navigation/` | `focusSlot` (from the overview it grows the view behind the tiles first), `showOverview` (spinners while the views shrink), `focusUnderMouse` (interactive overview: the keyboard follows the mouse), `showLive`, `transitions` (a newer switch makes a waiting one stale), `openModal`, `closeModal`, `handleHotkey` (`before-input-event` of every view), `toggleDevTools`. |
-| `ipc/registerIpcHandlers.ts` | Every message from the pages. Game messages count only from our own slots, and their values are cleaned by `sanitizeCharacter` / `sanitizeDrop` / `sanitizeLootPreset`. |
+| `ipc/registerIpcHandlers.ts` | Every message from the pages. Game messages count only from our own slots, and their values are cleaned by `sanitizeCharacter` / `sanitizeDrop` / `sanitizeLootPreset` / `sanitizeWindowSpot`. |
 | `ipc/readTweaks.ts` | Reads `dist/tweaks.js` fresh on every page load. |
 | `ipc/serveItemIcons.ts` | `item-icon://icon/<id>`, so Chromium keeps one decoded copy per item. |
 | `services/DropStore.ts` | Drop history, in memory. |
+| `services/WindowSpotStore.ts` | Where game windows were left, in `window-spots.json`. Views save through `SAVE_WINDOW_SPOT` (checked by `sanitizeWindowSpot`), and every view gets them (`sendWindowSpots`, and `GET_WINDOW_SPOTS` when a page loads). |
 | `services/LootPresetStore.ts` | Loot presets, in `loot-presets.json` in the data folder. Views save and delete through `SAVE_LOOT_PRESET` / `DELETE_LOOT_PRESET` (checked by `sanitizeLootPreset`), and every view gets the list (`sendLootPresets`, and `GET_LOOT_PRESETS` when a page loads). |
 | `services/IconStore.ts` | `item-icons.sqlite` (`node:sqlite`) in the data folder. Delete the file to capture icons again. |
 | `services/LiveUpdates.ts` | Sends to Live only while it's open: all drops on open, then batches; characters within a frame. |
@@ -175,6 +176,7 @@ hand-built `innerHTML`): **scan → enhance once (mark it) → sync again**.
 | `MultiviewFeed` | Reports characters, drops and item icons to the Live tab. | `CharacterReader` reads, `CharacterReporter` sends on change, `IconReporter` sends each icon once. |
 | `FloatingTexts` | Floating texts over the map off (app settings), and never while the view catches up after being hidden. | `gameScene.skipMethods` on the scene's text methods. |
 | `FrameRate` | Frame rate limit and counter (app settings). | Phaser's `loop.setFPSLimit`; counts the game's own steps. |
+| `WindowPositions` | Windows the game doesn't save (Party, Blessings, Quick sell, Hunt report, Minimap, …) open where they were last moved, in every view (app settings). | Saved at the end of a header drag as a share of the free space (`windowSpot.ts`), in `window-spots.json` through main (`WindowSpotStore`, `SAVE_WINDOW_SPOT`); restored a few times after opening and on resize. |
 | `LootPresets` | "Save rules" in a hunt's Possible loot, and a "Loot presets" window (top bar, left of Character) shared by every view: expand, Apply, Delete. | `readLootRules` reads like the game's Export; Apply is one `importLootConfig`. The nav button is a clone of `#nav-character`; `LootPresetsWindow`. |
 
 ## Useful game internals (GameState = `game.state`)

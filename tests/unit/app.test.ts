@@ -5,6 +5,7 @@ import { sanitizeLootPreset, sanitizeNewLootPreset } from '../../src/app/ipc/san
 import { DropStore } from '../../src/app/services/DropStore';
 import { IconStore } from '../../src/app/services/IconStore';
 import { LootPresetStore } from '../../src/app/services/LootPresetStore';
+import { isWindowName, sanitizeWindowSpot } from '../../src/app/ipc/sanitizeWindowSpot';
 import { sanitizeSettings } from '../../src/app/utils/sanitizeSettings';
 import { DEFAULT_SETTINGS } from '../../src/config/ui';
 import type { Drop } from '../../src/shared/types';
@@ -96,24 +97,57 @@ describe('sanitizeSettings', () => {
 
     expect(sanitizeSettings(saved, DEFAULT_SETTINGS)).toEqual({
       ...saved,
-      gameViews: { floatingTexts: true, frameRateLimit: 0, showFrameRate: false },
+      gameViews: {
+        floatingTexts: true,
+        frameRateLimit: 0,
+        showFrameRate: false,
+        rememberWindowPositions: true,
+      },
       interactiveOverview: false,
       holdAltToArrange: false,
     });
   });
 
   it('keeps valid game view settings and drops the rest', () => {
-    const gameViews = { floatingTexts: false, frameRateLimit: 60, showFrameRate: 'yes' };
+    const gameViews = {
+      floatingTexts: false,
+      frameRateLimit: 60,
+      showFrameRate: 'yes',
+      rememberWindowPositions: 0,
+    };
 
     expect(sanitizeSettings({ gameViews }, DEFAULT_SETTINGS).gameViews).toEqual({
       floatingTexts: false,
       frameRateLimit: 0,
       showFrameRate: false,
+      rememberWindowPositions: true,
     });
 
-    const valid = { floatingTexts: true, frameRateLimit: 30, showFrameRate: true };
+    const valid = {
+      floatingTexts: true,
+      frameRateLimit: 30,
+      showFrameRate: true,
+      rememberWindowPositions: false,
+    } as const;
 
     expect(sanitizeSettings({ gameViews: valid }, DEFAULT_SETTINGS).gameViews).toEqual(valid);
+  });
+});
+
+describe('window spots', () => {
+  it('keeps a spot as shares between 0 and 1', () => {
+    expect(sanitizeWindowSpot({ x: 0.25, y: 1 })).toEqual({ x: 0.25, y: 1 });
+    expect(sanitizeWindowSpot({ x: -3, y: 7 })).toEqual({ x: 0, y: 1 });
+    expect(sanitizeWindowSpot({ x: Number.NaN, y: 0 })).toBeNull();
+    expect(sanitizeWindowSpot({ x: '0.5', y: 0 })).toBeNull();
+    expect(sanitizeWindowSpot(null)).toBeNull();
+  });
+
+  it('takes only window class names', () => {
+    expect(isWindowName('party-window')).toBe(true);
+    expect(isWindowName('__proto__')).toBe(false);
+    expect(isWindowName('Party')).toBe(false);
+    expect(isWindowName('a'.repeat(41))).toBe(false);
   });
 });
 

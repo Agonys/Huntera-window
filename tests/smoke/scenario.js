@@ -182,5 +182,27 @@ enabled.click();
 fake.emit({ type: 'loot-drop', item: { ...fake.items.sword, uid: 93 } });
 await recordUnchanged('drop alerts off', () => [find('.tm-drop-stack').children.length, html('.tm-alert')]);
 
+// Window positions: a window the game doesn't save opens where it was moved to.
+const party = find('.party-window');
+const partyNow = () => ({ left: party.style.left, top: party.style.top, transform: party.style.transform });
+const moveParty = (left, top) => {
+  pointer(find('.party-window header span'), 'pointerdown', { button: 0 });
+  Object.assign(party.style, { left: `${left}px`, top: `${top}px` });
+  pointer(window, 'pointerup', { button: 0 });
+};
+party.hidden = false;
+await record('party opened by the game', partyNow);
+moveParty(100, 300);
+await wait(200);
+party.hidden = true;
+Object.assign(party.style, { left: '600px', top: '50px' });
+await wait(100);
+party.hidden = false;
+await record('party opens where it was moved', partyNow, 800);
+pointer(find('.party-window .party-close'), 'pointerdown', { button: 0 });
+pointer(window, 'pointerup', { button: 0 });
+await recordUnchanged('a click on a header button saves nothing', partyNow, 300);
+party.hidden = true;
+
 await record('storage', () => Object.fromEntries(Object.keys(localStorage).sort().map((key) => [key, localStorage.getItem(key)])), 800);
 return steps;

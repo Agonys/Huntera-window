@@ -23,3 +23,9 @@ export function setHidden(element: HTMLElement, isHidden: boolean): void {
 export function setDisabled(button: HTMLButtonElement, isDisabled: boolean): void {
   if (button.disabled !== isDisabled) button.disabled = isDisabled;
 }
+
+export function setStyle(element: HTMLElement, property: string, value: string): void {
+  if (element.style.getPropertyValue(property) !== value) {
+    element.style.setProperty(property, value);
+  }
+}

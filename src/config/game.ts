@@ -24,6 +24,28 @@ export const NAV_ICONS = {
   COLOR: '#e0c080',
 } as const;
 
+/** @see docs/decisions/tweaks/window-positions.md */
+export const WINDOW_POSITIONS = {
+  /** Classes of the windows the game doesn't save a position for. */
+  WINDOWS: [
+    'party-window',
+    'blessings-window',
+    'quick-sell-window',
+    'hunt-report-window',
+    'minimap-window',
+    'report-window',
+    'alerts-window',
+    'imbuement-window',
+    'trade-session-window',
+  ],
+  /** After a window opens: the game may still place it once more. */
+  RESTORE_AT_MS: [0, 50, 150, 300, 600],
+  /** The game's phone layout, where windows aren't moved. */
+  SMALL_SCREEN_QUERY: '(max-width: 480px), (max-height: 480px)',
+  /** A smaller move is a click on the header, not a drag. */
+  MIN_MOVE_PX: 1,
+} as const;
+
 export const PRICE_RULES = {
   SAVE_DELAY_MS: 250,
   DEFAULT_RULE: { min: 1000, max: 9999, color: '#9ece6a' },

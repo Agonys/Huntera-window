@@ -5,6 +5,7 @@ export const APP = {
   DATA_FOLDER: 'huntera-multiview',
   SETTINGS_FILE: 'settings.json',
   LOOT_PRESETS_FILE: 'loot-presets.json',
+  WINDOW_SPOTS_FILE: 'window-spots.json',
   /** The version that ran last, so the next start knows it was updated. */
   LAST_VERSION_FILE: 'last-version.txt',
   ICON_DATABASE: 'item-icons.sqlite',
@@ -37,6 +38,12 @@ export const MESSAGE_LIMITS = {
 } as const;
 
 /** @see docs/decisions/tweaks/loot-presets.md */
+/** @see docs/decisions/tweaks/window-positions.md */
+export const WINDOW_SPOTS = {
+  MAX_WINDOWS: 50,
+  NAME_PATTERN: /^[a-z][a-z-]{0,39}$/,
+} as const;
+
 export const LOOT_PRESETS = {
   MAX_PRESETS: 200,
   MAX_RULES: 300,

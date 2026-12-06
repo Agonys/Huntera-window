@@ -7,6 +7,20 @@ import type { Release } from '../shared/types/changelog';
  */
 export const CHANGELOG: Release[] = [
   {
+    version: '1.9.1',
+    changes: [
+      {
+        kind: 'fixed',
+        title: 'Windows open where you left them',
+        text: 'Party, Blessings, Quick sell, Hunt report, Minimap and other game windows that always opened in the same place now open where you last moved them, in every game window. They keep their corner when a window changes size, for example between the overview and full size.',
+        steps: [
+          'Move a window such as Party by its title bar; it opens there next time.',
+          'To turn it off, open Settings (⚙ in the top bar) → Game views and switch off Remember window positions.',
+        ],
+      },
+    ],
+  },
+  {
     version: '1.9.0',
     changes: [
       {

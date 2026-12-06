@@ -16,6 +16,7 @@ import {
   TopBarController,
   TradeWindowSizeController,
   TwitchBlockerController,
+  WindowPositionsController,
 } from './controllers';
 import { Registry } from './core';
 import { connectGame, logger, storage } from './services';
@@ -44,6 +45,7 @@ function start(): void {
     new MultiviewFeedController(),
     new FloatingTextsController(),
     new FrameRateController(),
+    new WindowPositionsController(),
   ]);
 
   logger.info(`started: ${registry.loadedNames.join(', ')}`);
