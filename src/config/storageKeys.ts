@@ -7,6 +7,7 @@ export const STORAGE_KEYS = {
   PRICE_RULES: 'price-rules',
   HUNT_REPORT_COLUMNS: 'report-columns',
   TOP_BAR: 'top-bar',
+  SIMPLE_NAV_ICONS: 'simple-nav-icons',
 } as const;
 
 export const REMOVED_STORAGE_KEYS = [

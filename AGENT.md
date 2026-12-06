@@ -165,6 +165,7 @@ hand-built `innerHTML`): **scan → enhance once (mark it) → sync again**.
 | `TwitchBlocker` | The Twitch player doesn't open by itself. | Closes the window unless you just clicked a Twitch button. |
 | `AdventuresScroll` | Adventures keeps each list's scroll position. | Saved per view; restored a few times after an open. |
 | `TopBar` | "NPC Shop" and "Auction" buttons; logo, coins, Discord, Twitch and Float hidden (Options → Tweaks). | Relabels `#nav-store` and clones it; `TradeTabOpener` picks the tab. |
+| `NavIcons` | Simple icons: Lucide line icons instead of the top bar's pictures (Options → Tweaks, off by default). | CSS `content: url(…)` on the game's `img.nav-glyph-art`, under a class on `<html>`; the icons are in `simpleNavIcons.ts`. |
 | `HuntLootList` | Hunt details loot: the row toggles auto-loot, Dispatch is a Sell \| Depot \| Guild switch. | Drives the game's own hidden controls. |
 | `HuntReportColumns` | "Last hunt" in three columns (▥). | Moves the sections into columns, keeping their order to restore it. |
 | `HuntReportItemTiles` | Loot and supplies as tiles. | Exact numbers from `huntReport()`, else from the text. |

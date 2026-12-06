@@ -7,6 +7,20 @@ import type { Release } from '../shared/types/changelog';
  */
 export const CHANGELOG: Release[] = [
   {
+    version: '1.8.0',
+    changes: [
+      {
+        kind: 'new',
+        title: 'Simple icons',
+        text: 'Plain line icons for the buttons in the game’s top bar, in place of the pictures. Off unless you switch it on, and set for each account.',
+        steps: [
+          'In the game, open Options (top right) and go to the Tweaks tab.',
+          'Under Top bar icons, switch on Simple icons. Switch it off to get the game’s pictures back.',
+        ],
+      },
+    ],
+  },
+  {
     version: '1.7.0',
     changes: [
       {

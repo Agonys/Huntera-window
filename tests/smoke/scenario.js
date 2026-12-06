@@ -58,6 +58,12 @@ await record('auction tab from closed', () => html('.trade-window'));
 find('#options-tab-tm-tweaks').click();
 find('#options-panel-tm-tweaks .options-switch').click();
 await record('options open', () => ({ html: html('.options-settings'), root: document.documentElement.className }));
+const simpleIconsSwitch = [...document.querySelectorAll('#options-panel-tm-tweaks .options-setting')].find((row) => row.textContent.includes('Simple icons')).querySelector('.options-switch');
+const navIcon = () => ({ content: getComputedStyle(find('#nav-character img.nav-glyph-art')).content.slice(0, 60), root: document.documentElement.className, saved: localStorage.getItem('tm-huntera-simple-nav-icons') });
+simpleIconsSwitch.click();
+await record('simple icons on', navIcon);
+simpleIconsSwitch.click();
+await record('simple icons off', navIcon);
 find('.options-tabs button').click();
 await record('options closed', () => html('.options-settings'));
 

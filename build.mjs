@@ -39,6 +39,8 @@ const targets = [
     entryPoints: [{ in: 'src/game/main.ts', out: 'tweaks' }],
     format: 'iife',
     target: 'chrome120',
+    // The licence of the Lucide icons (src/game/controllers/NavIcons/simpleNavIcons.ts).
+    legalComments: 'eof',
   },
 ];
 

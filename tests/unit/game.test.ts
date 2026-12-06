@@ -63,6 +63,7 @@ describe('storage keys', () => {
       'tm-huntera-price-rules',
       'tm-huntera-report-columns',
       'tm-huntera-top-bar',
+      'tm-huntera-simple-nav-icons',
       'tm-huntera-adventure-scroll',
       'tm-huntera-portrait-cache',
       'tm-huntera-market-vocation',

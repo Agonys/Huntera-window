@@ -8,6 +8,7 @@ export { LootPresetsController } from './LootPresets/LootPresetsController';
 export { HuntLootListController } from './HuntLootList/HuntLootListController';
 export { HuntReportColumnsController } from './HuntReportColumns/HuntReportColumnsController';
 export { HuntReportItemTilesController } from './HuntReportItemTiles/HuntReportItemTilesController';
+export { NavIconsController } from './NavIcons/NavIconsController';
 export { MultiviewFeedController } from './MultiviewFeed/MultiviewFeedController';
 export { PriceHighlightsController } from './PriceHighlights/PriceHighlightsController';
 export { TopBarController } from './TopBar/TopBarController';

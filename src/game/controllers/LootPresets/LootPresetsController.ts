@@ -1,3 +1,4 @@
+import { NAV_ICONS } from '../../../config/game';
 import type { LootPreset } from '../../../shared/types';
 import { BaseController } from '../../core';
 import { addStyles, domObserver, game, logger } from '../../services';
@@ -14,7 +15,7 @@ const LOOT_SORT_SELECTOR = '.hunt-detail[data-hunt-id] .hunt-loot-sort';
 const GAME_CHIP_SELECTOR = '.hunt-loot-code-chip';
 const SAVE_CHIP_CLASS = 'tm-loot-save';
 const NAV_ICON = `data:image/svg+xml,${encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#e0c080" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>',
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="${NAV_ICONS.COLOR}" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>`,
 )}`;
 
 interface Point {

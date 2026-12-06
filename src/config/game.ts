@@ -19,6 +19,11 @@ export const FRAMES = {
   COUNTER_UPDATE_MS: 1000,
 } as const;
 
+/** Our icons in the game's top bar. */
+export const NAV_ICONS = {
+  COLOR: '#e0c080',
+} as const;
+
 export const PRICE_RULES = {
   SAVE_DELAY_MS: 250,
   DEFAULT_RULE: { min: 1000, max: 9999, color: '#9ece6a' },
