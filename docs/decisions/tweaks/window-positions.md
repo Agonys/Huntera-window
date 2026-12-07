@@ -26,7 +26,9 @@ Hunt report, Minimap, Report, …), so they open in the game's default place eve
   than `MIN_MOVE_PX` is a click. Nothing is sent to the game: the tweak only reads where you put
   the window and writes its `left`/`top` the way the game's drag does.
 - **Restored a few times after opening** (`RESTORE_AT_MS`): the game may place a window next to
-  the button that opened it right after showing it. Picking the window up stops the rest.
+  the button that opened it right after showing it. The same after the view changes size: the map's canvas
+  resizes a moment after the view, and the game then puts the windows it saves back at its
+  saved pixels (seen on the inventory going from a ¼ to a full view). Picking the window up stops the rest.
 - **Shared by every game view** (`window-spots.json` in the data folder, like loot presets): the
   views are the same size, so one arrangement fits all four characters. Not in localStorage,
   which is per account.

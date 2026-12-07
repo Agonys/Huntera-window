@@ -42,7 +42,7 @@ export const WINDOW_POSITIONS = {
     'imbuement-window',
     'trade-session-window',
   ],
-  /** After a window opens: the game may still place it once more. */
+  /** After a window opens or the view changes size: the game may still place it once more. */
   RESTORE_AT_MS: [0, 50, 150, 300, 600],
   /** The game's phone layout, where windows aren't moved. */
   SMALL_SCREEN_QUERY: '(max-width: 480px), (max-height: 480px)',

@@ -40,7 +40,7 @@ export class WindowPositionsController extends BaseController {
     document.addEventListener('pointerdown', this.handlePointerDown, true);
     window.addEventListener('pointerup', this.handlePointerUp);
     window.addEventListener('pointercancel', this.handlePointerUp);
-    window.addEventListener('resize', () => requestAnimationFrame(() => this.placeOpenWindows()));
+    window.addEventListener('resize', () => this.placeOpenWindows());
   }
 
   private isEnabled(): boolean {
@@ -93,9 +93,15 @@ export class WindowPositionsController extends BaseController {
     placeWindow(element, spot);
   }
 
-  /** The window size changed: keep each window at its distance from the map's edges. */
+  /**
+   * The view changed size: keep each window at its distance from the map's edges. The map
+   * resizes after the view, and the game then moves windows it saves to its own pixels, so this
+   * places them a few times, like after opening.
+   */
   private placeOpenWindows(): void {
-    for (const [element, name] of this.trackedWindows()) this.place(element, name);
+    for (const [element, name] of this.trackedWindows()) {
+      if (isOpen(element)) this.restore(element, name);
+    }
   }
 
   private findTrackedWindow(target: Element): [HTMLElement, string] | null {
