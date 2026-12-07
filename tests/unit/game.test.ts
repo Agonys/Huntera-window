@@ -9,6 +9,7 @@ import { BattleRoster } from '../../src/game/controllers/BattleList/BattleRoster
 import { getMaxHealth } from '../../src/game/controllers/BattleList/getMaxHealth';
 import { describeRule } from '../../src/game/controllers/LootPresets/LootPresetsWindow';
 import { readLootRules } from '../../src/game/controllers/LootPresets/readLootRules';
+import { placeAxis, readAxis } from '../../src/game/controllers/WindowPositions/windowSpot';
 import { lootDrops } from '../../src/game/services/lootDrops';
 import { findPriceRule, getAlertThreshold, priceState } from '../../src/game/services/priceRules';
 import type { GameMessage, GameState } from '../../src/game/types';
@@ -383,5 +384,38 @@ describe('BattleRoster', () => {
     );
 
     expect(getMaxHealth('Nobody', undefined)).toBeNull();
+  });
+});
+
+describe('window spots', () => {
+  const TOP_BAR_PX = 65;
+  const WINDOW_HEIGHT_PX = 465;
+
+  it('keeps a window under the top bar there when the view grows', () => {
+    const smallMap = { start: TOP_BAR_PX, end: 632 };
+    const spot = readAxis({ start: TOP_BAR_PX, end: TOP_BAR_PX + WINDOW_HEIGHT_PX }, smallMap);
+
+    expect(spot).toEqual({ edge: 'start', offsetPx: 0 });
+
+    expect(placeAxis(spot, WINDOW_HEIGHT_PX, { start: TOP_BAR_PX, end: 1331 }, 1331)).toBe(
+      TOP_BAR_PX,
+    );
+  });
+
+  it('keeps a window against the right edge there', () => {
+    const spot = readAxis({ start: 900, end: 1244 }, { start: 0, end: 1254 });
+
+    expect(spot).toEqual({ edge: 'end', offsetPx: 10 });
+    expect(placeAxis(spot, 344, { start: 0, end: 2532 }, 2532)).toBe(2178);
+  });
+
+  it('keeps the window on the page', () => {
+    expect(placeAxis({ edge: 'start', offsetPx: 3000 }, 300, { start: 0, end: 1000 }, 1000)).toBe(
+      700,
+    );
+  });
+
+  it('places a spot saved before 1.10.0 as a share of the free space', () => {
+    expect(placeAxis(0.5, 200, { start: 65, end: 1000 }, 1000)).toBe(400);
   });
 });

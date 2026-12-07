@@ -42,6 +42,8 @@ export const MESSAGE_LIMITS = {
 export const WINDOW_SPOTS = {
   MAX_WINDOWS: 50,
   NAME_PATTERN: /^[a-z][a-z-]{0,39}$/,
+  /** Further from an edge than any screen is wide. */
+  MAX_OFFSET_PX: 20_000,
 } as const;
 
 export const LOOT_PRESETS = {

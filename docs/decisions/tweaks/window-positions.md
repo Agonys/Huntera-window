@@ -11,13 +11,17 @@ Hunt report, Minimap, Report, …), so they open in the game's default place eve
   devices.
 - **The inventory is ours too.** The game saves it, but in pixels from the top left: a spot near
   the right edge of a ¼ view (about 1250 px wide) is the middle of a full view (about 2500 px).
-  Ours places it after the game does, when it opens and when the view changes size, so its share
+  Ours places it after the game does, when it opens and when the view changes size, so its spot
   wins; the game's saved pixels stay on the server for other devices. Until you move it once with
   this on, the game places it as before.
-- **A share of the free space, not pixels:** `left / (view width − window width)`, the same for
-  the height. 0 is against the left or top edge, 1 against the right or bottom. A window left
-  in a corner stays in that corner at any size (2 × 1 overview tiles are twice as tall as a full
-  view), and it is never off screen. Plain percentages of the view would push wide windows out.
+- **Pixels from the nearer edge of the map**, per axis: left or right, top or bottom
+  (`{edge: 'start' | 'end', offsetPx}`). The map (`getMapRect`) starts below the game's top bar,
+  so a window flush under the top bar or against the right edge stays there at any size (2 × 1
+  overview tiles are twice as tall as a full view; the app window itself can be any size), and
+  it is kept on screen. Until 1.9.1 a spot was a share of the free space
+  (`left / (view width − window width)`); that put a window under the top bar lower in a taller
+  view, because the top bar doesn't grow. Old spots still load and place as before, until the
+  window is moved again.
 - **Saved at the end of a drag on the header**, read after the game's last move; a smaller move
   than `MIN_MOVE_PX` is a click. Nothing is sent to the game: the tweak only reads where you put
   the window and writes its `left`/`top` the way the game's drag does.

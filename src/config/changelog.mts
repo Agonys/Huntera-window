@@ -27,9 +27,9 @@ export const CHANGELOG: Release[] = [
       {
         kind: 'fixed',
         title: 'Inventory keeps its corner',
-        text: 'The inventory now stays in the same corner when a game window changes size. Before, a spot near the right edge of a small window ended up in the middle of a full-size one.',
+        text: 'The inventory now stays in the same corner when a game window changes size. Before, a spot near the right edge of a small window ended up in the middle of a full-size one. Every remembered window also keeps its distance from the edges now: one right under the top bar stays right under it in a bigger window.',
         steps: [
-          'Move the inventory by its title bar once; from then on it keeps its place at any size.',
+          'Move the inventory, or a window such as Party, by its title bar once; from then on it keeps its place at any size.',
           'It follows Settings (⚙ in the top bar) → Game views → Remember window positions.',
         ],
       },

@@ -58,12 +58,15 @@ function isShown(element: HTMLElement): boolean {
   return !element.hidden && element.offsetParent !== null;
 }
 
-function getSnapTargets(element: HTMLElement): SnapTarget[] {
+/** The map, below the game's top bar; the whole page if the game has no map there. */
+export function getMapRect(): DOMRect {
   const map = document.querySelector(MAP_SELECTOR);
 
-  const mapRect = map?.getBoundingClientRect() ?? new DOMRect(0, 0, innerWidth, innerHeight);
+  return map?.getBoundingClientRect() ?? new DOMRect(0, 0, innerWidth, innerHeight);
+}
 
-  const targets: SnapTarget[] = [{ rect: mapRect, gapPx: 0 }];
+function getSnapTargets(element: HTMLElement): SnapTarget[] {
+  const targets: SnapTarget[] = [{ rect: getMapRect(), gapPx: 0 }];
 
   for (const other of document.querySelectorAll<HTMLElement>(OPEN_GAME_WINDOWS_SELECTOR)) {
     if (other === element || !isShown(other)) continue;

@@ -143,6 +143,23 @@ describe('window spots', () => {
     expect(sanitizeWindowSpot(null)).toBeNull();
   });
 
+  it('takes an edge and a whole number of pixels per axis', () => {
+    const spot = { x: { edge: 'end', offsetPx: 12.4 }, y: { edge: 'start', offsetPx: -3 } };
+
+    expect(sanitizeWindowSpot(spot)).toEqual({
+      x: { edge: 'end', offsetPx: 12 },
+      y: { edge: 'start', offsetPx: -3 },
+    });
+
+    expect(sanitizeWindowSpot({ x: { edge: 'end', offsetPx: 1e9 }, y: 0 })).toEqual({
+      x: { edge: 'end', offsetPx: 20_000 },
+      y: 0,
+    });
+
+    expect(sanitizeWindowSpot({ x: { edge: 'middle', offsetPx: 0 }, y: 0 })).toBeNull();
+    expect(sanitizeWindowSpot({ x: { edge: 'start' }, y: 0 })).toBeNull();
+  });
+
   it('takes only window class names', () => {
     expect(isWindowName('party-window')).toBe(true);
     expect(isWindowName('__proto__')).toBe(false);

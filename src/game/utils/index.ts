@@ -16,4 +16,4 @@ export {
 export { getSessionLootCoins, getSessionLootWorth } from './sessionLoot';
 export { showToast } from './showToast';
 export { isCatchingUp } from './isCatchingUp';
-export { bringToFront, dragWindow, keepOnScreen } from './gameWindows';
+export { bringToFront, dragWindow, getMapRect, keepOnScreen } from './gameWindows';

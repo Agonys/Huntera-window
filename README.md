@@ -51,8 +51,9 @@ them, and never sends input to a view you aren't looking at.
   them; click one to see its items, **Apply** sets them on the character in front, as the
   game's own Import would. Saved in `loot-presets.json` in the data folder.
 - **Window positions** (⚙ → Game views): game windows the game doesn't save (Party, Blessings,
-  Quick sell, Hunt report, Minimap, …) and the inventory open where they were last moved, in every view. Kept as a
-  share of the free space, so a window stays in its corner at any size; in `window-spots.json`.
+  Quick sell, Hunt report, Minimap, …) and the inventory open where they were last moved, in every view. Kept as the
+  distance from the nearer edges of the map, so a window stays in its corner at any size; in
+  `window-spots.json`.
 - **Simple icons:** Options → Tweaks → Top bar icons swaps the pictures of the game's top-bar
   buttons for [Lucide](https://lucide.dev) line icons (ISC licence), per account.
 - **Battle list:** the Battle list button in the game's top bar (left of Loot presets) opens

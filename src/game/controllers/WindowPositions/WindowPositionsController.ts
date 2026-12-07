@@ -93,7 +93,7 @@ export class WindowPositionsController extends BaseController {
     placeWindow(element, spot);
   }
 
-  /** The window size changed: keep each window at its share of the free space. */
+  /** The window size changed: keep each window at its distance from the map's edges. */
   private placeOpenWindows(): void {
     for (const [element, name] of this.trackedWindows()) this.place(element, name);
   }
