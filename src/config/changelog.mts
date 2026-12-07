@@ -7,6 +7,20 @@ import type { Release } from '../shared/types/changelog';
  */
 export const CHANGELOG: Release[] = [
   {
+    version: '1.10.0',
+    changes: [
+      {
+        kind: 'new',
+        title: 'Battle list',
+        text: 'A small window with the monsters on your screen, most health first: each with its name, health in percent and a health bar. Monsters leave the list when they die or go out of sight. Point at one to see about how many hit points it has left.',
+        steps: [
+          'In the game, open Options (⚙ in the game’s top bar) → Tweaks and switch on Show battle list.',
+          'Drag the window by its title; × closes it.',
+        ],
+      },
+    ],
+  },
+  {
     version: '1.9.1',
     changes: [
       {

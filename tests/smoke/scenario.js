@@ -204,5 +204,36 @@ pointer(window, 'pointerup', { button: 0 });
 await recordUnchanged('a click on a header button saves nothing', partyNow, 300);
 party.hidden = true;
 
+// Battle list: monsters in view, most health first.
+const battleList = () => {
+  const element = find('.tm-battle-list-window');
+
+  return {
+    hidden: element.hidden,
+    count: element.querySelector('.tm-battle-count').textContent,
+    empty: !element.querySelector('.tm-battle-empty').hidden,
+    rows: [...element.querySelectorAll('.tm-battle-row')].map((row) => [row.textContent, row.querySelector('.tm-battle-fill').style.width, row.querySelector('.tm-battle-fill').dataset.level, row.title]),
+  };
+};
+const battleListSwitch = () => [...document.querySelectorAll('#options-panel-tm-tweaks .options-setting')].find((row) => row.textContent.includes('Show battle list')).querySelector('.options-switch');
+find('#options-tab-tm-tweaks').click();
+battleListSwitch().click();
+find('.options-tabs button').click();
+await record('battle list open', battleList);
+fake.emit({ type: 'creature-appear', creature: { kind: 'player', id: 7, name: 'Fiflok', healthPercent: 100, position: { x: 100, y: 100, z: 7 } } });
+fake.emit({ type: 'creature-appear', creature: { kind: 'monster', id: 60, name: 'Leaf Golem', healthPercent: 40, position: { x: 103, y: 100, z: 7 } } });
+fake.emit({ type: 'creature-appear', creature: { kind: 'monster', id: 61, name: 'Amazon', healthPercent: 90, position: { x: 98, y: 97, z: 7 } } });
+fake.emit({ type: 'creature-appear', creature: { kind: 'monster', id: 62, name: 'Amazon', healthPercent: 100, position: { x: 100, y: 100, z: 6 } } });
+await record('battle list with monsters', battleList);
+fake.emit({ type: 'creature-health', id: 60, healthPercent: 95 });
+fake.emit({ type: 'creature-health', id: 50, healthPercent: 0 });
+fake.emit({ type: 'creature-disappear', id: 61 });
+fake.emit({ type: 'creature-move', id: 7, from: { x: 100, y: 100, z: 7 }, to: { x: 100, y: 100, z: 6 } });
+await record('battle list after hits, deaths and stairs', battleList);
+find('.tm-battle-list-window header button').click();
+await record('battle list closed', battleList);
+// The golem's death must not be the source of the drops that follow (DEATH_WINDOW_MS).
+await wait(1600);
+
 await record('storage', () => Object.fromEntries(Object.keys(localStorage).sort().map((key) => [key, localStorage.getItem(key)])), 800);
 return steps;

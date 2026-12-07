@@ -8,6 +8,7 @@ export const STORAGE_KEYS = {
   HUNT_REPORT_COLUMNS: 'report-columns',
   TOP_BAR: 'top-bar',
   SIMPLE_NAV_ICONS: 'simple-nav-icons',
+  BATTLE_LIST: 'battle-list',
 } as const;
 
 export const REMOVED_STORAGE_KEYS = [

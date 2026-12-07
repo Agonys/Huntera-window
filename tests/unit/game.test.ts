@@ -5,6 +5,8 @@ import { BalanceMeter } from '../../src/game/services/BalanceMeter';
 import { DropSource } from '../../src/game/services/DropSource';
 import { ExperienceMeter } from '../../src/game/services/ExperienceMeter';
 import { game } from '../../src/game/services/gameConnection/game';
+import { BattleRoster } from '../../src/game/controllers/BattleList/BattleRoster';
+import { getMaxHealth } from '../../src/game/controllers/BattleList/getMaxHealth';
 import { describeRule } from '../../src/game/controllers/LootPresets/LootPresetsWindow';
 import { readLootRules } from '../../src/game/controllers/LootPresets/readLootRules';
 import { lootDrops } from '../../src/game/services/lootDrops';
@@ -64,6 +66,7 @@ describe('storage keys', () => {
       'tm-huntera-report-columns',
       'tm-huntera-top-bar',
       'tm-huntera-simple-nav-icons',
+      'tm-huntera-battle-list',
       'tm-huntera-adventure-scroll',
       'tm-huntera-portrait-cache',
       'tm-huntera-market-vocation',
@@ -297,5 +300,88 @@ describe('readLootRules', () => {
     ]);
 
     expect(rules.map(describeRule)).toEqual(['Sell', 'Guild', "Don't pick up", 'None']);
+  });
+});
+
+describe('BattleRoster', () => {
+  const MY_ID = 7;
+  const at = (x: number, y: number, floor = 7) => ({ x, y, z: floor });
+  const monster = (id: number, name: string, healthPercent?: number, position = at(100, 100)) => ({
+    kind: 'monster',
+    id,
+    name,
+    healthPercent,
+    position,
+  });
+  const me = { kind: 'player', id: MY_ID, name: 'Fiflok', position: at(100, 100) };
+
+  function namesOf(roster: BattleRoster): string[] {
+    return roster.getSorted().map(({ name, healthPercent }) => `${name} ${healthPercent}`);
+  }
+
+  it('lists monsters only, most health first', () => {
+    const roster = new BattleRoster(() => MY_ID);
+
+    roster.reset([me, monster(1, 'Leaf Golem', 40), { kind: 'player', id: 2, name: 'Uuh' }]);
+    roster.handle({ type: 'creature-appear', creature: monster(3, 'Amazon', 90) });
+    roster.handle({ type: 'creature-appear', creature: monster(4, 'Amazon') });
+
+    expect(namesOf(roster)).toEqual(['Amazon 100', 'Amazon 90', 'Leaf Golem 40']);
+  });
+
+  it('follows health and drops the dead and the gone', () => {
+    const roster = new BattleRoster(() => MY_ID);
+
+    roster.reset([
+      me,
+      monster(1, 'Leaf Golem', 100),
+      monster(2, 'Amazon', 100),
+      monster(3, 'Bat', 50),
+    ]);
+
+    expect(roster.handle({ type: 'creature-health', id: 1, healthPercent: 20 })).toBe(true);
+    expect(roster.handle({ type: 'creature-health', id: 1, healthPercent: 20 })).toBe(false);
+    expect(roster.handle({ type: 'creature-health', id: 99, healthPercent: 20 })).toBe(false);
+    expect(namesOf(roster)).toEqual(['Amazon 100', 'Bat 50', 'Leaf Golem 20']);
+
+    roster.handle({ type: 'creature-health', id: 2, healthPercent: 0 });
+    roster.handle({ type: 'creature-disappear', id: 3 });
+
+    expect(namesOf(roster)).toEqual(['Leaf Golem 20']);
+
+    roster.handle({ type: 'instance-enter', creatures: [me, monster(5, 'Wasp', 70)] });
+
+    expect(namesOf(roster)).toEqual(['Wasp 70']);
+  });
+
+  it('keeps monsters on my floor and in view, as they and I move', () => {
+    const roster = new BattleRoster(() => MY_ID);
+
+    roster.reset([
+      me,
+      monster(1, 'Near', 100, at(114, 93)),
+      monster(2, 'Too far', 100, at(115, 100)),
+      monster(3, 'Below', 100, at(100, 100, 8)),
+    ]);
+
+    expect(namesOf(roster)).toEqual(['Near 100']);
+
+    roster.handle({ type: 'creature-move', id: 2, to: at(110, 100) });
+
+    expect(namesOf(roster)).toEqual(['Near 100', 'Too far 100']);
+
+    roster.handle({ type: 'creature-move', id: MY_ID, to: at(100, 100, 8) });
+
+    expect(namesOf(roster)).toEqual(['Below 100']);
+  });
+
+  it('takes max health from the live catalog, else from our copy', () => {
+    expect(getMaxHealth('Leaf Golem', undefined)).toBe(90);
+
+    expect(getMaxHealth('Leaf Golem', [{ name: 'Leaf Golem', maxHealth: 120, loot: [] }])).toBe(
+      120,
+    );
+
+    expect(getMaxHealth('Nobody', undefined)).toBeNull();
   });
 });

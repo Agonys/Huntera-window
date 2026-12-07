@@ -102,3 +102,21 @@ export const TIMINGS = {
   LOOT_LIST_SYNC_MS: 500,
   PRICE_REPAINT_MS: 1000,
 } as const;
+
+/** @see docs/decisions/tweaks/battle-list.md */
+export const BATTLE_LIST = {
+  /** The game's widest map is 29 × 15 tiles around you; only your floor counts. */
+  VIEW_HALF_WIDTH_TILES: 14,
+  VIEW_HALF_HEIGHT_TILES: 7,
+  WIDTH_PX: 220,
+  /** From the right edge and the top, where it first opens. */
+  START_MARGIN_PX: 16,
+  START_TOP_PX: 80,
+  /** Bar colours from this much health up, highest first. */
+  BAR_COLORS: [
+    { fromPercent: 60, color: '#4caf50' },
+    { fromPercent: 30, color: '#e0c040' },
+    { fromPercent: 10, color: '#e07030' },
+    { fromPercent: 0, color: '#d03030' },
+  ],
+} as const;

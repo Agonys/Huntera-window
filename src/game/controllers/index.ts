@@ -1,4 +1,5 @@
 export { AdventuresScrollController } from './AdventuresScroll/AdventuresScrollController';
+export { BattleListController } from './BattleList/BattleListController';
 export { CollapsibleWindowsController } from './CollapsibleWindows/CollapsibleWindowsController';
 export { DispatchMiddleClickController } from './DispatchMiddleClick/DispatchMiddleClickController';
 export { DropAlertsController } from './DropAlerts/DropAlertsController';

@@ -1,4 +1,4 @@
-import type { Creature, GameItem } from './gameState';
+import type { Creature, GameItem, MapPosition } from './gameState';
 
 /** The server messages we react to. */
 export type GameMessage =
@@ -12,6 +12,7 @@ export type GameMessage =
   | { type: 'creature-hit'; targetId: number }
   | { type: 'creature-health'; id: number; healthPercent: number }
   | { type: 'creature-disappear'; id: number }
+  | { type: 'creature-move'; id: number; to: MapPosition }
   | { type: 'creature-say'; id: number; kind: string; itemId?: number }
   | { type: 'experience-gain'; playerId: number; value: number }
   | { type: 'inventory-delta'; gold?: number }

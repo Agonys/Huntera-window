@@ -45,15 +45,25 @@ export interface PlayerStats {
   vocation?: string;
 }
 
+/** A tile on the map: `z` is the floor. */
+export interface MapPosition {
+  x: number;
+  y: number;
+  z: number;
+}
+
 export interface Creature {
   id: number;
   kind: string;
   name: string;
   vocation?: string;
+  healthPercent?: number;
+  position?: MapPosition;
 }
 
 export interface Monster {
   name: string;
+  maxHealth?: number;
   loot: { itemId: number }[];
 }
 

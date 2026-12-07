@@ -1,6 +1,7 @@
 import { REMOVED_STORAGE_KEYS } from '../config/storageKeys';
 import {
   AdventuresScrollController,
+  BattleListController,
   CollapsibleWindowsController,
   DispatchMiddleClickController,
   DropAlertsController,
@@ -37,6 +38,7 @@ function start(): void {
     new NavIconsController(),
     new HuntLootListController(),
     new LootPresetsController(),
+    new BattleListController(),
     new HuntReportColumnsController(),
     new HuntReportItemTilesController(),
     new PriceHighlightsController(),
