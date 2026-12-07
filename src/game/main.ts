@@ -10,6 +10,7 @@ import {
   HuntLootListController,
   HuntReportColumnsController,
   HuntReportItemTilesController,
+  LightingController,
   LootPresetsController,
   MultiviewFeedController,
   NavIconsController,
@@ -46,6 +47,7 @@ function start(): void {
     new TradeWindowSizeController(),
     new MultiviewFeedController(),
     new FloatingTextsController(),
+    new LightingController(),
     new FrameRateController(),
     new WindowPositionsController(),
   ]);

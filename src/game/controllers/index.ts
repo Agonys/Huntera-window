@@ -5,6 +5,7 @@ export { DispatchMiddleClickController } from './DispatchMiddleClick/DispatchMid
 export { DropAlertsController } from './DropAlerts/DropAlertsController';
 export { FloatingTextsController } from './FloatingTexts/FloatingTextsController';
 export { FrameRateController } from './FrameRate/FrameRateController';
+export { LightingController } from './Lighting/LightingController';
 export { LootPresetsController } from './LootPresets/LootPresetsController';
 export { HuntLootListController } from './HuntLootList/HuntLootListController';
 export { HuntReportColumnsController } from './HuntReportColumns/HuntReportColumnsController';

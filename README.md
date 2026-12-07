@@ -11,7 +11,7 @@ them, and never sends input to a view you aren't looking at.
   app's version and whether an update is waiting, and **Check for updates** looks for one now
   (a version that is found downloads by itself).
 - **Game views** (also in ⚙), for all of them at once: floating texts over the map (damage,
-  healing and experience numbers, spell words, speech) on or off, a frame rate limit (30, 20 or
+  healing and experience numbers, spell words, speech) on or off, lighting (the darkness below ground and in caves) on or off, a frame rate limit (30, 20 or
   15 per second instead of the game's 60; less saves CPU, GPU and memory) and a frame rate counter. A hidden or covered
   view never creates floating texts, so it doesn't show hundreds at once when it's back.
 - **Help** (? next to it): hotkeys and everything worth knowing while playing (`src/config/help.ts`).

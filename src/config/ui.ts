@@ -29,6 +29,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   accountNames: ['', '', '', ''],
   gameViews: {
     floatingTexts: true,
+    lighting: true,
     frameRateLimit: 0,
     showFrameRate: false,
     rememberWindowPositions: true,

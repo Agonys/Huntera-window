@@ -10,6 +10,8 @@ export type FrameRateLimit = (typeof FRAME_RATE_LIMITS)[number];
 export interface GameViewSettings {
   /** Damage, healing and experience numbers, spell words and speech over the map. */
   floatingTexts: boolean;
+  /** Darkness below ground and in caves, and the light of characters, items and spells. */
+  lighting: boolean;
   frameRateLimit: FrameRateLimit;
   showFrameRate: boolean;
   /** Windows the game forgets open where they were left, see docs/decisions/tweaks/window-positions.md */

@@ -7,6 +7,17 @@ import type { Release } from '../shared/types/changelog';
  */
 export const CHANGELOG: Release[] = [
   {
+    version: '1.11.0',
+    changes: [
+      {
+        kind: 'new',
+        title: 'Lighting off',
+        text: 'Turn off the darkness below ground and in caves, in every game window at once: the map is then fully lit everywhere, and the light of characters, torches and spells is gone too. It also saves some work for the graphics card when many spells go off.',
+        steps: ['Settings (⚙ at the right end of the tab bar) → Game views → Map → Lighting.'],
+      },
+    ],
+  },
+  {
     version: '1.10.0',
     changes: [
       {

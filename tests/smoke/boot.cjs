@@ -247,9 +247,9 @@ app.whenReady().then(async () => {
     await run(overlay, 'document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }))');
     await record("what's new closed", async () => [await helpNow(), layoutNow().at(-1).bounds]);
 
-    // Game view settings: floating texts, frame rate limit and counter.
+    // Game view settings: floating texts, lighting, frame rate limit and counter.
     const gameView = games()[0].webContents;
-    const sceneNow = () => run(gameView, '({ texts: window.fakeScene.texts, limit: window.fakeScene.game.loop.fpsLimit, counter: /^(\\d+|–) FPS$/.test(document.querySelector(".tm-frame-rate")?.textContent ?? "") })');
+    const sceneNow = () => run(gameView, '({ texts: window.fakeScene.texts, lighting: window.fakeScene.devVisualFeatures.lighting, sfx: window.fakeScene.devVisualFeatures.sfx, limit: window.fakeScene.game.loop.fpsLimit, counter: /^(\\d+|–) FPS$/.test(document.querySelector(".tm-frame-rate")?.textContent ?? "") })');
     const hasCounter = (isShown) => run(gameView, `!!document.querySelector(".tm-frame-rate") === ${isShown}`);
     const chooseSetting = (title, index) => run(overlay, `document.querySelector('[aria-label="${title}"] .choice:nth-child(${index})').click()`);
     const setSwitch = (title, isOn) => run(overlay, `{ const toggle = document.querySelector('[role="switch"][aria-label="${title}"]'); if (toggle.getAttribute('aria-checked') !== '${isOn}') toggle.click(); }`);
@@ -258,6 +258,7 @@ app.whenReady().then(async () => {
     await record('floating texts shown', sceneNow);
     await run(overlay, 'document.getElementById("settings-button").click()');
     await setSwitch('Floating texts', false);
+    await setSwitch('Lighting', false);
     await chooseSetting('Frame rate', 2);
     await setSwitch('Frame rate counter', true);
     await record('game view settings changed', () => run(overlay, 'document.querySelector(".modal.settings").outerHTML'));
@@ -265,6 +266,7 @@ app.whenReady().then(async () => {
     await showTexts();
     await record('floating texts off, 30 FPS, counter', sceneNow, 1500);
     await setSwitch('Floating texts', true);
+    await setSwitch('Lighting', true);
     await chooseSetting('Frame rate', 1);
     await setSwitch('Frame rate counter', false);
     await until(() => hasCounter(false));

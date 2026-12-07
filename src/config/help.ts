@@ -57,6 +57,7 @@ export const HELP_SECTIONS: HelpSection[] = [
     notes: [
       'Floating texts: damage, healing and experience numbers, spell words and speech over the map. The chat still shows everything.',
       'A hidden or covered window skips them anyway, so it doesn’t show hundreds at once when you come back.',
+      'Lighting: the darkness below ground and in caves, with the light of characters, torches and spells. Off, the map is fully lit everywhere.',
       'Frame rate: how often every window draws. The game draws 60 times a second; 30, 20 or 15 saves CPU, GPU and memory, most of all in the overview.',
       'The frame rate counter shows the frames per second in the bottom left corner of every window.',
       'Remember window positions: Inventory, Party, Blessings, Quick sell, Hunt report, Minimap and other windows open where you last moved them, at any view size.',

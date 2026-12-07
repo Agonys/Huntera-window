@@ -81,6 +81,13 @@ export class SettingsModal {
     onToggle: (floatingTexts) => this.changeGameViews({ floatingTexts }),
   });
 
+  private readonly lighting = new ToggleSetting({
+    title: 'Lighting',
+    description:
+      'Darkness below ground and in caves, with the light of characters, torches and spells. Off: the map is fully lit everywhere.',
+    onToggle: (lighting) => this.changeGameViews({ lighting }),
+  });
+
   private readonly frameRateLimit = new ChoiceSetting({
     title: 'Frame rate',
     description: 'How often each game view draws. Less saves CPU, GPU and memory.',
@@ -122,6 +129,7 @@ export class SettingsModal {
     this.interactiveOverview.render(settings.interactiveOverview);
     this.holdAltToArrange.render(settings.holdAltToArrange, !settings.interactiveOverview);
     this.floatingTexts.render(settings.gameViews.floatingTexts);
+    this.lighting.render(settings.gameViews.lighting);
     this.frameRateLimit.render(settings.gameViews.frameRateLimit);
     this.showFrameRate.render(settings.gameViews.showFrameRate);
     this.rememberWindowPositions.render(settings.gameViews.rememberWindowPositions);
@@ -163,7 +171,7 @@ export class SettingsModal {
         label: 'Game views',
         icon: 'gameViews',
         sections: [
-          createSettingsSection('Map', [this.floatingTexts.element]),
+          createSettingsSection('Map', [this.floatingTexts.element, this.lighting.element]),
           createSettingsSection('Windows', [this.rememberWindowPositions.element]),
           createSettingsSection('Performance', [
             this.frameRateLimit.element,

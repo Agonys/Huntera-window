@@ -99,6 +99,7 @@ describe('sanitizeSettings', () => {
       ...saved,
       gameViews: {
         floatingTexts: true,
+        lighting: true,
         frameRateLimit: 0,
         showFrameRate: false,
         rememberWindowPositions: true,
@@ -111,6 +112,7 @@ describe('sanitizeSettings', () => {
   it('keeps valid game view settings and drops the rest', () => {
     const gameViews = {
       floatingTexts: false,
+      lighting: 'off',
       frameRateLimit: 60,
       showFrameRate: 'yes',
       rememberWindowPositions: 0,
@@ -118,6 +120,7 @@ describe('sanitizeSettings', () => {
 
     expect(sanitizeSettings({ gameViews }, DEFAULT_SETTINGS).gameViews).toEqual({
       floatingTexts: false,
+      lighting: true,
       frameRateLimit: 0,
       showFrameRate: false,
       rememberWindowPositions: true,
@@ -125,6 +128,7 @@ describe('sanitizeSettings', () => {
 
     const valid = {
       floatingTexts: true,
+      lighting: false,
       frameRateLimit: 30,
       showFrameRate: true,
       rememberWindowPositions: false,

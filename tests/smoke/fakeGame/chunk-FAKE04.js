@@ -12,6 +12,7 @@ export class WorldScene {
   constructor() {
     this.game = { loop };
     this.texts = [];
+    this.devVisualFeatures = Object.freeze({ sfx: true, lighting: true });
   }
   tick() {}
   showSayById(id, kind, text) { this.texts.push(text); }
