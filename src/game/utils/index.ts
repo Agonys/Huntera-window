@@ -1,4 +1,5 @@
 export { createHeaderButton } from './createHeaderButton';
+export { ensureNavButton } from './ensureNavButton';
 export { createRecentFlag } from './createRecentFlag';
 export { formatAmount } from './formatAmount';
 export { getCarriedItems } from './getCarriedItems';

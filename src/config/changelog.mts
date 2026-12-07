@@ -14,8 +14,8 @@ export const CHANGELOG: Release[] = [
         title: 'Battle list',
         text: 'A small window with the monsters on your screen, most health first: each with its name, health in percent and a health bar. Monsters leave the list when they die or go out of sight. Point at one to see about how many hit points it has left.',
         steps: [
-          'In the game, open Options (⚙ in the game’s top bar) → Tweaks and switch on Show battle list.',
-          'Drag the window by its title; × closes it.',
+          'In the game’s top bar, click Battle list (the icon with bars, left of Loot presets). Click it again or × to close it.',
+          'Drag the window by its title.',
         ],
       },
     ],

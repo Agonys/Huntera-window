@@ -2,7 +2,7 @@ import { NAV_ICONS } from '../../../config/game';
 import type { LootPreset } from '../../../shared/types';
 import { BaseController } from '../../core';
 import { addStyles, domObserver, game, logger } from '../../services';
-import { setAttribute, setText, setTitle, showToast } from '../../utils';
+import { ensureNavButton, showToast } from '../../utils';
 import { getLootPresetsStyles } from './LootPresets.styles';
 import { LootPresetsWindow, WINDOW_CLASS } from './LootPresetsWindow';
 import { readLootRules, toLootConfig } from './readLootRules';
@@ -46,45 +46,16 @@ export class LootPresetsController extends BaseController {
   }
 
   private render(): void {
-    this.ensureNavButton();
-
-    for (const sort of document.querySelectorAll(LOOT_SORT_SELECTOR)) this.ensureSaveChip(sort);
-  }
-
-  private ensureNavButton(): void {
-    const nextButton = document.getElementById(NAV_NEXT_BUTTON_ID);
-
-    if (!nextButton) return;
-
-    const navButton = document.getElementById(NAV_BUTTON_ID);
-
-    if (navButton && nextButton.previousElementSibling === navButton) {
-      setAttribute(navButton, 'aria-pressed', String(this.presetsWindow.isOpen));
-      return;
-    }
-
-    navButton?.remove();
-
-    // A clone keeps the game's scoped-style attributes.
-    const button = nextButton.cloneNode(true) as HTMLElement;
-    const label = button.querySelector('.nav-label');
-    const icon = button.querySelector('img');
-
-    button.id = NAV_BUTTON_ID;
-    button.classList.remove('active', 'selected');
-    if (label) setText(label, NAV_LABEL);
-    if (icon) icon.src = NAV_ICON;
-    setTitle(button, NAV_LABEL);
-    setAttribute(button, 'aria-label', NAV_LABEL);
-    setAttribute(button, 'aria-pressed', String(this.presetsWindow.isOpen));
-
-    button.addEventListener('click', (event) => {
-      event.preventDefault();
-      event.stopPropagation();
-      this.setOpen(!this.presetsWindow.isOpen);
+    ensureNavButton({
+      id: NAV_BUTTON_ID,
+      label: NAV_LABEL,
+      icon: NAV_ICON,
+      isPressed: this.presetsWindow.isOpen,
+      beforeIds: [NAV_NEXT_BUTTON_ID],
+      onClick: () => this.setOpen(!this.presetsWindow.isOpen),
     });
 
-    nextButton.before(button);
+    for (const sort of document.querySelectorAll(LOOT_SORT_SELECTOR)) this.ensureSaveChip(sort);
   }
 
   private ensureSaveChip(sort: Element): void {

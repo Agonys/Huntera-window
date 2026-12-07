@@ -153,6 +153,7 @@ hand-built `innerHTML`): **scan → enhance once (mark it) → sync again**.
 | `utils/getItemForSlot`, `getItemValue`, `getCarriedItems`, `sessionLoot` | Inventory reading. Value, as the Hunt Analyzer counts it: own value → the item's mode (auction, falling back to NPC; or NPC). |
 | `utils/huntReport` | Kinds of sections in the "Last hunt" report. |
 | `utils/gameWindows` | `bringToFront`, `keepOnScreen`, `dragWindow` for our own windows. |
+| `utils/ensureNavButton` | Our own button in the game's top bar (a clone of Character), placed again when the game re-renders the bar. Battle list and Loot presets. |
 | `utils/createHeaderButton`, `showToast`, `createRecentFlag`, `formatAmount`, `getClosest` | Small helpers. |
 | `data/` | Coins, vocations, supply costs and monsters' max health (copies of the game's tables). |
 | `types/` | The game's state and messages (only what we use), our console API, price rules. |
@@ -177,8 +178,8 @@ hand-built `innerHTML`): **scan → enhance once (mark it) → sync again**.
 | `FloatingTexts` | Floating texts over the map off (app settings), and never while the view catches up after being hidden. | `gameScene.skipMethods` on the scene's text methods. |
 | `FrameRate` | Frame rate limit and counter (app settings). | Phaser's `loop.setFPSLimit`; counts the game's own steps. |
 | `WindowPositions` | Windows the game doesn't save (Party, Blessings, Quick sell, Hunt report, Minimap, …) open where they were last moved, in every view (app settings). | Saved at the end of a header drag as a share of the free space (`windowSpot.ts`), in `window-spots.json` through main (`WindowSpotStore`, `SAVE_WINDOW_SPOT`); restored a few times after opening and on resize. |
-| `BattleList` | Battle list: the monsters in view, most health first, with a health bar (Options → Tweaks, off by default). | `BattleRoster` follows `creature-*` messages and positions, keeps your floor within 29 × 15 tiles; `BattleListWindow` keeps a row per monster; max health from the live Cyclopedia catalog or `data/monsterMaxHealth.ts`. |
-| `LootPresets` | "Save rules" in a hunt's Possible loot, and a "Loot presets" window (top bar, left of Character) shared by every view: expand, Apply, Delete. | `readLootRules` reads like the game's Export; Apply is one `importLootConfig`. The nav button is a clone of `#nav-character`; `LootPresetsWindow`. |
+| `BattleList` | Battle list: the monsters in view, most health first, with a health bar (top bar, left of Loot presets). | `BattleRoster` follows `creature-*` messages and positions, keeps your floor within 29 × 15 tiles; `BattleListWindow` keeps a row per monster; max health from the live Cyclopedia catalog or `data/monsterMaxHealth.ts`. |
+| `LootPresets` | "Save rules" in a hunt's Possible loot, and a "Loot presets" window (top bar, left of Character) shared by every view: expand, Apply, Delete. | `readLootRules` reads like the game's Export; Apply is one `importLootConfig`. The nav button is `ensureNavButton`; `LootPresetsWindow`. |
 
 ## Useful game internals (GameState = `game.state`)
 

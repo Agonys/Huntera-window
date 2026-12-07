@@ -1,7 +1,12 @@
 # The battle list reads the server's creature messages
 
-Options → Tweaks → "Show battle list" opens a small window with the monsters around you, most
-health first: name, health in percent and a bar (`src/game/controllers/BattleList/`).
+The Battle list button in the game's top bar opens a small window with the monsters around you,
+most health first: name, health in percent and a bar (`src/game/controllers/BattleList/`).
+
+- **A top-bar button, not a setting.** It's opened and closed during play, like Loot presets,
+  so it sits next to it (left of Loot presets, `ensureNavButton`) instead of in Options → Tweaks.
+  Its icon is Lucide's `chart-bar-decreasing`: bars sorted longest first, like the list. The
+  crossed swords are taken by Hunt in Simple icons.
 
 - **From the game's messages, not the map.** `creature-appear` adds a monster, `creature-health`
   sets its health (a whole percent: the server never sends a monster's hit points),

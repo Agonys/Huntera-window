@@ -1,5 +1,6 @@
 interface BattleListStyleNames {
   windowClass: string;
+  navButtonId: string;
   widthPx: number;
   barColors: readonly { color: string }[];
 }
@@ -7,6 +8,7 @@ interface BattleListStyleNames {
 /** The same look as the Loot presets window, narrow. */
 export function getBattleListStyles({
   windowClass,
+  navButtonId,
   widthPx,
   barColors,
 }: BattleListStyleNames): string {
@@ -18,6 +20,8 @@ export function getBattleListStyles({
     .join('\n');
 
   return `
+    #${navButtonId}[aria-pressed="true"] .nav-label { color: #7aa2f7; }
+
     .${windowClass} {
       position: absolute;
       z-index: 1150;

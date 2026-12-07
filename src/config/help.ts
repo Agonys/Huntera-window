@@ -85,7 +85,7 @@ export const HELP_SECTIONS: HelpSection[] = [
       'Double-click the header of Chat, Hunt Analyzer, Session Loot or Twitch to collapse it, or use its ▁ button.',
       '▥ shows the last hunt in three columns.',
       'Options → Tweaks → Simple icons swaps the pictures in the top bar for plain line icons.',
-      'Options → Tweaks → Show battle list opens a list of the monsters on screen, most health first. Point at one for its hit points.',
+      'Battle list in the top bar opens a list of the monsters on screen, most health first. Point at one for its hit points.',
       'Save rules (Hunt → Prepare your hunt → Possible loot) keeps that loot list for every window. Loot presets in the top bar lists them: click one to see its items, Apply sets them on the character in front.',
     ],
   },

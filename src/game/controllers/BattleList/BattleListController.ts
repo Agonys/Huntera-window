@@ -1,8 +1,9 @@
-import { BATTLE_LIST } from '../../../config/game';
+import { BATTLE_LIST, NAV_ICONS } from '../../../config/game';
 import { STORAGE_KEYS } from '../../../config/storageKeys';
 import { BaseController } from '../../core';
-import { addStyles, game, optionsTab, storage } from '../../services';
+import { addStyles, domObserver, game, storage } from '../../services';
 import type { WindowPosition } from '../../types';
+import { ensureNavButton } from '../../utils';
 import { getBattleListStyles } from './BattleList.styles';
 import { BattleListWindow, WINDOW_CLASS } from './BattleListWindow';
 import { BattleRoster } from './BattleRoster';
@@ -12,6 +13,15 @@ interface SavedBattleList {
   isOpen: boolean;
   position: WindowPosition | null;
 }
+
+const NAV_BUTTON_ID = 'tm-nav-battle-list';
+/** Left of Loot presets, or of Character while Loot presets isn't there yet. */
+const NAV_NEXT_BUTTON_IDS = ['tm-nav-loot-presets', 'nav-character'];
+const NAV_LABEL = 'Battle list';
+/** Lucide's "chart-bar-decreasing": bars sorted longest first, like the list. ISC License. */
+const NAV_ICON = `data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="${NAV_ICONS.COLOR}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 6h12"/><path d="M7 11h8"/><path d="M7 16h3"/></svg>`,
+)}`;
 
 const CLOSED: SavedBattleList = { isOpen: false, position: null };
 
@@ -32,7 +42,7 @@ function readSaved(): SavedBattleList {
 
 /**
  * A window with the monsters around and their health, from the server's messages
- * (Options → Tweaks). Display only.
+ * (Battle list in the game's top bar). Display only.
  * @see docs/decisions/tweaks/battle-list.md
  */
 export class BattleListController extends BaseController {
@@ -54,6 +64,7 @@ export class BattleListController extends BaseController {
     addStyles(
       getBattleListStyles({
         windowClass: WINDOW_CLASS,
+        navButtonId: NAV_BUTTON_ID,
         widthPx: BATTLE_LIST.WIDTH_PX,
         barColors: BATTLE_LIST.BAR_COLORS,
       }),
@@ -68,7 +79,8 @@ export class BattleListController extends BaseController {
       });
     });
 
-    this.addOptions();
+    domObserver.onChange(() => this.renderNavButton());
+    this.renderNavButton();
 
     if (!this.saved.isOpen) return;
 
@@ -76,25 +88,21 @@ export class BattleListController extends BaseController {
     this.render();
   }
 
-  private addOptions(): void {
-    optionsTab.addSection({
-      title: 'Battle list',
-      intro: 'The monsters around you, with their health.',
-      settings: [
-        {
-          label: 'Show battle list',
-          description:
-            'A small window with every monster in sight, most health first: name, health in percent and a bar. Point at one to see its hit points. Drag it by its title.',
-          isOn: () => this.saved.isOpen,
-          setOn: (isOn) => this.setOpen(isOn),
-        },
-      ],
+  private renderNavButton(): void {
+    ensureNavButton({
+      id: NAV_BUTTON_ID,
+      label: NAV_LABEL,
+      icon: NAV_ICON,
+      isPressed: this.battleWindow.isOpen,
+      beforeIds: NAV_NEXT_BUTTON_IDS,
+      onClick: () => this.setOpen(!this.battleWindow.isOpen),
     });
   }
 
   private setOpen(isOpen: boolean): void {
     this.save({ ...this.saved, isOpen });
     this.battleWindow.setOpen(isOpen, this.saved.position);
+    this.renderNavButton();
 
     if (isOpen) this.render();
   }

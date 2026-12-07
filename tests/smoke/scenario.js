@@ -210,15 +210,13 @@ const battleList = () => {
 
   return {
     hidden: element.hidden,
+    navPressed: find('#tm-nav-battle-list').getAttribute('aria-pressed'),
     count: element.querySelector('.tm-battle-count').textContent,
     empty: !element.querySelector('.tm-battle-empty').hidden,
     rows: [...element.querySelectorAll('.tm-battle-row')].map((row) => [row.textContent, row.querySelector('.tm-battle-fill').style.width, row.querySelector('.tm-battle-fill').dataset.level, row.title]),
   };
 };
-const battleListSwitch = () => [...document.querySelectorAll('#options-panel-tm-tweaks .options-setting')].find((row) => row.textContent.includes('Show battle list')).querySelector('.options-switch');
-find('#options-tab-tm-tweaks').click();
-battleListSwitch().click();
-find('.options-tabs button').click();
+find('#tm-nav-battle-list').click();
 await record('battle list open', battleList);
 fake.emit({ type: 'creature-appear', creature: { kind: 'player', id: 7, name: 'Fiflok', healthPercent: 100, position: { x: 100, y: 100, z: 7 } } });
 fake.emit({ type: 'creature-appear', creature: { kind: 'monster', id: 60, name: 'Leaf Golem', healthPercent: 40, position: { x: 103, y: 100, z: 7 } } });
@@ -232,6 +230,10 @@ fake.emit({ type: 'creature-move', id: 7, from: { x: 100, y: 100, z: 7 }, to: { 
 await record('battle list after hits, deaths and stairs', battleList);
 find('.tm-battle-list-window header button').click();
 await record('battle list closed', battleList);
+find('#tm-nav-battle-list').click();
+await record('battle list opened again from the top bar', battleList);
+find('#tm-nav-battle-list').click();
+await record('battle list closed from the top bar', battleList);
 // The golem's death must not be the source of the drops that follow (DEATH_WINDOW_MS).
 await wait(1600);
 

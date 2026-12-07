@@ -55,8 +55,8 @@ them, and never sends input to a view you aren't looking at.
   share of the free space, so a window stays in its corner at any size; in `window-spots.json`.
 - **Simple icons:** Options → Tweaks → Top bar icons swaps the pictures of the game's top-bar
   buttons for [Lucide](https://lucide.dev) line icons (ISC licence), per account.
-- **Battle list:** Options → Tweaks → Show battle list opens a small window with the monsters on
-  your screen, most health first: name, health in percent and a bar; hit points in the tooltip.
+- **Battle list:** the Battle list button in the game's top bar (left of Loot presets) opens
+  a small window with the monsters on your screen, most health first: name, health in percent and a bar; hit points in the tooltip.
   Read from the game's own messages; it sends nothing.
 - **Huntera Tweaks built in:** every game view runs the tweaks in `src/game/` (what each does: [AGENT.md](AGENT.md)).
   Settings are per account (each has its own localStorage).
