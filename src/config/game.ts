@@ -103,6 +103,14 @@ export const TIMINGS = {
   PRICE_REPAINT_MS: 1000,
 } as const;
 
+/** Our windows snap like the game's own. @see docs/decisions/tweaks/window-snapping.md */
+export const WINDOW_SNAP = {
+  /** How close an edge has to come before it snaps. */
+  DISTANCE_PX: 8,
+  /** The space left between two windows that snap side by side. */
+  GAP_PX: 8,
+} as const;
+
 /** @see docs/decisions/tweaks/battle-list.md */
 export const BATTLE_LIST = {
   /** The game's widest map is 29 × 15 tiles around you; only your floor counts. */

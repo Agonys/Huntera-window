@@ -58,6 +58,8 @@ them, and never sends input to a view you aren't looking at.
 - **Battle list:** the Battle list button in the game's top bar (left of Loot presets) opens
   a small window with the monsters on your screen, most health first: name, health in percent and a bar; hit points in the tooltip.
   Read from the game's own messages; it sends nothing.
+- **Window snapping:** Battle list, Loot presets and the ◈ price window snap to the map's edges
+  and to other windows within 8 px while you drag them, like the game's own windows.
 - **Huntera Tweaks built in:** every game view runs the tweaks in `src/game/` (what each does: [AGENT.md](AGENT.md)).
   Settings are per account (each has its own localStorage).
 

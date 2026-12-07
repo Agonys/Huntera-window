@@ -238,6 +238,28 @@ topNav.remove();
 await record('battle list hidden without the top bar (login screens)', () => ({ hidden: find('.tm-battle-list-window').hidden, saved: localStorage.getItem('tm-huntera-battle-list') }));
 topNavPlace[0].insertBefore(topNav, topNavPlace[1]);
 await record('battle list back with the top bar', battleList);
+// Dragged windows snap to edges within 8 px, like the game's own.
+const dragHeader = (element, { toRightGap, toTop }) => {
+  const header = element.querySelector('header');
+  const windowRect = element.getBoundingClientRect();
+  const x = header.getBoundingClientRect().left + 20;
+  const y = header.getBoundingClientRect().top + 5;
+  const endX = x + innerWidth - toRightGap - windowRect.right;
+  const endY = y + toTop - windowRect.top;
+
+  pointer(header, 'pointerdown', { button: 0, clientX: x, clientY: y });
+  pointer(window, 'pointermove', { clientX: endX, clientY: endY });
+  pointer(window, 'pointerup', { button: 0, clientX: endX, clientY: endY });
+};
+const battleWindowEdges = () => {
+  const rect = find('.tm-battle-list-window').getBoundingClientRect();
+
+  return { rightGap: Math.round(innerWidth - rect.right), top: Math.round(rect.top) };
+};
+dragHeader(find('.tm-battle-list-window'), { toRightGap: 30, toTop: 40 });
+await record('battle list dragged away from the edges stays where dropped', battleWindowEdges);
+dragHeader(find('.tm-battle-list-window'), { toRightGap: 5, toTop: 6 });
+await record('battle list dragged near the edges snaps to them', battleWindowEdges);
 find('#tm-nav-battle-list').click();
 await record('battle list closed from the top bar', battleList);
 // The golem's death must not be the source of the drops that follow (DEATH_WINDOW_MS).

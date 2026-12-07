@@ -152,7 +152,7 @@ hand-built `innerHTML`): **scan → enhance once (mark it) → sync again**.
 | `utils/guardedWrites` | `setText`, `setClass`, `setAttribute`, … that write only what differs. |
 | `utils/getItemForSlot`, `getItemValue`, `getCarriedItems`, `sessionLoot` | Inventory reading. Value, as the Hunt Analyzer counts it: own value → the item's mode (auction, falling back to NPC; or NPC). |
 | `utils/huntReport` | Kinds of sections in the "Last hunt" report. |
-| `utils/gameWindows` | `bringToFront`, `keepOnScreen`, `dragWindow` for our own windows. |
+| `utils/gameWindows` | `bringToFront`, `keepOnScreen`, `dragWindow` for our own windows; a drag snaps to the map's edges and other windows like the game's (`WINDOW_SNAP`). |
 | `utils/ensureNavButton` | Our own button in the game's top bar (a clone of Character), placed again when the game re-renders the bar. Battle list and Loot presets. |
 | `utils/createHeaderButton`, `showToast`, `createRecentFlag`, `formatAmount`, `getClosest` | Small helpers. |
 | `data/` | Coins, vocations, supply costs and monsters' max health (copies of the game's tables). |

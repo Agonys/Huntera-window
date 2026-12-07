@@ -211,6 +211,7 @@ export class LootPresetsWindow {
 
     header.addEventListener('pointerdown', (event) =>
       dragWindow(event, {
+        element: this.element,
         from: this.position ?? { left: 0, top: 0 },
         moveTo: (position) => this.moveTo(position),
         onEnd: () => this.keepOnScreen(),

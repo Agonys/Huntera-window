@@ -130,6 +130,7 @@ export class PriceWindow {
 
   private startDrag(event: PointerEvent): void {
     dragWindow(event, {
+      element: this.element,
       from: this.getPosition(),
       moveTo: (position) => this.moveTo(position),
       onEnd: () => {

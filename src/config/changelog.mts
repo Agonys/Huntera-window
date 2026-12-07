@@ -15,8 +15,14 @@ export const CHANGELOG: Release[] = [
         text: 'A small window with the monsters on your screen, most health first: each with its name, health in percent and a health bar. Monsters leave the list when they die or go out of sight. Point at one to see about how many hit points it has left.',
         steps: [
           'In the game’s top bar, click Battle list (the icon with bars, left of Loot presets). Click it again or × to close it.',
-          'Drag the window by its title.',
+          'Drag the window by its title; it snaps to the edges of the map and to other windows, like the game’s own.',
         ],
+      },
+      {
+        kind: 'improved',
+        title: 'Windows snap to edges',
+        text: 'Loot presets and the price highlights window (◈) now snap to the edges of the map and to other windows when you drag them close, like the game’s own windows.',
+        steps: ['Drag one of them by its title near an edge or another window.'],
       },
     ],
   },
