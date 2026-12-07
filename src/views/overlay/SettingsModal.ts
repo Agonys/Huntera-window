@@ -101,7 +101,7 @@ export class SettingsModal {
   private readonly rememberWindowPositions = new ToggleSetting({
     title: 'Remember window positions',
     description:
-      'Party, Blessings, Quick sell, Hunt report, Minimap and other windows the game forgets open where you last moved them, in every game view.',
+      'Inventory, Party, Blessings, Quick sell, Hunt report, Minimap and other windows open where you last moved them, in every game view, and keep their corner at any size.',
     onToggle: (rememberWindowPositions) => this.changeGameViews({ rememberWindowPositions }),
   });
 

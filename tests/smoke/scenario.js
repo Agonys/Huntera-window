@@ -204,6 +204,23 @@ pointer(window, 'pointerup', { button: 0 });
 await recordUnchanged('a click on a header button saves nothing', partyNow, 300);
 party.hidden = true;
 
+// The inventory too: the game restores it in pixels, which don't fit another view size.
+const inventory = find('.inventory-window');
+const inventoryNow = () => {
+  const rect = inventory.getBoundingClientRect();
+
+  return { rightGap: Math.round(innerWidth - rect.right), top: Math.round(rect.top) };
+};
+pointer(find('.inventory-window header span'), 'pointerdown', { button: 0 });
+Object.assign(inventory.style, { left: `${innerWidth - 310}px`, top: '20px' });
+pointer(window, 'pointerup', { button: 0 });
+await wait(200);
+inventory.hidden = true;
+Object.assign(inventory.style, { left: '100px', top: '100px' });
+await wait(100);
+inventory.hidden = false;
+await record('inventory opens at its share, not the game pixels', inventoryNow, 800);
+
 // Battle list: monsters in view, most health first.
 const battleList = () => {
   const element = find('.tm-battle-list-window');

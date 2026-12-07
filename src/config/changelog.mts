@@ -24,6 +24,15 @@ export const CHANGELOG: Release[] = [
         text: 'Loot presets and the price highlights window (◈) now snap to the edges of the map and to other windows when you drag them close, like the game’s own windows.',
         steps: ['Drag one of them by its title near an edge or another window.'],
       },
+      {
+        kind: 'fixed',
+        title: 'Inventory keeps its corner',
+        text: 'The inventory now stays in the same corner when a game window changes size. Before, a spot near the right edge of a small window ended up in the middle of a full-size one.',
+        steps: [
+          'Move the inventory by its title bar once; from then on it keeps its place at any size.',
+          'It follows Settings (⚙ in the top bar) → Game views → Remember window positions.',
+        ],
+      },
     ],
   },
   {

@@ -26,8 +26,12 @@ export const NAV_ICONS = {
 
 /** @see docs/decisions/tweaks/window-positions.md */
 export const WINDOW_POSITIONS = {
-  /** Classes of the windows the game doesn't save a position for. */
+  /**
+   * Classes of the windows the game doesn't save a position for, and of those it saves in
+   * pixels that don't fit another view size (inventory).
+   */
   WINDOWS: [
+    'inventory-window',
     'party-window',
     'blessings-window',
     'quick-sell-window',
