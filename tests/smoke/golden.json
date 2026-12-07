@@ -468,6 +468,24 @@
         ]
       ]
     },
+    "battle list hidden without the top bar (login screens)": {
+      "hidden": true,
+      "saved": "{\"isOpen\":true,\"position\":null}"
+    },
+    "battle list back with the top bar": {
+      "hidden": false,
+      "navPressed": "true",
+      "count": "1",
+      "empty": false,
+      "rows": [
+        [
+          "Amazon100%",
+          "100%",
+          "0",
+          "Amazon: ≈ 110 / 110 HP"
+        ]
+      ]
+    },
     "battle list closed from the top bar": {
       "hidden": true,
       "navPressed": "false",

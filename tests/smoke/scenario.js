@@ -232,6 +232,12 @@ find('.tm-battle-list-window header button').click();
 await record('battle list closed', battleList);
 find('#tm-nav-battle-list').click();
 await record('battle list opened again from the top bar', battleList);
+const topNav = find('#top-nav');
+const topNavPlace = [topNav.parentElement, topNav.nextSibling];
+topNav.remove();
+await record('battle list hidden without the top bar (login screens)', () => ({ hidden: find('.tm-battle-list-window').hidden, saved: localStorage.getItem('tm-huntera-battle-list') }));
+topNavPlace[0].insertBefore(topNav, topNavPlace[1]);
+await record('battle list back with the top bar', battleList);
 find('#tm-nav-battle-list').click();
 await record('battle list closed from the top bar', battleList);
 // The golem's death must not be the source of the drops that follow (DEATH_WINDOW_MS).

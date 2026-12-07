@@ -25,5 +25,7 @@ most health first: name, health in percent and a bar (`src/game/controllers/Batt
 - **Sorted most health first**, then by name, then by who came first, so rows with the same
   health don't swap places. Rows are kept per monster and only moved when out of place; the
   window redraws at most once per frame, and not while it's closed.
+- **Only in game.** An open window stays open across logouts, but it shows only while the game's
+  top bar is there (`#nav-character`): the login and character screens have none.
 - **Open state and position are saved per account** (`tm-huntera-battle-list`), like the game's
   own windows.

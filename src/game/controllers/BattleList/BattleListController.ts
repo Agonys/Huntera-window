@@ -18,6 +18,8 @@ const NAV_BUTTON_ID = 'tm-nav-battle-list';
 /** Left of Loot presets, or of Character while Loot presets isn't there yet. */
 const NAV_NEXT_BUTTON_IDS = ['tm-nav-loot-presets', 'nav-character'];
 const NAV_LABEL = 'Battle list';
+/** The game draws its top bar only in game, not on the login or character screens. */
+const IN_GAME_SELECTOR = '#nav-character';
 /** Lucide's "chart-bar-decreasing": bars sorted longest first, like the list. ISC License. */
 const NAV_ICON = `data:image/svg+xml,${encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="${NAV_ICONS.COLOR}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 6h12"/><path d="M7 11h8"/><path d="M7 16h3"/></svg>`,
@@ -79,13 +81,21 @@ export class BattleListController extends BaseController {
       });
     });
 
-    domObserver.onChange(() => this.renderNavButton());
+    domObserver.onChange(() => this.sync());
+    this.sync();
+  }
+
+  /** Shows the window only in game, so a saved open window waits out the login screens. */
+  private sync(): void {
     this.renderNavButton();
 
-    if (!this.saved.isOpen) return;
+    const isShown = this.saved.isOpen && document.querySelector(IN_GAME_SELECTOR) !== null;
 
-    this.battleWindow.setOpen(true, this.saved.position);
-    this.render();
+    if (isShown === this.battleWindow.isOpen) return;
+
+    this.battleWindow.setOpen(isShown, this.saved.position);
+
+    if (isShown) this.render();
   }
 
   private renderNavButton(): void {
@@ -93,18 +103,15 @@ export class BattleListController extends BaseController {
       id: NAV_BUTTON_ID,
       label: NAV_LABEL,
       icon: NAV_ICON,
-      isPressed: this.battleWindow.isOpen,
+      isPressed: this.saved.isOpen,
       beforeIds: NAV_NEXT_BUTTON_IDS,
-      onClick: () => this.setOpen(!this.battleWindow.isOpen),
+      onClick: () => this.setOpen(!this.saved.isOpen),
     });
   }
 
   private setOpen(isOpen: boolean): void {
     this.save({ ...this.saved, isOpen });
-    this.battleWindow.setOpen(isOpen, this.saved.position);
-    this.renderNavButton();
-
-    if (isOpen) this.render();
+    this.sync();
   }
 
   private save(saved: SavedBattleList): void {
